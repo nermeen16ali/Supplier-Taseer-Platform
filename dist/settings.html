@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الإعدادات | تسعير — منصة المورد</title>
+  <meta name="description" content="منصة المورد في تسعير">
+  <link rel="icon" type="image/svg+xml" href="assets/img/brand/taseer-logo-dark.svg">
+  <link rel="stylesheet" href="assets/vendor/tajawal/tajawal.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/taseer.css">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#main">تخطَّ إلى المحتوى</a>
+<div class="tz-app">
+  <!-- Mobile navigation toggle (CSS only: checkbox + label) -->
+  <input type="checkbox" id="tz-nav" class="tz-nav-toggle" aria-label="فتح القائمة">
+  <aside class="tz-sidebar" aria-label="القائمة الرئيسية">
+    <a class="tz-brand" href="index.html">
+      <img class="tz-brand-logo" src="assets/img/brand/taseer-logo.svg" alt="تسعير" width="68" height="49">
+      <span class="tz-brand-sub">منصة المورد</span>
+    </a>
+    <nav class="tz-nav">
+      <div class="tz-nav-group">
+        <span class="tz-nav-label">العمل اليومي</span>
+        <a href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="requests.html"><i class="bi bi-inbox" aria-hidden="true"></i><span>الطلبات الواردة</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="conversations.html"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>المحادثات</span><span class="tz-nav-count is-attention">2</span></a>
+      </div>
+      <div class="tz-nav-group">
+        <span class="tz-nav-label">الفرص المسندة من المنصة</span>
+        <a href="quotations.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
+        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+      </div>
+      <div class="tz-nav-group">
+        <span class="tz-nav-label">الكتالوج والأداء</span>
+        <a href="products.html"><i class="bi bi-box-seam" aria-hidden="true"></i><span>منتجاتي</span></a>
+        <a href="analytics.html"><i class="bi bi-graph-up" aria-hidden="true"></i><span>التحليلات</span></a>
+      </div>
+      <div class="tz-nav-group">
+        <span class="tz-nav-label">الحساب</span>
+        <a href="profile.html"><i class="bi bi-building" aria-hidden="true"></i><span>ملف المنشأة</span></a>
+        <a href="commission.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>عمولة تسعير</span><span class="tz-nav-count is-attention">1</span></a>
+        <a href="settings.html" class="is-active" aria-current="page"><i class="bi bi-gear" aria-hidden="true"></i><span>الإعدادات</span></a>
+        <a href="user-guide.html"><i class="bi bi-life-preserver" aria-hidden="true"></i><span>مركز المساعدة</span></a>
+      </div>
+    </nav>
+    <div class="tz-sidebar-foot">
+      <strong>تحتاج مساعدة؟</strong>
+      <p>فريق الدعم متاح من الأحد إلى الخميس، 9ص – 5م.</p>
+      <a href="user-guide.html">مركز المساعدة</a>
+    </div>
+  </aside>
+  <label for="tz-nav" class="tz-scrim" aria-hidden="true"></label>
+
+  <div class="tz-main">
+    <header class="tz-topbar">
+      <label for="tz-nav" class="tz-burger" aria-label="القائمة"><i class="bi bi-list"></i></label>
+      <ol class="tz-crumbs" aria-label="مسار التنقل"><li><a href="index.html">الرئيسية</a></li><li aria-current="page">الإعدادات</li></ol>
+      <form class="tz-search" role="search" action="#">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" placeholder="ابحث برقم طلب أو اسم منتج" aria-label="بحث">
+        <kbd>/</kbd>
+      </form>
+      <!-- Notifications: CSS-only dropdown (<details>). BACKEND: count + items from notifications endpoint. -->
+      <details class="tz-notif">
+        <summary class="tz-icon-btn" aria-label="الإشعارات، 5 غير مقروءة"><i class="bi bi-bell" aria-hidden="true"></i><span class="tz-badge">5</span></summary>
+        <div class="tz-notif-panel">
+          <div class="tz-notif-head"><strong>الإشعارات</strong><span class="tz-xs tz-muted">4 غير مقروءة</span></div>
+          <ul class="tz-notif-list">
+            <li class="is-unread"><a href="commission.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>تذكير: فاتورة عمولة نوفمبر (4,825.00 ر.س) مستحقة قبل 10 ديسمبر<time>اليوم 9:00ص</time></span></a></li>
+            <li class="is-unread"><a href="tn-077-awaiting.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>آخر موعد لقرار مناقصة «توريد كابلات لمشروع مجمع الملقا» غدًا 12:00م<time>منذ ساعة</time></span></a></li>
+            <li class="is-unread"><a href="conversation-24081-s1-incoming.html"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>العميل ع-7731 طلب الانتقال إلى مرحلة تأكيد الاتفاق<time>منذ 4 ساعات</time></span></a></li>
+            <li class="is-unread"><a href="request-details.html"><i class="bi bi-inbox" aria-hidden="true"></i><span>طلب تسعير جديد: حديد تسليح 12 مم — 40 طن<time>منذ ساعتين</time></span></a></li>
+            <li class="is-unread"><a href="sq-1051-awaiting.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلب تسعير خاص جديد: إنارة خارجية لمواقف مستشفى<time>اليوم 9:15ص</time></span></a></li>
+            <li><a href="product-import.html"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><span>3 صفوف في ملف الاستيراد تحتاج تصحيحًا<time>أمس</time></span></a></li>
+            <li><a href="sq-1020-submitted.html"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>وصل عرضك على «كابلات جهد منخفض لمدرسة» إلى المنصة<time>20 نوفمبر</time></span></a></li>
+          </ul>
+          <div class="tz-notif-foot"><a href="notifications.html">اعرض كل الإشعارات</a></div>
+        </div>
+      </details>
+      <details class="tz-acct">
+        <summary class="tz-account" aria-label="حسابي">
+          <span class="tz-avatar">ر</span>
+          <span class="tz-account-text"><span class="tz-account-name d-block">مؤسسة الرواد للتوريد</span><span class="tz-account-role">مورد معتمد</span></span>
+          <i class="bi bi-chevron-down tz-xs tz-muted" aria-hidden="true"></i>
+        </summary>
+        <div class="tz-acct-panel">
+          <a href="profile.html"><i class="bi bi-building" aria-hidden="true"></i>ملف المنشأة</a>
+          <a href="settings.html"><i class="bi bi-shield-lock" aria-hidden="true"></i>كلمة المرور والأمان</a>
+          <a href="user-guide.html"><i class="bi bi-life-preserver" aria-hidden="true"></i>مركز المساعدة</a>
+          <hr>
+          <!-- BACKEND: POST to logout endpoint, then redirect to login with ?logged_out=1 -->
+          <a class="is-danger" href="login-logged-out.html"><i class="bi bi-box-arrow-left" aria-hidden="true"></i>تسجيل الخروج</a>
+        </div>
+      </details>
+    </header>
+
+    <main id="main" class="tz-content">
+<div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">الإعدادات</h1>
+          <p>بيانات منشأتك وفريقك وتفضيلات الإشعارات وأمان حسابك.</p>
+        </div>
+      </div>
+
+      <!-- CSS-only tabs (radio inputs). Each panel can also be its own page server-side. -->
+      <div class="tz-panel tz-rtabs">
+        <input type="radio" name="st" id="t1" checked>
+        <input type="radio" name="st" id="t2">
+        <input type="radio" name="st" id="t3">
+        <input type="radio" name="st" id="t4">
+        <div class="tz-rtabs-nav" role="tablist">
+          <label for="t1">بيانات المنشأة</label>
+          <label for="t4">إدارة الفريق</label>
+          <label for="t2">التفضيلات والإشعارات</label>
+          <label for="t3">الأمان وكلمة المرور</label>
+        </div>
+
+        <form class="tz-rtabs-panel tz-p1" action="#" method="post">
+          <section class="tz-form-section">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <span class="tz-avatar" style="width:64px;height:64px;font-size:1.5rem">ر</span>
+              <div><div class="fw-medium">شعار المنشأة</div><label class="tz-btn tz-btn-secondary tz-btn-sm mt-1" for="logo">تغيير الشعار<input class="visually-hidden" id="logo" name="logo" type="file" accept="image/*"></label></div>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="f-name">اسم المنشأة<span class="tz-req">*</span></label><input class="form-control" id="f-name" name="company_name" autocomplete="organization" required value="مؤسسة الرواد للتوريد"></div>
+              <div class="col-md-6"><label class="form-label" for="f-cr">رقم السجل التجاري</label><input class="form-control" id="f-cr" name="cr_number" value="1010XXXXXX" dir="ltr" readonly><div class="form-text">لتعديله تواصل مع الدعم.</div></div>
+              <div class="col-md-6"><label class="form-label" for="f-sector">القطاع الرئيسي</label><select class="form-select" id="f-sector" name="sector"><option>مواد البناء والكهرباء</option><option>السباكة</option></select></div>
+              <div class="col-6 col-md-3"><label class="form-label" for="f-city">المدينة</label><select class="form-select" id="f-city" name="city"><option>الرياض</option><option>جدة</option><option>الدمام</option></select></div>
+              <div class="col-6 col-md-3"><label class="form-label" for="f-zip">الرمز البريدي</label><input class="form-control tz-ltr" id="f-zip" name="postal_code" value="12345" dir="ltr" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" aria-describedby="f-zip-h"><div class="form-text" id="f-zip-h">5 أرقام</div></div>
+              <div class="col-12"><label class="form-label" for="f-about">وصف نشاط الشركة</label><textarea class="form-control" id="f-about" name="about" rows="3" maxlength="500" aria-describedby="f-about-h">نورّد الكابلات ولوحات التوزيع والإنارة ومستلزمات التمديدات الكهربائية للمشاريع السكنية والتجارية في الرياض والمنطقة الوسطى، مع توصيل للموقع وتركيب عند الطلب.</textarea><div class="form-text" id="f-about-h">يظهر للعملاء في ملف منشأتك. 500 حرف كحد أقصى.</div></div>
+              <div class="col-md-6"><label class="form-label" for="f-person">اسم المسؤول</label><input class="form-control" id="f-person" name="contact_name" autocomplete="name" value="نرمين علي"></div>
+              <div class="col-md-6"><label class="form-label" for="f-email">البريد الإلكتروني</label><input class="form-control" id="f-email" name="email" type="email" autocomplete="email" value="sales@example.com" dir="ltr"></div>
+              <div class="col-md-6"><label class="form-label" for="f-phone">رقم الجوال</label><input class="form-control" id="f-phone" name="phone" type="tel" autocomplete="tel" value="+966 5X XXX XXXX" dir="ltr"><div class="form-text">لا يظهر للعملاء إلا في المرحلة الثالثة من المحادثة.</div></div>
+              <div class="col-12">
+                <span class="form-label d-block">مناطق التغطية الافتراضية</span>
+                <p class="form-text mt-0 mb-2">تُطبَّق على منتجاتك الجديدة، ويمكنك تخصيصها لكل منتج.</p>
+                <div class="tz-regions-box"><ul class="tz-regions" aria-label="مناطق التغطية الافتراضية">
+              <li><input type="checkbox" id="st1" name="regions[]" value="الرياض" checked><label for="st1"><i class="bi bi-check-lg" aria-hidden="true"></i>الرياض</label></li>
+              <li><input type="checkbox" id="st2" name="regions[]" value="مكة المكرمة"><label for="st2"><i class="bi bi-check-lg" aria-hidden="true"></i>مكة المكرمة</label></li>
+              <li><input type="checkbox" id="st3" name="regions[]" value="المدينة المنورة"><label for="st3"><i class="bi bi-check-lg" aria-hidden="true"></i>المدينة المنورة</label></li>
+              <li><input type="checkbox" id="st4" name="regions[]" value="القصيم" checked><label for="st4"><i class="bi bi-check-lg" aria-hidden="true"></i>القصيم</label></li>
+              <li><input type="checkbox" id="st5" name="regions[]" value="المنطقة الشرقية" checked><label for="st5"><i class="bi bi-check-lg" aria-hidden="true"></i>المنطقة الشرقية</label></li>
+              <li><input type="checkbox" id="st6" name="regions[]" value="عسير"><label for="st6"><i class="bi bi-check-lg" aria-hidden="true"></i>عسير</label></li>
+              <li><input type="checkbox" id="st7" name="regions[]" value="تبوك"><label for="st7"><i class="bi bi-check-lg" aria-hidden="true"></i>تبوك</label></li>
+              <li><input type="checkbox" id="st8" name="regions[]" value="حائل"><label for="st8"><i class="bi bi-check-lg" aria-hidden="true"></i>حائل</label></li>
+              <li><input type="checkbox" id="st9" name="regions[]" value="الحدود الشمالية"><label for="st9"><i class="bi bi-check-lg" aria-hidden="true"></i>الحدود الشمالية</label></li>
+              <li><input type="checkbox" id="st10" name="regions[]" value="جازان"><label for="st10"><i class="bi bi-check-lg" aria-hidden="true"></i>جازان</label></li>
+              <li><input type="checkbox" id="st11" name="regions[]" value="نجران"><label for="st11"><i class="bi bi-check-lg" aria-hidden="true"></i>نجران</label></li>
+              <li><input type="checkbox" id="st12" name="regions[]" value="الباحة"><label for="st12"><i class="bi bi-check-lg" aria-hidden="true"></i>الباحة</label></li>
+              <li><input type="checkbox" id="st13" name="regions[]" value="الجوف"><label for="st13"><i class="bi bi-check-lg" aria-hidden="true"></i>الجوف</label></li>
+                </ul><p class="tz-regions-count"></p></div>
+              </div>
+            </div>
+          </section>
+          <div class="tz-panel-foot"><button class="tz-btn tz-btn-primary" type="submit">احفظ التغييرات</button></div>
+        </form>
+
+        <div class="tz-rtabs-panel tz-p4">
+          <section class="tz-form-section tz-team-sec" aria-labelledby="team-h">
+            <header class="tz-team-head">
+              <div>
+                <h2 class="tz-h2" id="team-h">أعضاء الفريق</h2>
+                <p>ادعُ زملاءك ليعمل كل منهم بحسابه وصلاحياته، بدل مشاركة كلمة مرور واحدة.</p>
+              </div>
+              <a class="tz-btn tz-btn-primary" href="#invite-member"><i class="bi bi-person-plus" aria-hidden="true"></i>ادعُ عضوًا</a>
+            </header>
+
+            <ul class="tz-team-sum" aria-label="ملخص الفريق">
+              <li><b>4</b> أعضاء</li>
+              <li><i class="tz-dot is-ok" aria-hidden="true"></i><b>3</b> نشطون</li>
+              <li><i class="tz-dot is-bad" aria-hidden="true"></i><b>1</b> موقوف</li>
+              <li><i class="tz-dot is-wait" aria-hidden="true"></i><b>1</b> دعوة معلّقة</li>
+            </ul>
+
+            <ul class="tz-team" aria-label="الأعضاء">
+            <li>
+              <span class="tz-avatar" aria-hidden="true">ن</span>
+              <div class="tz-team-who"><b>نرمين علي <span class="tz-you">أنت</span></b><span dir="ltr">owner@alrowad.sa</span><small>كل الصلاحيات · لا يمكن تعديله أو إزالته</small></div>
+              <div class="tz-team-tags"><span class="tz-chip tz-chip-done">مالك الحساب</span><span class="tz-chip tz-chip-ok">نشط</span></div>
+              <span class="tz-acts" aria-hidden="true"></span>
+            </li>
+            <li>
+              <span class="tz-avatar is-brass" aria-hidden="true">أم</span>
+              <div class="tz-team-who"><b>أحمد محمد</b><span dir="ltr">ahmed@company.com</span><small>آخر دخول اليوم 10:15ص</small></div>
+              <div class="tz-team-tags"><span class="tz-chip tz-chip-work">مدير</span><span class="tz-chip tz-chip-ok">نشط</span></div>
+              <span class="tz-acts"><a class="tz-act" href="#edit-member" aria-label="تعديل دور وصلاحيات أحمد محمد"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="#remove-member" aria-label="إزالة أحمد محمد من الفريق"><i class="bi bi-trash3" aria-hidden="true"></i></a></span>
+            </li>
+            <li>
+              <span class="tz-avatar" aria-hidden="true">فأ</span>
+              <div class="tz-team-who"><b>فاطمة أحمد</b><span dir="ltr">fatima@company.com</span><small>آخر دخول أمس</small></div>
+              <div class="tz-team-tags"><span class="tz-chip tz-chip-new">محرر</span><span class="tz-chip tz-chip-ok">نشط</span></div>
+              <span class="tz-acts"><a class="tz-act" href="#edit-member" aria-label="تعديل دور وصلاحيات فاطمة أحمد"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="#remove-member" aria-label="إزالة فاطمة أحمد من الفريق"><i class="bi bi-trash3" aria-hidden="true"></i></a></span>
+            </li>
+            <li class="is-off">
+              <span class="tz-avatar is-ghost" aria-hidden="true">سخ</span>
+              <div class="tz-team-who"><b>سارة خالد</b><span dir="ltr">sara@company.com</span><small>أُوقف وصولها في 20 نوفمبر</small></div>
+              <div class="tz-team-tags"><span class="tz-chip tz-chip-new">محرر</span><span class="tz-chip tz-chip-bad">موقوف</span></div>
+              <span class="tz-acts"><a class="tz-act" href="#edit-member" aria-label="تعديل أو إعادة تفعيل سارة خالد"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="#remove-member" aria-label="إزالة سارة خالد من الفريق"><i class="bi bi-trash3" aria-hidden="true"></i></a></span>
+            </li>
+            </ul>
+
+            <h3 class="tz-team-sub" id="inv-list-h">دعوات بانتظار القبول</h3>
+            <ul class="tz-team is-invites" aria-labelledby="inv-list-h">
+            <li>
+              <span class="tz-avatar is-ghost" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+              <div class="tz-team-who"><b>محمد علي</b><span dir="ltr">mohammed@company.com</span><small>أُرسلت قبل 3 أيام · تنتهي بعد 4 أيام</small></div>
+              <div class="tz-team-tags"><span class="tz-chip tz-chip-mute">مشاهد</span><span class="tz-chip tz-chip-wait">بانتظار القبول</span></div>
+              <span class="tz-acts"><button class="tz-act" type="button" aria-label="أعد إرسال الدعوة إلى محمد علي"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></button><a class="tz-act is-danger" href="#cancel-invite" aria-label="ألغِ دعوة محمد علي"><i class="bi bi-x-lg" aria-hidden="true"></i></a></span>
+            </li>
+            </ul>
+
+            <details class="tz-roles-help">
+              <summary><i class="bi bi-info-circle" aria-hidden="true"></i>ما الفرق بين الأدوار؟</summary>
+              <ul class="tz-roles">
+                <li><span class="tz-chip tz-chip-work">مدير</span><p>كل الصلاحيات، بما فيها دعوة الأعضاء وتعديل بيانات المنشأة.</p></li>
+                <li><span class="tz-chip tz-chip-new">محرر</span><p>يعمل على المنتجات والطلبات والعروض حسب الصلاحيات الممنوحة له.</p></li>
+                <li><span class="tz-chip tz-chip-mute">مشاهد</span><p>يطّلع على البيانات والتقارير دون إجراء أي تعديل.</p></li>
+              </ul>
+            </details>
+          </section>
+        </div>
+
+        <form class="tz-rtabs-panel tz-p2" action="#" method="post">
+          <section class="tz-form-section" aria-labelledby="ntf-h">
+            <header class="tz-pref-head">
+              <div><h2 class="tz-h2" id="ntf-h">إشعارات البريد الإلكتروني</h2><p>اختر ما يصلك على بريدك. إشعارات المنصة (الجرس) تصلك دائمًا.</p></div>
+              <span class="tz-pref-to"><i class="bi bi-envelope" aria-hidden="true"></i><span dir="ltr">owner@alrowad.sa</span></span>
+            </header>
+
+            <fieldset class="tz-pref-group">
+              <legend>الطلبات والفرص</legend>
+              <div class="tz-pref-box">
+              <div class="tz-pref-row">
+                <label for="n1"><b>طلب تسعير جديد</b><small>عندما يطلب عميل سعر منتج من منتجاتك.</small></label>
+                <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="n1" name="notify[]" value="new_request" checked></div>
+              </div>
+              <div class="tz-pref-row">
+                <label for="n2"><b>فرصة مسندة إليّ</b><small>طلب تسعير خاص أو مناقصة تنتظر قبولك.</small></label>
+                <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="n2" name="notify[]" value="new_opportunity" checked></div>
+              </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="tz-pref-group">
+              <legend>المحادثات</legend>
+              <div class="tz-pref-box">
+              <div class="tz-pref-row">
+                <label for="n3"><b>طلب الانتقال إلى مرحلة تالية</b><small>عندما يطلب العميل تأكيد الاتفاق أو إتاحة معلومات التواصل.</small></label>
+                <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="n3" name="notify[]" value="stage_request" checked></div>
+              </div>
+              <div class="tz-pref-row is-stack">
+                <div id="n4-l"><b>الرسائل الجديدة</b><small>رسائل العملاء داخل المحادثات.</small></div>
+                <div class="tz-seg" role="radiogroup" aria-labelledby="n4-l">
+                  <input type="radio" name="messages_email" id="n4a" value="instant"><label for="n4a">فور وصولها</label>
+                  <input type="radio" name="messages_email" id="n4b" value="daily" checked><label for="n4b">ملخص يومي</label>
+                  <input type="radio" name="messages_email" id="n4c" value="off"><label for="n4c">لا ترسل</label>
+                </div>
+              </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="tz-pref-group">
+              <legend>الأداء والحساب</legend>
+              <div class="tz-pref-box">
+              <div class="tz-pref-row">
+                <label for="n5"><b>ملخص أسبوعي لأداء منتجاتي</b><small>كل أحد صباحًا: الطلبات والمشاهدات وأكثر المنتجات طلبًا.</small></label>
+                <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="n5" name="notify[]" value="weekly_summary" checked></div>
+              </div>
+              <div class="tz-pref-row is-locked">
+                <label for="n6"><b>فواتير عمولة تسعير وتذكيرات الدفع</b><small>لا يمكن إيقافها لأنها تخص التزامات حسابك.</small></label>
+                <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="n6" checked disabled aria-describedby="n6-h"><span class="visually-hidden" id="n6-h">مفعّل دائمًا</span></div>
+              </div>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="tz-form-section" aria-labelledby="lang-h">
+            <header><h2 class="tz-h2" id="lang-h">اللغة والتاريخ</h2><p>تُطبَّق على واجهتك والرسائل التي تصلك.</p></header>
+            <div class="row g-4">
+              <fieldset class="col-md-6">
+                <legend class="form-label">لغة الواجهة</legend>
+                <div class="tz-perms is-two">
+                  <label class="tz-perm" for="lg1"><input class="form-check-input" type="radio" name="language" id="lg1" value="ar" checked><span><b>العربية</b></span></label>
+                  <label class="tz-perm" for="lg2"><input class="form-check-input" type="radio" name="language" id="lg2" value="en"><span><b lang="en">English</b></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="col-md-6">
+                <legend class="form-label">عرض التواريخ</legend>
+                <div class="tz-perms is-two">
+                  <label class="tz-perm" for="cl1"><input class="form-check-input" type="radio" name="calendar" id="cl1" value="gregorian" checked><span><b>ميلادي</b><small>7 ديسمبر 2026</small></span></label>
+                  <label class="tz-perm" for="cl2"><input class="form-check-input" type="radio" name="calendar" id="cl2" value="hijri"><span><b>هجري</b><small>27 جمادى الآخرة 1448</small></span></label>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+          <div class="tz-panel-foot d-flex gap-2"><button class="tz-btn tz-btn-primary" type="submit">احفظ التفضيلات</button><button class="tz-btn tz-btn-secondary" type="reset">تراجع عن التغييرات</button></div>
+        </form>
+
+        <div class="tz-rtabs-panel tz-p3">
+          <section class="tz-form-section">
+            <div class="tz-sec-status is-warn" role="status">
+              <span class="tz-sec-shield" aria-hidden="true"><i class="bi bi-shield-exclamation"></i></span>
+              <div>
+                <h2 class="tz-h2">حسابك محمي جزئيًا</h2>
+                <p>كلمة مرورك قوية، لكن المصادقة الثنائية غير مفعّلة. فعّلها حتى لا يدخل أحد إلى حسابك بكلمة المرور وحدها.</p>
+                <ul class="tz-sec-checks">
+                  <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>كلمة مرور قوية</li>
+                  <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>البريد والجوال مؤكَّدان</li>
+                  <li class="is-todo"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>المصادقة الثنائية غير مفعّلة</li>
+                </ul>
+              </div>
+              <a class="tz-btn tz-btn-primary" href="#two-factor"><i class="bi bi-shield-check" aria-hidden="true"></i>فعّل المصادقة الثنائية</a>
+            </div>
+          </section>
+
+          <section class="tz-form-section" aria-labelledby="signin-h">
+            <header><h2 class="tz-h2" id="signin-h">طريقة الدخول</h2><p>ما تستخدمه للدخول إلى حسابك وما يحميه.</p></header>
+            <ul class="tz-sec-list">
+              <li>
+                <span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-key"></i></span>
+                <div class="tz-sec-what"><b>كلمة المرور</b><small>آخر تغيير في 12 يوليو 2026</small></div>
+                <span class="tz-chip tz-chip-ok">قوية</span>
+                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#change-password">غيّر كلمة المرور</a>
+              </li>
+              <li>
+                <span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-phone"></i></span>
+                <div class="tz-sec-what"><b>المصادقة الثنائية</b><small>رمز من جوالك عند الدخول من جهاز جديد.</small></div>
+                <span class="tz-chip tz-chip-bad">غير مفعّلة</span>
+                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#two-factor">فعّل</a>
+              </li>
+              <li>
+                <span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                <div class="tz-sec-what"><b>بريد الاسترداد</b><small dir="ltr">owner@alrowad.sa</small></div>
+                <span class="tz-chip tz-chip-ok">مؤكَّد</span>
+                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#recovery">تعديل</a>
+              </li>
+              <li>
+                <span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+                <div class="tz-sec-what"><b>جوال الاسترداد</b><small dir="ltr">+966 5X XXX XX12</small></div>
+                <span class="tz-chip tz-chip-ok">مؤكَّد</span>
+                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#recovery">تعديل</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tz-form-section" aria-labelledby="ses-h">
+            <header class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+              <div><h2 class="tz-h2" id="ses-h">الأجهزة وسجل الدخول</h2><p>الأجهزة المسجّل دخولها الآن وآخر عمليات الدخول. إن لم تتعرّف على جهاز، سجّل خروجه ثم غيّر كلمة المرور.</p></div>
+              <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#signout-all"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>سجّل الخروج من الأجهزة الأخرى</a>
+            </header>
+            <div class="tz-table-wrap tz-bordered">
+              <table class="tz-table is-stack">
+                <thead><tr><th>الجهاز والمتصفح</th><th>التاريخ والوقت</th><th>عنوان IP</th><th>الموقع</th><th>الحالة</th><th class="tz-th-acts">الإجراءات</th></tr></thead>
+                <tbody>
+                <tr>
+                  <td class="is-main"><span class="d-flex align-items-center gap-2"><span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-laptop"></i></span><span><b class="fw-medium d-block">حاسوب مكتبي</b><small class="tz-muted" dir="ltr">Windows · Chrome 131</small></span></span></td>
+                  <td data-label="التاريخ والوقت" class="tz-small text-nowrap">اليوم 12:31م</td>
+                  <td data-label="عنوان IP" class="tz-small"><span dir="ltr">188.48.xx.12</span></td>
+                  <td data-label="الموقع" class="tz-small text-nowrap">الرياض، السعودية</td>
+                  <td data-label="الحالة"><span class="tz-chip tz-chip-done">هذا الجهاز</span></td>
+                  <td class="tz-acts-cell"><span class="tz-acts"><span class="tz-xs tz-muted">—</span></span></td>
+                </tr>
+                <tr>
+                  <td class="is-main"><span class="d-flex align-items-center gap-2"><span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-phone"></i></span><span><b class="fw-medium d-block">جوال iPhone</b><small class="tz-muted" dir="ltr">iOS · Safari 18</small></span></span></td>
+                  <td data-label="التاريخ والوقت" class="tz-small text-nowrap">أمس 9:05م</td>
+                  <td data-label="عنوان IP" class="tz-small"><span dir="ltr">37.106.xx.40</span></td>
+                  <td data-label="الموقع" class="tz-small text-nowrap">الرياض، السعودية</td>
+                  <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشطة</span></td>
+                  <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act is-danger" href="#signout-one" aria-label="سجّل الخروج من جوال iPhone"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></a></span></td>
+                </tr>
+                <tr>
+                  <td class="is-main"><span class="d-flex align-items-center gap-2"><span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-laptop"></i></span><span><b class="fw-medium d-block">حاسوب محمول</b><small class="tz-muted" dir="ltr">macOS · Chrome 131</small></span></span></td>
+                  <td data-label="التاريخ والوقت" class="tz-small text-nowrap">28 نوفمبر 2026 · 4:18م</td>
+                  <td data-label="عنوان IP" class="tz-small"><span dir="ltr">94.97.xx.7</span></td>
+                  <td data-label="الموقع" class="tz-small text-nowrap">جدة، السعودية</td>
+                  <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشطة</span></td>
+                  <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act is-danger" href="#signout-one" aria-label="سجّل الخروج من الحاسوب المحمول (macOS)"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></a></span></td>
+                </tr>
+                <tr>
+                  <td class="is-main"><span class="d-flex align-items-center gap-2"><span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-display"></i></span><span><b class="fw-medium d-block">حاسوب مكتبي</b><small class="tz-muted" dir="ltr">Windows · Edge 130</small></span></span></td>
+                  <td data-label="التاريخ والوقت" class="tz-small text-nowrap">19 نوفمبر 2026 · 11:02ص</td>
+                  <td data-label="عنوان IP" class="tz-small"><span dir="ltr">188.48.xx.12</span></td>
+                  <td data-label="الموقع" class="tz-small text-nowrap">الرياض، السعودية</td>
+                  <td data-label="الحالة"><span class="tz-chip tz-chip-mute">منتهية</span></td>
+                  <td class="tz-acts-cell"><span class="tz-acts"><span class="tz-xs tz-muted">—</span></span></td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <form class="tz-form-section" action="#" method="post" aria-labelledby="alerts-h">
+            <header><h2 class="tz-h2" id="alerts-h">تنبيهات الأمان</h2><p>نرسلها إلى بريدك فور حدوثها.</p></header>
+            <div class="tz-alert-grid">
+              <label class="tz-alert-card" for="sa1">
+                <span class="tz-alert-top"><i class="bi bi-laptop" aria-hidden="true"></i><span class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="sa1" name="security_alerts[]" value="new_device" checked></span></span>
+                <b>دخول من جهاز جديد</b><small>عند الدخول من جهاز أو متصفح لم يُستخدم من قبل.</small>
+              </label>
+              <label class="tz-alert-card" for="sa2">
+                <span class="tz-alert-top"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i><span class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="sa2" name="security_alerts[]" value="failed_logins" checked></span></span>
+                <b>محاولات دخول فاشلة</b><small>عند تكرار إدخال كلمة مرور خاطئة على حسابك.</small>
+              </label>
+              <label class="tz-alert-card" for="sa3">
+                <span class="tz-alert-top"><i class="bi bi-people" aria-hidden="true"></i><span class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="sa3" name="security_alerts[]" value="team_changes"></span></span>
+                <b>تغييرات الفريق</b><small>عند تغيير دور أو صلاحيات أحد الأعضاء.</small>
+              </label>
+              <label class="tz-alert-card is-locked" for="sa4">
+                <span class="tz-alert-top"><i class="bi bi-key" aria-hidden="true"></i><span class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="sa4" disabled checked></span></span>
+                <b>تغيير كلمة المرور</b><small>مفعّل دائمًا لحماية حسابك.</small>
+              </label>
+            </div>
+            <div class="mt-3"><button class="tz-btn tz-btn-primary tz-btn-sm" type="submit">احفظ التنبيهات</button></div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <footer class="tz-footer">© 2026 تسعير. جميع البيانات المعروضة في هذا النموذج بيانات توضيحية.</footer>
+  </div>
+</div>
+
+<!-- Help-center chat (floating). CSS only; see section 29 in taseer.css. -->
+<div class="tz-help">
+  <input type="checkbox" id="help-open" aria-label="فتح مركز المساعدة">
+  <input type="radio" name="hs" id="hs-home" checked aria-label="الرئيسية">
+  <input type="radio" name="hs" id="hs-chat" aria-label="المحادثة">
+  <input type="radio" name="hs" id="hs-agent" aria-label="التحدث مع موظف">
+  <input type="radio" name="hs" id="hs-done" aria-label="تقييم المحادثة">
+
+  <section class="tz-help-panel" role="dialog" aria-label="مركز المساعدة">
+    <header class="tz-help-head">
+      <label class="tz-help-back" for="hs-home" aria-label="رجوع"><i class="bi bi-arrow-right" aria-hidden="true"></i></label>
+      <div class="h-bot align-items-center gap-2"><span class="tz-help-avatar">ت</span><div><strong>مركز المساعدة</strong><small>متصل الآن · نرد عادةً خلال دقائق</small></div></div>
+      <div class="h-agent align-items-center gap-2"><span class="tz-help-avatar is-agent">س</span><div><strong>سارة — فريق الدعم</strong><small>متصلة الآن</small></div></div>
+      <label class="tz-help-x" for="help-open" aria-label="إغلاق"><i class="bi bi-x-lg" aria-hidden="true"></i></label>
+    </header>
+
+    <!-- 1. Home -->
+    <div class="tz-help-view v-home">
+      <div class="tz-help-scroll">
+        <div class="tz-help-hello"><h2>أهلًا نرمين، كيف نقدر نساعدك اليوم؟</h2><p>فريق تسعير متاح من الأحد إلى الخميس، 9ص – 5م.</p></div>
+        <label class="tz-help-card tz-help-start" for="hs-chat">
+          <span class="tz-help-avatar" style="background:var(--tz-primary-50)">ت</span>
+          <div><b>ابدأ محادثة</b><span>المساعد الآلي يرد فورًا، ويحوّلك لموظف عند الحاجة</span></div>
+          <i class="bi bi-send-fill" aria-hidden="true"></i>
+        </label>
+        <div class="tz-help-card"><h3>اختر موضوعًا</h3><div class="tz-help-topics"><label for="hs-chat"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>استيراد المنتجات</label><label for="hs-chat"><i class="bi bi-table" aria-hidden="true"></i>تسعير جدول الكميات</label><label for="hs-chat"><i class="bi bi-chat-left-text" aria-hidden="true"></i>مراحل المحادثة مع العميل</label><label for="hs-chat"><i class="bi bi-gear" aria-hidden="true"></i>الحساب والإعدادات</label></div></div>
+        <div class="tz-help-card">
+          <form class="tz-help-search" action="user-guide.html" method="get" role="search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="q" placeholder="ابحث في الأسئلة الشائعة" aria-label="ابحث في الأسئلة الشائعة"></form>
+          <ul class="tz-help-links"><li><a href="user-guide.html#faq">لماذا لا أرى اسم العميل في الطلب؟<i class="bi bi-chevron-left" aria-hidden="true"></i></a></li><li><a href="user-guide.html#faq">كيف أضيف منتجات كثيرة دفعة واحدة؟<i class="bi bi-chevron-left" aria-hidden="true"></i></a></li><li><a href="user-guide.html#faq">هل يمكنني تعديل الأسعار بعد إرسال العرض؟<i class="bi bi-chevron-left" aria-hidden="true"></i></a></li></ul>
+        </div>
+          <div class="tz-help-card"><h3>آخر محادثاتك</h3>
+            <div class="tz-help-recent"><i class="bi bi-chat-square-text" aria-hidden="true"></i><div><b class="d-block fw-medium">استفسار عن رفع السجل التجاري</b><span class="tz-xs tz-muted">مغلقة · 24 نوفمبر</span></div></div>
+          </div>
+      </div>
+      <div class="tz-help-foot">مركز مساعدة تسعير</div>
+    </div>
+
+    <!-- 2. Automated answer -->
+    <div class="tz-help-view v-chat">
+      <div class="tz-help-thread" aria-live="polite">
+            <div class="tz-help-sys"><i class="bi bi-robot" aria-hidden="true"></i>المساعد الآلي · اليوم 8:05م</div>
+            <div class="tz-help-msg is-bot"><div>أهلًا نرمين، كيف نقدر نساعدك اليوم؟ اختر موضوعًا أو اكتب سؤالك.</div><small>المساعد الآلي</small></div>
+            <div class="tz-help-msg is-me"><div>استيراد المنتجات</div><small>الآن</small></div>
+            <div class="tz-help-msg is-bot"><div>لاستيراد عدة منتجات دفعة واحدة:
+              <ol><li>نزّل قالب Excel من صفحة الاستيراد</li><li>املأ الأعمدة دون تغيير أسمائها</li><li>ارفع الملف وراجع الصفوف قبل التأكيد</li></ol><a href="product-import.html">افتح صفحة الاستيراد</a></div><small>المساعد الآلي · الآن</small></div>
+            <div class="tz-help-msg is-bot"><div>هل حُلت مشكلتك؟</div></div>
+            <div class="tz-help-chips"><label for="hs-done"><i class="bi bi-check2" aria-hidden="true"></i>نعم، حُلت</label><label for="hs-agent"><i class="bi bi-headset" aria-hidden="true"></i>تحدث مع موظف</label></div>
+      </div>
+        <form class="tz-help-composer" action="#" method="post">
+          <label for="help-file" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file"></label>
+          <input type="text" placeholder="اكتب رسالتك…" aria-label="اكتب رسالتك">
+          <button type="submit" aria-label="إرسال"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+        </form>
+    </div>
+
+    <!-- 3. Handoff to a support agent -->
+    <div class="tz-help-view v-agent">
+      <div class="tz-help-thread" aria-live="polite">
+            <div class="tz-help-sys"><i class="bi bi-robot" aria-hidden="true"></i>المساعد الآلي · اليوم 8:05م</div>
+            <div class="tz-help-msg is-bot"><div>أهلًا نرمين، كيف نقدر نساعدك اليوم؟ اختر موضوعًا أو اكتب سؤالك.</div><small>المساعد الآلي</small></div>
+            <div class="tz-help-msg is-me"><div>استيراد المنتجات</div><small>الآن</small></div>
+            <div class="tz-help-msg is-bot"><div>لاستيراد عدة منتجات دفعة واحدة:
+              <ol><li>نزّل قالب Excel من صفحة الاستيراد</li><li>املأ الأعمدة دون تغيير أسمائها</li><li>ارفع الملف وراجع الصفوف قبل التأكيد</li></ol><a href="product-import.html">افتح صفحة الاستيراد</a></div><small>المساعد الآلي · الآن</small></div>
+            <div class="tz-help-msg is-bot"><div>هل حُلت مشكلتك؟</div></div>
+            <div class="tz-help-msg is-me"><div>تحدث مع موظف</div><small>الآن</small></div>
+            <div class="tz-help-sys is-wait"><i class="bi bi-hourglass-split" aria-hidden="true"></i>حوّلناك إلى فريق الدعم · ترتيبك 2، الانتظار نحو 3 دقائق</div>
+            <div class="tz-help-sys"><i class="bi bi-person-check" aria-hidden="true"></i>انضمت سارة إلى المحادثة</div>
+            <div class="tz-help-msg is-agent"><div>مرحبًا، معك سارة من فريق دعم تسعير. اطلعت على ما سبق، أخبرني بالخطوة التي توقفت عندها وسأساعدك مباشرة.</div><small>سارة · الآن</small></div>
+            <div class="tz-help-typing" aria-label="سارة تكتب"><i></i><i></i><i></i></div>
+            <div class="tz-help-chips"><label for="hs-done"><i class="bi bi-flag" aria-hidden="true"></i>إنهاء المحادثة</label></div>
+      </div>
+        <form class="tz-help-composer" action="#" method="post">
+          <label for="help-file" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file"></label>
+          <input type="text" placeholder="اكتب رسالتك…" aria-label="اكتب رسالتك">
+          <button type="submit" aria-label="إرسال"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+        </form>
+    </div>
+
+    <!-- 4. End + rating -->
+    <div class="tz-help-view v-done">
+      <form class="tz-help-rate" action="#" method="post">
+        <span class="tz-auth-badge"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+        <h2>انتهت المحادثة</h2>
+        <p>أرسلنا نسخة من المحادثة إلى بريدك. كيف كانت تجربتك؟</p>
+        <fieldset class="tz-help-stars" aria-label="التقييم من 5">
+          <input type="radio" name="rate" id="r5" value="5"><label for="r5" aria-label="5 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+          <input type="radio" name="rate" id="r4" value="4" checked><label for="r4" aria-label="4 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+          <input type="radio" name="rate" id="r3" value="3"><label for="r3" aria-label="3 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+          <input type="radio" name="rate" id="r2" value="2"><label for="r2" aria-label="2 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+          <input type="radio" name="rate" id="r1" value="1"><label for="r1" aria-label="1 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+        </fieldset>
+        <label class="visually-hidden" for="rate-note">ملاحظاتك</label>
+        <textarea id="rate-note" rows="3" placeholder="أخبرنا بما يمكن تحسينه (اختياري)"></textarea>
+        <label class="tz-btn tz-btn-primary w-100 mt-3" for="hs-home">أرسل التقييم</label>
+        <label class="tz-btn tz-btn-ghost w-100 mt-1" for="hs-chat">ابدأ محادثة جديدة</label>
+      </form>
+    </div>
+  </section>
+
+  <label class="tz-help-fab" for="help-open" aria-hidden="true"><i class="bi bi-chat-dots-fill i-open"></i><i class="bi bi-x-lg i-close"></i><span class="tz-badge">1</span></label>
+  <span class="tz-help-tip" aria-hidden="true">تحتاج مساعدة؟ تحدث معنا</span>
+</div>
+<div class="tz-dialog" id="change-password" role="dialog" aria-modal="true" aria-labelledby="cp-t"><form class="tz-dialog-box is-form" action="#" method="post">
+  <header><div><h2 class="tz-h2" id="cp-t">تغيير كلمة المرور</h2><p class="tz-xs tz-muted mb-0">بعد الحفظ نسجّل خروجك من الأجهزة الأخرى، ويصلك بريد يؤكد التغيير.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+                <div class="d-grid gap-3">
+                  <div><label class="form-label" for="pw0">كلمة المرور الحالية<span class="tz-req">*</span></label>
+                    <div class="tz-ifield"><i class="bi bi-lock" aria-hidden="true"></i><input class="form-control" id="pw0" name="current_password" type="password" placeholder="أدخل كلمة المرور الحالية" autocomplete="current-password" required><button class="tz-eye" type="button" aria-label="إظهار كلمة المرور" aria-controls="pw0"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
+                  <div><label class="form-label" for="pw1">كلمة المرور الجديدة<span class="tz-req">*</span></label>
+                    <div class="tz-ifield"><i class="bi bi-lock" aria-hidden="true"></i><input class="form-control" id="pw1" name="new_password" type="password" placeholder="أدخل كلمة المرور الجديدة" autocomplete="new-password" required value="Taseer2026" aria-describedby="pw-strength pw-rules"><button class="tz-eye" type="button" aria-label="إظهار كلمة المرور" aria-controls="pw1"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
+                    <div class="tz-strength" id="pw-strength" data-level="2"><span></span><span></span><span></span><span></span><p>قوة كلمة المرور: <b>متوسطة</b></p></div>
+                  </div>
+                  <div class="tz-pw-rules" id="pw-rules">
+                    <h3>يجب أن تحتوي كلمة المرور على:</h3>
+                    <ul>
+                      <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>8 أحرف على الأقل<span class="visually-hidden"> (متحقق)</span></li>
+                      <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>حرف إنجليزي كبير واحد على الأقل (A–Z)<span class="visually-hidden"> (متحقق)</span></li>
+                      <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>رقم واحد على الأقل<span class="visually-hidden"> (متحقق)</span></li>
+                      <li><i class="bi bi-circle" aria-hidden="true"></i>رمز خاص واحد على الأقل مثل ! أو @ أو #<span class="visually-hidden"> (غير متحقق)</span></li>
+                    </ul>
+                  </div>
+                  <div><label class="form-label" for="pw2">تأكيد كلمة المرور الجديدة<span class="tz-req">*</span></label>
+                    <div class="tz-ifield"><i class="bi bi-lock" aria-hidden="true"></i><input class="form-control tz-invalid" id="pw2" name="new_password_confirmation" type="password" placeholder="أعد إدخال كلمة المرور الجديدة" autocomplete="new-password" required value="Taseer2025" aria-invalid="true" aria-describedby="pw2-err"><button class="tz-eye" type="button" aria-label="إظهار كلمة المرور" aria-controls="pw2"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
+                    <div class="tz-error-text" id="pw2-err"><i class="bi bi-exclamation-circle" aria-hidden="true"></i>كلمتا المرور غير متطابقتين.</div></div>
+                </div>
+  </div>
+  <footer><button class="tz-btn tz-btn-primary" type="submit">احفظ كلمة المرور</button><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></form></div>
+<div class="tz-dialog" id="recovery" role="dialog" aria-modal="true" aria-labelledby="rc-t"><form class="tz-dialog-box" action="#" method="post">
+  <header><div><h2 class="tz-h2" id="rc-t">بيانات الاسترداد</h2><p class="tz-xs tz-muted mb-0">نستخدمها لاستعادة حسابك إن نسيت كلمة المرور. سنرسل رمز تأكيد لكل تغيير.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body d-grid gap-3">
+    <div><label class="form-label" for="rc-em">بريد الاسترداد</label><input class="form-control tz-ltr" id="rc-em" name="recovery_email" type="email" dir="ltr" value="owner@alrowad.sa" autocomplete="email"></div>
+    <div><label class="form-label" for="rc-ph">جوال الاسترداد</label><input class="form-control tz-ltr" id="rc-ph" name="recovery_phone" type="tel" dir="ltr" value="+966 5X XXX XX12" autocomplete="tel"></div>
+  </div>
+  <footer><button class="tz-btn tz-btn-primary" type="submit">أرسل رمز التأكيد</button><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></form></div>
+<div class="tz-dialog" id="invite-member" role="dialog" aria-modal="true" aria-labelledby="iv-t"><form class="tz-dialog-box is-form is-wide" action="#" method="post">
+  <header><div><h2 class="tz-h2" id="iv-t">دعوة عضو جديد</h2><p class="tz-xs tz-muted mb-0">يصله بريد برابط لإنشاء كلمة المرور. تنتهي الدعوة بعد 7 أيام.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+    <div class="row g-3 mb-3">
+      <div class="col-sm-6"><label class="form-label" for="iv-fn">الاسم الأول<span class="tz-req">*</span></label><input class="form-control" id="iv-fn" name="first_name" autocomplete="off" required></div>
+      <div class="col-sm-6"><label class="form-label" for="iv-ln">الاسم الأخير<span class="tz-req">*</span></label><input class="form-control" id="iv-ln" name="last_name" autocomplete="off" required></div>
+      <div class="col-sm-6"><label class="form-label" for="iv-em">البريد الإلكتروني للعمل<span class="tz-req">*</span></label><input class="form-control tz-ltr" id="iv-em" name="email" type="email" placeholder="name@company.com" dir="ltr" autocomplete="off" required></div>
+      <div class="col-sm-6"><label class="form-label" for="iv-role">الدور<span class="tz-req">*</span></label>
+        <select class="form-select" id="iv-role" name="role" required aria-describedby="iv-role-h"><option value="">اختر الدور</option><option value="admin">مدير</option><option value="editor">محرر</option><option value="viewer">مشاهد</option></select>
+        <div class="form-text" id="iv-role-h">يحدد الصلاحيات الافتراضية، ويمكنك تعديلها أدناه.</div></div>
+    </div>
+    <fieldset><legend class="form-label">الصلاحيات</legend>
+      <div class="tz-perms">
+        <label class="tz-perm" for="ivp0"><input class="form-check-input" type="checkbox" id="ivp0" name="perms[]" value="p1"><span><b>إدارة المنتجات</b><small>إضافة المنتجات وتعديلها وتفعيلها واستيرادها</small></span></label>
+        <label class="tz-perm" for="ivp1"><input class="form-check-input" type="checkbox" id="ivp1" name="perms[]" value="p2"><span><b>إدارة طلبات التسعير</b><small>الرد على الطلبات الواردة وإغلاقها</small></span></label>
+        <label class="tz-perm" for="ivp2"><input class="form-check-input" type="checkbox" id="ivp2" name="perms[]" value="p3"><span><b>طلبات التسعير الخاصة والمناقصات</b><small>قبول الفرص وتسعيرها وتقديم العروض</small></span></label>
+        <label class="tz-perm" for="ivp3"><input class="form-check-input" type="checkbox" id="ivp3" name="perms[]" value="p4"><span><b>المحادثات</b><small>مراسلة العملاء والانتقال بين مراحل المحادثة</small></span></label>
+        <label class="tz-perm" for="ivp4"><input class="form-check-input" type="checkbox" id="ivp4" name="perms[]" value="p5"><span><b>عرض التقارير</b><small>التحليلات وأداء المنتجات</small></span></label>
+      </div>
+    </fieldset>
+  </div>
+  <footer><button class="tz-btn tz-btn-primary" type="submit"><i class="bi bi-send" aria-hidden="true"></i>أرسل الدعوة</button><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></form></div>
+<div class="tz-dialog" id="edit-member" role="dialog" aria-modal="true" aria-labelledby="em-t"><form class="tz-dialog-box is-form" action="#" method="post">
+  <header><div><h2 class="tz-h2" id="em-t">تعديل عضو: أحمد محمد</h2><p class="tz-xs tz-muted mb-0" dir="ltr" style="text-align:right">ahmed@company.com</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+    <fieldset class="mb-3"><legend class="form-label">الدور<span class="tz-req">*</span></legend><div class="tz-perms is-roles">
+      <label class="tz-perm" for="emr0"><input class="form-check-input" type="radio" name="role" id="emr0" value="مدير" required checked><span><b>مدير</b><small>كل الصلاحيات، بما فيها دعوة الأعضاء وتعديل بيانات المنشأة.</small></span></label>
+      <label class="tz-perm" for="emr1"><input class="form-check-input" type="radio" name="role" id="emr1" value="محرر" required><span><b>محرر</b><small>يعمل على المنتجات والطلبات والعروض حسب الصلاحيات أدناه.</small></span></label>
+      <label class="tz-perm" for="emr2"><input class="form-check-input" type="radio" name="role" id="emr2" value="مشاهد" required><span><b>مشاهد</b><small>يطّلع على البيانات والتقارير دون أي تعديل.</small></span></label>
+    </div></fieldset>
+    <details class="tz-perm-more"><summary>الصلاحيات <span class="tz-muted tz-xs">· 5 من 5</span></summary>
+      <p class="form-text mt-0 mb-2">تُضبط تلقائيًا حسب الدور، ويمكنك تخصيصها.</p>
+      <div class="tz-perms is-stack">
+        <label class="tz-perm" for="emp0"><input class="form-check-input" type="checkbox" id="emp0" name="perms[]" value="p1" checked><span><b>إدارة المنتجات</b><small>إضافة المنتجات وتعديلها وتفعيلها واستيرادها</small></span></label>
+        <label class="tz-perm" for="emp1"><input class="form-check-input" type="checkbox" id="emp1" name="perms[]" value="p2" checked><span><b>إدارة طلبات التسعير</b><small>الرد على الطلبات الواردة وإغلاقها</small></span></label>
+        <label class="tz-perm" for="emp2"><input class="form-check-input" type="checkbox" id="emp2" name="perms[]" value="p3" checked><span><b>طلبات التسعير الخاصة والمناقصات</b><small>قبول الفرص وتسعيرها وتقديم العروض</small></span></label>
+        <label class="tz-perm" for="emp3"><input class="form-check-input" type="checkbox" id="emp3" name="perms[]" value="p4" checked><span><b>المحادثات</b><small>مراسلة العملاء والانتقال بين مراحل المحادثة</small></span></label>
+        <label class="tz-perm" for="emp4"><input class="form-check-input" type="checkbox" id="emp4" name="perms[]" value="p5" checked><span><b>عرض التقارير</b><small>التحليلات وأداء المنتجات</small></span></label>
+      </div>
+    </details>
+    <div class="tz-switch-box mt-3"><div class="form-check form-switch tz-switch-row"><input class="form-check-input" type="checkbox" role="switch" id="em-active" name="active" checked aria-describedby="em-active-h"><label class="form-check-label" for="em-active">الحساب نشط</label></div><p class="form-text m-0" id="em-active-h">أوقفه لمنع الدخول مؤقتًا دون حذف العضو أو ما أنجزه.</p></div>
+  </div>
+  <footer><button class="tz-btn tz-btn-primary" type="submit">احفظ التغييرات</button><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></form></div>
+<div class="tz-dialog" id="remove-member" role="dialog" aria-modal="true" aria-labelledby="rm-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="rm-t">إزالة أحمد محمد من الفريق؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">سيفقد الوصول إلى حساب المنشأة فورًا. تبقى العروض والرسائل التي أرسلها محفوظة باسمه. لإيقاف وصوله مؤقتًا فقط، استخدم «تعديل» وأوقف الحساب بدل الإزالة.</div>
+  <footer><a class="tz-btn tz-btn-danger-solid" href="#">أزل العضو</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>
+<div class="tz-dialog" id="cancel-invite" role="dialog" aria-modal="true" aria-labelledby="ci-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="ci-t">إلغاء دعوة محمد علي؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">لن يعمل الرابط المرسل إلى <span dir="ltr">mohammed@company.com</span>. يمكنك دعوته من جديد في أي وقت.</div>
+  <footer><a class="tz-btn tz-btn-danger-solid" href="#">ألغِ الدعوة</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>
+<div class="tz-dialog" id="two-factor" role="dialog" aria-modal="true" aria-labelledby="tf-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="tf-t">تفعيل المصادقة الثنائية</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+    <p>اختر طريقة استلام رمز التحقق عند الدخول من جهاز جديد:</p>
+    <fieldset class="tz-perms is-stack"><legend class="visually-hidden">طريقة التحقق</legend>
+      <label class="tz-perm" for="tf1"><input class="form-check-input" type="radio" name="tf" id="tf1" checked><span><b>رسالة نصية (SMS)</b><small>إلى الجوال المسجّل <span dir="ltr">+966 5X XXX XX12</span></small></span></label>
+      <label class="tz-perm" for="tf2"><input class="form-check-input" type="radio" name="tf" id="tf2"><span><b>تطبيق المصادقة</b><small>مثل Google Authenticator أو Microsoft Authenticator</small></span></label>
+    </fieldset>
+  </div>
+  <footer><a class="tz-btn tz-btn-primary" href="#">متابعة</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></div></div>
+<div class="tz-dialog" id="signout-one" role="dialog" aria-modal="true" aria-labelledby="so1-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="so1-t">تسجيل الخروج من هذا الجهاز؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">سينتهي الدخول على جوال iPhone (Safari)، وسيُطلب إدخال كلمة المرور من جديد على ذلك الجهاز.</div>
+  <footer><a class="tz-btn tz-btn-danger-solid" href="#">سجّل الخروج</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>
+<div class="tz-dialog" id="signout-all" role="dialog" aria-modal="true" aria-labelledby="soa-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="soa-t">تسجيل الخروج من كل الأجهزة الأخرى؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">سينتهي الدخول على جهازين آخرين. تبقى مسجّل الدخول على هذا الجهاز فقط.</div>
+  <footer><a class="tz-btn tz-btn-danger-solid" href="#">سجّل الخروج منها</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>
+</body>
+</html>

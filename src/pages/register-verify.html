@@ -1,0 +1,26 @@
+<!--META {"title": "تأكيد رقم الجوال", "layout": "auth"}-->
+      <span class="tz-auth-badge"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+      <h1>تأكيد رقم الجوال</h1>
+      <p class="tz-auth-sub">أدخل الرمز المرسل إلى رقم جوالك</p>
+      <span class="tz-phone-chip">+966 50 123 4567</span>
+      <form action="index.html" method="get">
+        <label class="form-label" for="code">رمز التحقق</label>
+        <div class="tz-code" style="--n:5">
+          <div class="tz-code-boxes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{5}" maxlength="5" required>
+        </div>
+        <p class="tz-timer">إعادة إرسال الرمز خلال <b class="tz-num">02:00</b></p>
+        <button class="tz-btn tz-btn-primary tz-auth-submit" type="submit"><i class="bi bi-check-circle" aria-hidden="true"></i>تأكيد الرمز</button>
+      </form>
+      <p class="tz-auth-switch mt-3">لم تستلم الرمز؟ <a class="tz-auth-link" href="#" aria-disabled="true">إعادة الإرسال (60)</a></p>
+      <div class="tz-or">أو</div>
+      <div class="tz-btn-pair">
+        <a class="tz-btn tz-btn-outline" href="register.html"><i class="bi bi-pencil-square" aria-hidden="true"></i>تغيير رقم الجوال</a>
+        <a class="tz-btn tz-btn-outline" href="support.html"><i class="bi bi-headset" aria-hidden="true"></i>التواصل مع الدعم</a>
+      </div>
+      <section class="tz-info mt-4"><h2><i class="bi bi-shield-fill" aria-hidden="true"></i>حماية حسابك</h2><p>لن نشارك رقم جوالك مع أي طرف ثالث، ونستخدمه فقط لحماية حسابك.</p></section>
+      <ul class="tz-checklist">
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>تأكد من إدخال رقم الجوال بشكل صحيح</li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>تحقق من رسائل SMS في جوالك</li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>قد يستغرق وصول الرمز حتى دقيقتين</li>
+      </ul>

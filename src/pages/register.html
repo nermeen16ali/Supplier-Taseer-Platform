@@ -1,0 +1,52 @@
+<!--META {"title": "إنشاء حساب جديد", "layout": "auth"}-->
+      <h1>إنشاء حساب جديد</h1>
+      <p class="tz-auth-sub">انضم إلى منصة تسعير واستقبل طلبات التسعير على منتجاتك</p>
+      <!-- Account type. "مستخدم" goes to the customer login (outside the supplier platform). -->
+      <nav class="tz-seg" aria-label="نوع الحساب"><a href="#">مستخدم</a><a href="register.html" class="is-active" aria-current="page">مورد</a></nav>
+      <!-- Show/hide password needs a few lines of JS (toggle input type); left static in this no-JS prototype. -->
+      <!-- BACKEND: create the supplier account, then send a code to the mobile number. -->
+      <form action="register-verify.html" method="get" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="company">اسم الشركة</label>
+          <div class="tz-ifield"><i class="bi bi-building" aria-hidden="true"></i><input class="form-control" id="company" name="company" type="text" placeholder="أدخل اسم الشركة هنا" autocomplete="organization" required></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="r-email">البريد الإلكتروني</label>
+          <div class="tz-ifield"><i class="bi bi-envelope-fill" aria-hidden="true"></i><input class="form-control" id="r-email" name="r-email" type="email" placeholder="أدخل بريدك الإلكتروني" autocomplete="email" required></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="r-phone">رقم الجوال</label>
+          <div class="tz-cc">
+            <label class="visually-hidden" for="cc">رمز الدولة</label>
+            <select class="tz-cc-code form-select" id="cc" name="cc" style="width:auto;border-left:0;border-radius:0 var(--tz-r-control) var(--tz-r-control) 0;padding-left:2.2rem"><option>+966</option><option>+971</option><option>+965</option><option>+973</option><option>+968</option><option>+974</option></select>
+            <input class="form-control" id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="أدخل رقم الجوال..." required>
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label class="form-label" for="r-pw">كلمة المرور</label>
+            <div class="tz-ifield"><i class="bi bi-lock-fill" aria-hidden="true"></i><input class="form-control" id="r-pw" name="password" type="password" placeholder="أدخل كلمة المرور" autocomplete="new-password" required><button class="tz-eye" type="button" aria-label="إظهار كلمة المرور" aria-controls="r-pw"><i class="bi bi-eye-fill" aria-hidden="true"></i></button></div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="r-pw2">تأكيد كلمة المرور</label>
+            <div class="tz-ifield"><i class="bi bi-lock-fill" aria-hidden="true"></i><input class="form-control" id="r-pw2" name="password_confirm" type="password" placeholder="أدخل كلمة المرور" autocomplete="new-password" required><button class="tz-eye" type="button" aria-label="إظهار كلمة المرور" aria-controls="r-pw2"><i class="bi bi-eye-fill" aria-hidden="true"></i></button></div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="cr">رقم السجل التجاري</label>
+          <div class="tz-ifield"><i class="bi bi-patch-check-fill" aria-hidden="true"></i><input class="form-control" id="cr" name="cr" type="text" placeholder="رقم السجل التجاري" autocomplete="off" inputmode="numeric" maxlength="10" required></div>
+        </div>
+        <div class="form-check mb-2 tz-small"><input class="form-check-input" type="checkbox" id="terms" name="terms" checked required><label class="form-check-label" for="terms">أوافق على <a class="tz-auth-link" href="#">سياسة الخصوصية</a> و<a class="tz-auth-link" href="#">الشروط والأحكام</a></label></div>
+        <div class="form-check mb-4 tz-small"><input class="form-check-input" type="checkbox" id="news" name="newsletter" checked><label class="form-check-label" for="news">أريد استلام العروض والتحديثات عبر البريد الإلكتروني</label></div>
+        <button class="tz-btn tz-btn-primary tz-auth-submit" type="submit"><i class="bi bi-person-plus" aria-hidden="true"></i>إنشاء حساب</button>
+      </form>
+      <!-- BACKEND: Nafath (national SSO) redirect; data is pre-filled from Nafath after verification. -->
+      <div class="tz-nafath">
+        <div class="tz-nafath-head"><i class="bi bi-shield-fill" aria-hidden="true"></i><div><strong>التسجيل عبر نفاذ الوطني</strong><span>طريقة آمنة وسريعة للتحقق من هويتك</span></div></div>
+        <div class="mt-3"></div>
+        <a class="tz-btn tz-btn-soft" href="#"><i class="bi bi-box-arrow-in-left" aria-hidden="true"></i>تسجيل عبر نفاذ</a>
+      </div>
+      <div class="tz-or">أو</div>
+      <!-- Use each provider's official sign-in button assets per their brand guidelines in production. -->
+      <div class="tz-social"><a href="#"><i class="bi bi-google" aria-hidden="true"></i>جوجل</a><a href="#"><i class="bi bi-apple" aria-hidden="true"></i>أبل</a></div>
+      <p class="tz-auth-switch">لديك حساب بالفعل؟ <a class="tz-auth-link" href="login.html">تسجيل الدخول</a></p>

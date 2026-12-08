@@ -1,0 +1,97 @@
+<!--META {"title": "حالات الواجهة", "nav": "", "crumbs": [["حالات الواجهة", "ui-states.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">حالات الواجهة</h1>
+          <p>مرجع لفريق التطوير: الحالات المشتركة التي تُستخدم في كل الوحدات عند التحميل، أو عند عدم وجود بيانات، أو عند حدوث خطأ.</p>
+        </div>
+        <span class="tz-demo-flag"><i class="bi bi-code-slash" aria-hidden="true"></i>صفحة مرجعية، لا تظهر للمورد</span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><h2 class="tz-h2">جارٍ التحميل</h2></div>
+            <div class="tz-panel-body" aria-busy="true" aria-label="جارٍ تحميل الطلبات">
+              <div class="d-flex gap-3 align-items-center mb-3"><div class="tz-skel" style="width:44px;height:44px;border-radius:8px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:60%"></div><div class="tz-skel" style="width:35%"></div></div></div>
+              <div class="d-flex gap-3 align-items-center mb-3"><div class="tz-skel" style="width:44px;height:44px;border-radius:8px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:72%"></div><div class="tz-skel" style="width:28%"></div></div></div>
+              <div class="d-flex gap-3 align-items-center"><div class="tz-skel" style="width:44px;height:44px;border-radius:8px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:50%"></div><div class="tz-skel" style="width:40%"></div></div></div>
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-6">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><h2 class="tz-h2">لا توجد منتجات</h2></div>
+            <div class="tz-empty">
+              <span class="tz-empty-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
+              <h3>أضف أول منتج لتبدأ باستقبال الطلبات</h3>
+              <p>تصلك طلبات التسعير على المنتجات الموجودة في كتالوجك فقط.</p>
+              <a class="tz-btn tz-btn-primary" href="product-catalog.html">اختر من كتالوج المنصة</a>
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-6">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><h2 class="tz-h2">بحث بلا نتائج</h2></div>
+            <div class="tz-empty">
+              <span class="tz-empty-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+              <h3>لا توجد طلبات تطابق «محولات»</h3>
+              <p>جرّب كلمة أخرى أو أزل بعض عوامل التصفية.</p>
+              <a class="tz-btn tz-btn-secondary" href="requests.html">امسح التصفية</a>
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-6">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><h2 class="tz-h2">تعذّر الاتصال</h2></div>
+            <div class="tz-empty">
+              <span class="tz-empty-icon" style="background:var(--tz-red-50);color:var(--tz-red)"><i class="bi bi-wifi-off" aria-hidden="true"></i></span>
+              <h3>تعذّر تحميل الطلبات</h3>
+              <p>انقطع الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.</p>
+              <a class="tz-btn tz-btn-secondary" href="requests.html"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i>أعد المحاولة</a>
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-6">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><h2 class="tz-h2">لا تملك الصلاحية</h2></div>
+            <div class="tz-empty">
+              <span class="tz-empty-icon" style="background:var(--tz-paper);color:var(--tz-ink-2)"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+              <h3>تعديل الأسعار متاح لمدير الحساب فقط</h3>
+              <p>اطلب من مدير حساب منشأتك منحك صلاحية التسعير.</p>
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-6">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><h2 class="tz-h2">رسائل التنبيه</h2></div>
+            <div class="tz-panel-body d-grid gap-2">
+              <div class="tz-notice tz-notice-ok" role="status"><i class="bi bi-check2-circle" aria-hidden="true"></i><p><strong>حُفظ المنتج.</strong> يظهر الآن في كتالوجك.</p></div>
+              <div class="tz-notice tz-notice-error" role="alert"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i><p><strong>تعذّر رفع الملف.</strong> الملف أكبر من 10 ميجابايت. قسّمه إلى ملفين وارفعهما.</p></div>
+              <div class="tz-notice tz-notice-warn"><i class="bi bi-hourglass-split" aria-hidden="true"></i><p><strong>بانتظار العميل.</strong> سنبلغك فور موافقته على الانتقال.</p></div>
+              <div class="tz-notice tz-notice-info"><i class="bi bi-info-circle" aria-hidden="true"></i><p>هوية العميل محجوبة حتى المرحلة الثالثة.</p></div>
+            </div>
+          </section>
+        </div>
+        <div class="col-12">
+          <section class="tz-panel">
+            <div class="tz-panel-head"><h2 class="tz-h2">مؤشرات الحالة</h2></div>
+            <div class="tz-panel-body">
+              <h3 class="tz-h3 mb-2">الفرص المسندة (أمثلة من المتطلبات، والقائمة النهائية تُعتمد لاحقًا)</h3>
+              <div class="d-flex gap-2 flex-wrap mb-4">
+                <span class="tz-chip tz-chip-new">جديد</span><span class="tz-chip tz-chip-wait">بانتظار قرارك</span><span class="tz-chip tz-chip-ok">مقبول</span><span class="tz-chip tz-chip-bad">معتذَر عنها</span><span class="tz-chip tz-chip-work">قيد التسعير</span><span class="tz-chip tz-chip-done">تم تقديم العرض</span>
+              </div>
+              <h3 class="tz-h3 mb-2">حالات الدفع (حسب التكامل النهائي)</h3>
+              <div class="d-flex gap-2 flex-wrap mb-4">
+                <span class="tz-chip tz-chip-mute">لم يبدأ</span><span class="tz-chip tz-chip-wait">بانتظار التأكيد</span><span class="tz-chip tz-chip-ok">مدفوع</span><span class="tz-chip tz-chip-bad">فشل</span><span class="tz-chip tz-chip-mute">ملغى</span>
+              </div>
+              <h3 class="tz-h3 mb-2">موافقات مراحل المحادثة</h3>
+              <div class="tz-approvals" style="max-width:420px">
+                <div class="tz-approval"><span class="tz-ap-icon" aria-hidden="true"></span><span><b>لم يُطلب:</b> لم يطلب أي طرف الانتقال</span></div>
+                <div class="tz-approval is-req"><span class="tz-ap-icon" aria-hidden="true">…</span><span><b>طُلب الانتقال:</b> بانتظار الطرف الآخر</span></div>
+                <div class="tz-approval is-yes"><span class="tz-ap-icon" aria-hidden="true">✓</span><span><b>موافق:</b> مع التاريخ والوقت</span></div>
+                <div class="tz-approval is-no"><span class="tz-ap-icon" aria-hidden="true">×</span><span><b>غير موافق:</b> يبقى في المرحلة الحالية</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>

@@ -1,0 +1,236 @@
+<!--META {"title": "الرئيسية", "nav": "dashboard"}-->
+      <!-- BACKEND: greeting name, date and every figure on this page come from the supplier summary endpoint. -->
+      <section class="tz-greet">
+        <h1>مساء الخير، <strong>مؤسسة الرواد</strong></h1>
+        <p>الأحد 29 نوفمبر 2026 — لديك 5 أمور تنتظر ردك، أقدمها منذ يومين.</p>
+      </section>
+
+      <!-- BACKEND: show only while a commission invoice is due or overdue. -->
+      <section class="tz-due-banner is-compact mb-4" aria-label="فاتورة عمولة مستحقة">
+        <span class="tz-due-ic" aria-hidden="true"><i class="bi bi-receipt-cutoff"></i></span>
+        <div class="tz-due-txt"><small>فاتورة عمولة تسعير لشهر نوفمبر مستحقة</small><p><b class="tz-num d-inline">4,825.00 ر.س</b> · آخر موعد 10 ديسمبر (بعد 5 أيام)</p></div>
+        <div class="d-flex gap-2 align-items-center"><a class="tz-link-btn" href="commission.html">التفاصيل</a><a class="tz-btn tz-btn-primary tz-btn-sm" href="commission-pay.html"><i class="bi bi-credit-card" aria-hidden="true"></i>ادفع الآن</a></div>
+      </section>
+
+      <div class="row g-4">
+        <!-- Work queue: the first thing a supplier needs -->
+        <div class="col-xl-7">
+          <section class="tz-queue h-100" aria-labelledby="queue-title">
+            <div class="tz-queue-head">
+              <div>
+                <h2 id="queue-title">بانتظار إجرائك</h2>
+                <p>مرتبة حسب أقرب موعد</p>
+              </div>
+              <span class="tz-queue-count" aria-label="5 أمور">5</span>
+            </div>
+            <ul class="tz-queue-list">
+              <li class="tz-queue-item is-urgent">
+                <span class="tz-queue-bar" aria-hidden="true"></span>
+                <div>
+                  <a class="tz-queue-title" href="tn-077-awaiting.html">مناقصة توريد كابلات لمشروع مجمع الملقا السكني</a>
+                  <span class="tz-queue-meta">مناقصة مسندة من المنصة · <span class="is-due">آخر موعد للقرار غدًا 12:00م</span></span>
+                </div>
+                <a class="tz-btn tz-btn-primary tz-btn-sm" href="tn-077-awaiting.html">راجع وقرّر</a>
+              </li>
+              <li class="tz-queue-item is-urgent">
+                <span class="tz-queue-bar" aria-hidden="true"></span>
+                <div>
+                  <a class="tz-queue-title" href="sq-1042-boq.html">أكمل تسعير طلب «تجهيزات كهربائية — مستودع السلي»</a>
+                  <span class="tz-queue-meta">سعّرت 9 من 12 بندًا · <span class="is-due">يُغلق خلال 3 أيام</span></span>
+                </div>
+                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="sq-1042-boq.html">تابع التسعير</a>
+              </li>
+              <li class="tz-queue-item is-info">
+                <span class="tz-queue-bar" aria-hidden="true"></span>
+                <div>
+                  <a class="tz-queue-title" href="conversation-24081-s1-incoming.html">العميل ع-7731 طلب الانتقال إلى مرحلة تأكيد الاتفاق</a>
+                  <span class="tz-queue-meta">طلب TR-24081 · منذ 4 ساعات</span>
+                </div>
+                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="conversation-24081-s1-incoming.html">افتح المحادثة</a>
+              </li>
+              <li class="tz-queue-item">
+                <span class="tz-queue-bar" aria-hidden="true"></span>
+                <div>
+                  <a class="tz-queue-title" href="request-details.html">طلب تسعير جديد: حديد تسليح 12 مم — 40 طن</a>
+                  <span class="tz-queue-meta">طلب TR-24107 · وصل منذ ساعتين</span>
+                </div>
+                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="request-details.html">اعرض الطلب</a>
+              </li>
+              <li class="tz-queue-item is-error">
+                <span class="tz-queue-bar" aria-hidden="true"></span>
+                <div>
+                  <a class="tz-queue-title" href="product-import.html">3 صفوف في ملف الاستيراد تحتاج تصحيحًا</a>
+                  <span class="tz-queue-meta">products-nov.xlsx · رُفع أمس</span>
+                </div>
+                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="product-import.html">صحّح الصفوف</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Opportunities snapshot -->
+        <div class="col-xl-5">
+          <section class="tz-panel h-100" aria-labelledby="opp-title">
+            <div class="tz-panel-head">
+              <div>
+                <h2 class="tz-h2" id="opp-title">الفرص المسندة إليك</h2>
+                <p>طلبات تسعير خاصة ومناقصات من إدارة المنصة</p>
+              </div>
+            </div>
+            <div class="tz-panel-body">
+              <div class="tz-donut">
+                <svg viewBox="0 0 42 42" role="img" aria-label="توزيع 24 فرصة: 10 عروض مقدّمة، 6 مقبولة قيد التسعير، 5 مرفوضة، 3 بانتظار القرار">
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#E9EFEE" stroke-width="5"/>
+                  <!-- circumference = 100; values: 41.7 / 25 / 20.8 / 12.5 -->
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#0A4A4F" stroke-width="5" stroke-dasharray="41.7 58.3" stroke-dashoffset="25"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#7FA9A6" stroke-width="5" stroke-dasharray="25 75" stroke-dashoffset="-16.7"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#A9443B" stroke-width="5" stroke-dasharray="20.8 79.2" stroke-dashoffset="-41.7"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#B9822A" stroke-width="5" stroke-dasharray="12.5 87.5" stroke-dashoffset="-62.5"/>
+                  <text x="21" y="20.5" text-anchor="middle" font-family="Tajawal" font-size="8" font-weight="600" fill="#17302E">24</text>
+                  <text x="21" y="26.5" text-anchor="middle" font-family="Tajawal" font-size="3.2" fill="#637774">فرصة هذا العام</text>
+                </svg>
+                <ul class="tz-legend flex-grow-1">
+                  <li><i style="background:#0A4A4F"></i>عروض مقدّمة<b>10</b></li>
+                  <li><i style="background:#7FA9A6"></i>مقبولة وقيد التسعير<b>6</b></li>
+                  <li><i style="background:#A9443B"></i>مرفوضة<b>5</b></li>
+                  <li><i style="background:#B9822A"></i>بانتظار قرارك<b>3</b></li>
+                </ul>
+              </div>
+              <h3 class="tz-h3 mt-4 mb-2">أقرب المواعيد</h3>
+              <ul class="list-unstyled m-0 tz-small">
+                <li class="d-flex justify-content-between gap-2 py-2 border-bottom"><a href="tn-077-awaiting.html">قرار مناقصة TN-077</a><span class="tz-chip tz-chip-wait">غدًا 12:00م</span></li>
+                <li class="d-flex justify-content-between gap-2 py-2 border-bottom"><a href="sq-1042-boq.html">تسعير طلب SQ-1042</a><span class="tz-muted">2 ديسمبر</span></li>
+                <li class="d-flex justify-content-between gap-2 py-2"><a href="tn-071-financial.html">تسعير مناقصة TN-071</a><span class="tz-muted">8 ديسمبر</span></li>
+              </ul>
+            </div>
+            <div class="tz-panel-foot d-flex gap-3 flex-wrap">
+              <a class="tz-link-more" href="quotations.html">طلبات التسعير الخاصة (3)</a>
+                            <a class="tz-link-more" href="tenders.html">المناقصات (2)</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Key figures as a single ledger strip -->
+      <section class="tz-ledger mt-4" aria-label="ملخص النشاط">
+        <div class="tz-ledger-cell">
+          <span class="tz-ledger-label"><i class="bi bi-box-seam" aria-hidden="true"></i>منتجاتي المسجّلة</span>
+          <div class="tz-ledger-value tz-odo" aria-label="248" role="text"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:2;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:4;--i:1"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:8;--i:2"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div>
+          <span class="tz-ledger-note">190 أضفتها، 58 من كتالوج المنصة · <a href="products.html">إدارة</a></span>
+        </div>
+        <div class="tz-ledger-cell">
+          <span class="tz-ledger-label"><i class="bi bi-inbox" aria-hidden="true"></i>طلبات التسعير المستلمة</span>
+          <div class="tz-ledger-value tz-odo" aria-label="37" role="text"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:3;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:7;--i:1"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div>
+          <span class="tz-ledger-note"><span class="tz-trend-up">+8</span> عن أكتوبر · <a href="requests.html">الطلبات</a></span>
+        </div>
+        <div class="tz-ledger-cell">
+          <span class="tz-ledger-label"><i class="bi bi-file-earmark-bar-graph" aria-hidden="true"></i>ظهور في تقارير التسعير</span>
+          <div class="tz-ledger-value tz-odo" aria-label="112" role="text"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:1;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:1;--i:1"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:2;--i:2"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div>
+          <span class="tz-ledger-note">في 43 منتجًا مختلفًا · <a href="analytics.html">التفاصيل</a></span>
+        </div>
+        <div class="tz-ledger-cell">
+          <span class="tz-ledger-label"><i class="bi bi-trophy" aria-hidden="true"></i>ضمن أفضل 3 موردين</span>
+          <div class="tz-ledger-value tz-odo" aria-label="41%" role="text"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:4;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:1;--i:1"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-s">%</span></span></div>
+          <span class="tz-ledger-note">من مرات ظهورك هذا الشهر · <a href="analytics.html#ranking">الترتيب</a></span>
+        </div>
+      </section>
+
+      <div class="row g-4 mt-0">
+        <!-- Recent requests -->
+        <div class="col-xl-7">
+          <section class="tz-panel h-100" aria-labelledby="req-title">
+            <div class="tz-panel-head">
+              <h2 class="tz-h2" id="req-title">أحدث الطلبات الواردة</h2>
+              <a class="tz-link-more" href="requests.html">كل الطلبات</a>
+            </div>
+            <div class="tz-table-wrap">
+              <table class="tz-table is-stack">
+                <thead><tr><th>الطلب</th><th>العميل</th><th>البنود</th><th>الحالة</th><th>آخر تحديث</th></tr></thead>
+                <tbody>
+                  <tr class="tz-unread">
+                    <td class="is-main"><a class="tz-row-link" href="request-details.html">حديد تسليح 12 مم<span class="tz-row-sub">TR-24107</span></a></td>
+                    <td data-label="العميل"><span class="tz-masked">ع-9024</span></td>
+                    <td data-label="البنود" class="tz-num">2</td>
+                    <td data-label="الحالة"><span class="tz-chip tz-chip-new">جديد</span></td>
+                    <td data-label="آخر تحديث" class="tz-muted tz-small">منذ ساعتين</td>
+                  </tr>
+                  <tr>
+                    <td class="is-main"><a class="tz-row-link" href="request-details.html">كابلات نحاس وأنابيب PVC<span class="tz-row-sub">TR-24081</span></a></td>
+                    <td data-label="العميل"><span class="tz-masked">ع-7731</span></td>
+                    <td data-label="البنود" class="tz-num">5</td>
+                    <td data-label="الحالة"><span class="tz-chip tz-chip-wait">بانتظار موافقتك</span></td>
+                    <td data-label="آخر تحديث" class="tz-muted tz-small">منذ 4 ساعات</td>
+                  </tr>
+                  <tr>
+                    <td class="is-main"><a class="tz-row-link" href="request-details.html">إنارة LED للمستودعات<span class="tz-row-sub">TR-24052</span></a></td>
+                    <td data-label="العميل"><span class="tz-masked">ع-3118</span></td>
+                    <td data-label="البنود" class="tz-num">3</td>
+                    <td data-label="الحالة"><span class="tz-chip tz-chip-work">قيد النقاش</span></td>
+                    <td data-label="آخر تحديث" class="tz-muted tz-small">أمس</td>
+                  </tr>
+                  <tr>
+                    <td class="is-main"><a class="tz-row-link" href="request-details.html">أسمنت بورتلاندي مقاوم<span class="tz-row-sub">TR-23990</span></a></td>
+                    <td data-label="العميل"><span class="tz-masked">ع-5502</span></td>
+                    <td data-label="البنود" class="tz-num">1</td>
+                    <td data-label="الحالة"><span class="tz-chip tz-chip-ok">تمت مشاركة التواصل</span></td>
+                    <td data-label="آخر تحديث" class="tz-muted tz-small">24 نوفمبر</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sector demand -->
+        <div class="col-xl-5">
+          <section class="tz-panel h-100" aria-labelledby="demand-title">
+            <div class="tz-panel-head">
+              <div>
+                <h2 class="tz-h2" id="demand-title">الأكثر طلبًا في قطاعك</h2>
+                <p>مواد البناء والكهرباء · آخر 30 يومًا</p>
+              </div>
+            </div>
+            <div class="tz-panel-body">
+              <ul class="tz-bars">
+                <li class="is-mine"><span>كابل نحاس 4×16 مم</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:92%"></span></span><span class="tz-bar-val">184</span></li>
+                <li><span>حديد تسليح 12 مم</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:78%"></span></span><span class="tz-bar-val">156</span></li>
+                <li class="is-mine"><span>أنبوب PVC 4 إنش</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:61%"></span></span><span class="tz-bar-val">122</span></li>
+                <li><span>لوحة توزيع 24 خط</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:44%"></span></span><span class="tz-bar-val">88</span></li>
+                <li><span>كشاف LED 100 واط</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:37%"></span></span><span class="tz-bar-val">74</span></li>
+              </ul>
+              <p class="tz-small tz-muted mt-3 mb-0"><i class="bi bi-square-fill" style="color:var(--tz-brass)" aria-hidden="true"></i> منتجات موجودة في كتالوجك. حديد التسليح ولوحات التوزيع غير مضافة بعد.</p>
+            </div>
+            <div class="tz-panel-foot">
+              <a class="tz-link-more" href="product-catalog.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>أضف من كتالوج المنصة</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Activity trend -->
+      <section class="tz-panel mt-4" aria-labelledby="trend-title">
+        <div class="tz-panel-head">
+          <div>
+            <h2 class="tz-h2" id="trend-title">الطلبات والظهور في التقارير</h2>
+            <p>آخر 6 أشهر</p>
+          </div>
+          <ul class="tz-legend d-flex flex-row gap-3">
+            <li><i style="background:#0A4A4F"></i>طلبات مستلمة</li>
+            <li><i style="background:#B9822A"></i>ظهور في التقارير ÷ 3</li>
+          </ul>
+        </div>
+        <div class="tz-panel-body">
+          <svg class="tz-chart" viewBox="0 0 720 220" role="img" aria-label="الطلبات المستلمة: يونيو 18، يوليو 22، أغسطس 20، سبتمبر 26، أكتوبر 29، نوفمبر 37">
+            <defs><linearGradient id="tzArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0A4A4F" stop-opacity=".16"/><stop offset="1" stop-color="#0A4A4F" stop-opacity="0"/></linearGradient></defs>
+            <line class="grid" x1="40" x2="700" y1="20" y2="20"/><line class="grid" x1="40" x2="700" y1="70" y2="70"/><line class="grid" x1="40" x2="700" y1="120" y2="120"/><line class="grid" x1="40" x2="700" y1="170" y2="170"/>
+            <text x="30" y="24" text-anchor="end">40</text><text x="30" y="74" text-anchor="end">30</text><text x="30" y="124" text-anchor="end">20</text><text x="30" y="174" text-anchor="end">10</text>
+            <!-- x positions (RTL: oldest on the right) -->
+            <path class="area" d="M680 130 L548 110 L416 120 L284 90 L152 75 L40 35 L40 190 L680 190 Z"/>
+            <polyline class="line" points="680,130 548,110 416,120 284,90 152,75 40,35"/>
+            <polyline class="line-2" points="680,150 548,138 416,128 284,112 152,100 40,83"/>
+            <circle class="dot" cx="40" cy="35" r="4.5"/>
+            <text x="680" y="210" text-anchor="middle">يونيو</text><text x="548" y="210" text-anchor="middle">يوليو</text><text x="416" y="210" text-anchor="middle">أغسطس</text><text x="284" y="210" text-anchor="middle">سبتمبر</text><text x="152" y="210" text-anchor="middle">أكتوبر</text><text x="40" y="210" text-anchor="middle">نوفمبر</text>
+            <text x="54" y="52" text-anchor="start" style="fill:#17302E;font-weight:600">37 طلبًا</text>
+          </svg>
+        </div>
+      </section>

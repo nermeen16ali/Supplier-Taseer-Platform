@@ -1,0 +1,49 @@
+<!--META {"title": "إضافة منتج من {{SOURCE}}", "nav": "products", "back": ["منتجاتي", "products.html"], "crumbs": [["منتجاتي", "products.html"], ["إضافة منتج", "product-add.html"], ["{{SOURCE}}", "{{OUT}}"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">إضافة منتج</h1>
+          <p>اختر طريقة الإضافة الأنسب لك. إن كان المنتج موجودًا في كتالوج المنصة فاختره بدل إنشائه من جديد.</p>
+        </div>
+      </div>
+
+{{CHOOSER}}
+
+      <!-- BACKEND: lookup by {{SOURCE}} product number (server-side integration). Matches render as the radio list below.
+           Picking a product reveals category, read-only source details and the remaining fields (CSS only). -->
+      <form class="tz-panel tz-src tz-wiz" action="{{OUT2}}" method="get">
+{{PICKS}}
+          <div class="tz-wiz-head">
+            <p class="tz-wiz-count">الخطوة 1 من 2</p>
+            <ol class="tz-steps tz-wiz-steps" aria-label="خطوات الإضافة من {{SOURCE}}">
+              <li class="is-current" aria-current="step"><span>اختر المنتج من {{SOURCE}}</span></li>
+              <li><span>أكمل بيانات العرض</span></li>
+            </ol>
+          </div>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">ابحث عن المنتج في {{SOURCE}}</h2><p>{{LOOKUP_HINT}}</p></header>
+          <label class="form-label" for="src-no">{{ID_LABEL}}<span class="tz-req">*</span></label>
+          <div class="tz-lookup">
+            <input class="form-control tz-ltr" id="src-no" name="source_no" dir="ltr" inputmode="numeric" value="{{QUERY}}" placeholder="{{ID_EXAMPLE}}" required>
+            <button class="tz-btn tz-btn-primary" type="submit" formaction="{{OUT}}" formmethod="get" name="lookup" value="1"><i class="bi bi-search" aria-hidden="true"></i>ابحث</button>
+          </div>
+          <div class="tz-field-note mt-2">وجدنا {{COUNT}} منتجات مطابقة للرقم {{QUERY}}. اختر المنتج الذي توفّره.</div>
+          <ul class="tz-results" aria-label="نتائج البحث">
+{{RESULTS}}
+          </ul>
+          <p class="tz-small tz-muted mt-3 mb-0">لم تجد المنتج؟ تأكد من الرقم، أو <a href="product-add.html">أضفه يدويًا</a>.</p>
+        </section>
+
+        <p class="tz-pick-empty"><i class="bi bi-hand-index" aria-hidden="true"></i>اختر منتجًا من النتائج لتظهر بياناته، ثم انتقل للخطوة التالية.</p>
+
+        <div class="tz-after-pick">
+          <section class="tz-form-section">
+            <header><h2 class="tz-h2">بيانات المنتج من {{SOURCE}}</h2><p>للقراءة فقط. تأكد أنه المنتج الذي توفّره قبل المتابعة.</p></header>
+{{DETAILS}}
+          </section>
+          <div class="tz-panel-foot tz-wiz-foot">
+            <button class="tz-btn tz-btn-primary" type="submit">التالي: أكمل بيانات العرض<i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <a class="tz-btn tz-btn-secondary" href="products.html">إلغاء</a>
+          </div>
+        </div>
+      </form>

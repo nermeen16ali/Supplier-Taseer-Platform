@@ -1,0 +1,44 @@
+<!--META {"title": "طلب دعم جديد", "nav": "help", "crumbs": [["مركز المساعدة", "user-guide.html"], ["طلبات الدعم", "support.html"], ["طلب جديد", "support-new.html"]]}-->
+      <nav class="tz-hubnav" aria-label="مركز المساعدة">
+        <a href="user-guide.html"><i class="bi bi-journal-text" aria-hidden="true"></i>دليل الاستخدام</a>
+        <a href="support.html" class="is-on" aria-current="page"><i class="bi bi-headset" aria-hidden="true"></i>طلبات الدعم <span class="tz-count">2</span></a>
+        <label class="tz-hubnav-chat" for="help-open"><i class="bi bi-chat-dots" aria-hidden="true"></i>محادثة فورية</label>
+      </nav>
+      <div class="tz-page-head">
+        <div><h1 class="tz-h1">طلب دعم جديد</h1><p>صف المشكلة بوضوح ليصل ردنا أسرع. سنبلغك بكل رد بالبريد والإشعارات.</p></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <form class="tz-panel" action="#" method="post" aria-labelledby="nf-h" enctype="multipart/form-data">
+            <div class="tz-panel-head"><h2 class="tz-h2" id="nf-h">تفاصيل الطلب</h2></div>
+            <div class="tz-panel-body">
+              <fieldset class="mb-4"><legend class="form-label">بماذا يتعلق طلبك؟<span class="tz-req">*</span></legend><div class="tz-perms is-2"><label class="tz-perm" for="c-acc"><input class="form-check-input" type="radio" name="cat" id="c-acc"><span><b><i class="bi bi-patch-check" aria-hidden="true"></i> الحساب والتوثيق</b><small>ملف المنشأة، الوثائق، الدخول</small></span></label><label class="tz-perm" for="c-bill"><input class="form-check-input" type="radio" name="cat" id="c-bill" checked><span><b><i class="bi bi-receipt" aria-hidden="true"></i> العمولة والفوترة</b><small>الفواتير، الدفع، التصريح بالمبيعات</small></span></label><label class="tz-perm" for="c-deal"><input class="form-check-input" type="radio" name="cat" id="c-deal"><span><b><i class="bi bi-chat-left-text" aria-hidden="true"></i> عميل أو محادثة</b><small>طلب تسعير، سلوك عميل، مراحل المحادثة</small></span></label><label class="tz-perm" for="c-opp"><input class="form-check-input" type="radio" name="cat" id="c-opp"><span><b><i class="bi bi-briefcase" aria-hidden="true"></i> المناقصات والطلبات الخاصة</b><small>المواعيد، المستندات، النتائج</small></span></label><label class="tz-perm" for="c-tech"><input class="form-check-input" type="radio" name="cat" id="c-tech"><span><b><i class="bi bi-bug" aria-hidden="true"></i> مشكلة تقنية</b><small>خطأ في صفحة، الاستيراد، الصور</small></span></label></div></fieldset>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="n-rel">العنصر المرتبط<span class="tz-opt">اختياري</span></label><select class="form-select" id="n-rel"><option>فاتورة نوفمبر 2026 · CM-2611-0418</option><option>فاتورة أكتوبر 2026 · CM-2610-0377</option><option>لا يرتبط بعنصر محدد</option></select><div class="form-text">تتغير القائمة حسب التصنيف.</div></div>
+                <div class="col-md-6"><label class="form-label" for="n-subj">الموضوع<span class="tz-req">*</span></label><input class="form-control" id="n-subj" value="مبلغ العمولة أعلى من مبيعاتي المصرّح بها" maxlength="100" required></div>
+                <div class="col-12"><label class="form-label" for="n-desc">وصف المشكلة<span class="tz-req">*</span></label><textarea class="form-control" id="n-desc" rows="5" required placeholder="ماذا حدث؟ ماذا توقعت؟ ومتى بدأت المشكلة؟"></textarea><div class="form-text">اذكر الأرقام المرجعية (رقم الطلب، الفاتورة، المناقصة) إن وُجدت.</div></div>
+                <div class="col-12"><span class="form-label d-block">المرفقات<span class="tz-opt">اختياري</span></span>
+                  <label class="tz-dropzone d-block" for="n-files" style="padding:1.1rem"><i class="bi bi-paperclip" aria-hidden="true"></i><p><strong>أرفق لقطة شاشة أو ملفًا</strong> · PNG أو JPG أو PDF حتى 10 ميجابايت، 5 ملفات كحد أقصى</p><input class="visually-hidden" type="file" id="n-files" multiple accept=".png,.jpg,.jpeg,.pdf"></label></div>
+              </div>
+            </div>
+            <div class="tz-panel-foot d-flex gap-2"><a class="tz-btn tz-btn-primary" href="#sent"><i class="bi bi-send" aria-hidden="true"></i>أرسل الطلب</a><a class="tz-btn tz-btn-secondary" href="support.html">إلغاء</a></div>
+          </form>
+        </div>
+        <aside class="col-xl-4">
+          <section class="tz-panel tz-pcard mb-4"><div class="tz-panel-body">
+            <h2 class="tz-h3 mb-2"><i class="bi bi-lightbulb" aria-hidden="true"></i> قد تجد الإجابة هنا</h2>
+            <p class="tz-small tz-muted mb-2">مقالات مرتبطة بـ «العمولة والفوترة»:</p>
+            <ul class="tz-sugg"><li><a href="user-guide.html#commission">كيف تُحتسب عمولة تسعير؟</a></li><li><a href="user-guide.html#commission">دورة الفوترة ومواعيد الدفع</a></li><li><a href="user-guide.html#faq">هل تُحتسب العمولة على الربح؟</a></li></ul>
+          </div></section>
+          <section class="tz-panel tz-pcard"><div class="tz-panel-body">
+            <h2 class="tz-h3 mb-2"><i class="bi bi-clock-history" aria-hidden="true"></i> متى نرد؟</h2>
+            <p class="tz-small tz-ink-2 mb-0">خلال 4 ساعات عمل عادةً. طلبات الفوترة والتوثيق لها أولوية لأنها قد توقف حسابك.</p>
+          </div></section>
+        </aside>
+      </div>
+
+<!--DIALOGS-->
+<div class="tz-dialog" id="sent" role="dialog" aria-modal="true" aria-labelledby="sent-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="sent-t">أُرسل طلبك</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body"><p>رقم الطلب <strong dir="ltr">SR-1092</strong>. سنرد عادةً خلال 4 ساعات عمل، وستصلك رسالة بالبريد والإشعارات عند الرد.</p></div>
+  <footer><a class="tz-btn tz-btn-primary" href="support.html">عرض طلباتي</a><a class="tz-btn tz-btn-secondary" href="index.html">العودة للرئيسية</a></footer></div></div>

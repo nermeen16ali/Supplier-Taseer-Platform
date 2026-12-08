@@ -1,0 +1,68 @@
+<!--META {"title": "إضافة منتج · الصور والوصف", "nav": "products", "crumbs": [["منتجاتي", "products.html"], ["إضافة منتج", "product-add.html"], ["الصور والوصف", "product-add-2.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">إضافة منتج</h1>
+          <p>إدخال يدوي · تُحفظ بياناتك عند الانتقال بين الخطوات، ويمكنك العودة لأي خطوة مكتملة.</p>
+        </div>
+        <a class="tz-btn tz-btn-secondary tz-btn-sm" href="product-add.html#methods"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>غيّر طريقة الإضافة</a>
+      </div>
+
+      <!-- BACKEND: each step posts and validates its own fields, then redirects to the next step. «احفظ كمسودة» saves without validation. -->
+      <form class="tz-panel tz-wiz" action="product-add-3.html" method="get" enctype="multipart/form-data" novalidate>
+          <div class="tz-wiz-head">
+            <p class="tz-wiz-count">الخطوة 2 من 4</p>
+            <ol class="tz-steps tz-wiz-steps" aria-label="خطوات إضافة المنتج">
+              <li class="is-done"><a href="product-add.html">المعلومات الأساسية<span class="visually-hidden"> (مكتملة، عدّلها)</span></a></li>
+              <li class="is-current" aria-current="step"><span>الصور والوصف</span></li>
+              <li><span>السعر والتغطية</span></li>
+              <li><span>المراجعة والنشر</span></li>
+            </ol>
+          </div>
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">صور المنتج</h2><p>أضف حتى 8 صور بصيغة JPG أو PNG أو WebP، وبحجم لا يتجاوز 5 ميجابايت للصورة. تظهر الصورة الرئيسية أولًا للعملاء.</p></header>
+          <!-- BACKEND: multiple upload (images[]). Order, main image and removal are saved server-side; buttons below need JS or server actions. -->
+          <ul class="tz-gallery" aria-label="الصور المرفوعة">
+            <li class="tz-gallery-item is-main">
+              <img src="assets/img/products/product-example-thumb.jpg" alt="الصورة 1 من 3" width="240" height="240">
+              <span class="tz-gallery-badge">الصورة الرئيسية</span>
+              <span class="tz-gallery-acts"><button class="tz-act is-danger" type="button" aria-label="حذف الصورة 1"><i class="bi bi-trash3" aria-hidden="true"></i></button></span>
+            </li>
+            <li class="tz-gallery-item">
+              <img src="assets/img/products/product-example-thumb.jpg" alt="الصورة 2 من 3" width="240" height="240" style="object-position:20% 60%;transform:scale(1.35)">
+              <span class="tz-gallery-acts"><button class="tz-act" type="button" aria-label="اجعلها الصورة الرئيسية"><i class="bi bi-star" aria-hidden="true"></i></button><button class="tz-act is-danger" type="button" aria-label="حذف الصورة 2"><i class="bi bi-trash3" aria-hidden="true"></i></button></span>
+            </li>
+            <li class="tz-gallery-item">
+              <img src="assets/img/products/product-example-thumb.jpg" alt="الصورة 3 من 3" width="240" height="240" style="object-position:75% 40%;transform:scale(1.6)">
+              <span class="tz-gallery-acts"><button class="tz-act" type="button" aria-label="اجعلها الصورة الرئيسية"><i class="bi bi-star" aria-hidden="true"></i></button><button class="tz-act is-danger" type="button" aria-label="حذف الصورة 3"><i class="bi bi-trash3" aria-hidden="true"></i></button></span>
+            </li>
+            <li>
+              <label class="tz-gallery-add" for="p-images">
+                <i class="bi bi-images" aria-hidden="true"></i>
+                <strong>أضف صورًا</strong>
+                <span>اسحبها هنا أو اختر من جهازك</span>
+                <input class="visually-hidden" type="file" id="p-images" name="images[]" accept="image/png,image/jpeg,image/webp" multiple>
+              </label>
+            </li>
+          </ul>
+          <p class="form-text mt-2 mb-0">3 من 8 صور. يمكنك اختيار عدة صور مرة واحدة.</p>
+        </section>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">وصف المنتج</h2><p>اذكر الاستخدام والمواصفات التي يسأل عنها العملاء عادةً.</p></header>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="p-desc-ar">وصف المنتج بالعربية<span class="tz-req">*</span></label>
+              <textarea class="form-control" id="p-desc-ar" name="description_ar" lang="ar" rows="5" required>كابل نحاس رباعي الأقطاب مقطع 16 مم²، عزل XLPE وغلاف PVC، مناسب للتمديدات الأرضية والهوائية حتى 1 كيلوفولت.</textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="p-desc-en">وصف المنتج بالإنجليزية<span class="tz-req">*</span></label>
+              <textarea class="form-control tz-ltr" id="p-desc-en" name="description_en" lang="en" dir="ltr" rows="5" required>Four-core copper cable, 16 mm² cross-section, XLPE insulation with PVC sheath. Suitable for underground and overhead installations up to 1 kV.</textarea>
+            </div>
+          </div>
+        </section>
+        <div class="tz-panel-foot tz-wiz-foot">
+          <button class="tz-btn tz-btn-primary" type="submit">التالي: السعر والتغطية<i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+          <a class="tz-btn tz-btn-secondary" href="product-add.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>السابق</a>
+          <button class="tz-btn tz-btn-ghost tz-wiz-draft" type="submit" name="save_draft" value="1" formnovalidate><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i>احفظ كمسودة</button>
+        </div>
+      </form>

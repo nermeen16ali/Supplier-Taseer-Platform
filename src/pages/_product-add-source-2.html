@@ -1,0 +1,58 @@
+<!--META {"title": "إضافة منتج من {{SOURCE}} · بيانات العرض", "nav": "products", "crumbs": [["منتجاتي", "products.html"], ["إضافة منتج", "product-add.html"], ["{{SOURCE}}", "{{OUT}}"], ["بيانات العرض", "{{OUT2}}"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">إضافة منتج من {{SOURCE}}</h1>
+          <p>بيانات المنتج محفوظة من {{SOURCE}}. أكمل الآن ما يخصك: التصنيف والصور والسعر والتغطية.</p>
+        </div>
+        <a class="tz-btn tz-btn-secondary tz-btn-sm" href="product-add.html#methods"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>غيّر طريقة الإضافة</a>
+      </div>
+
+      <!-- BACKEND: the picked source product id arrives from step 1 (source_product). Its data stays read-only and is synced from {{SOURCE}}. -->
+      <form class="tz-panel tz-wiz" action="products.html" method="get" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="source_product" value="{{PID}}">
+          <div class="tz-wiz-head">
+            <p class="tz-wiz-count">الخطوة 2 من 2</p>
+            <ol class="tz-steps tz-wiz-steps" aria-label="خطوات الإضافة من {{SOURCE}}">
+              <li class="is-done"><a href="{{OUT}}">اختر المنتج من {{SOURCE}}<span class="visually-hidden"> (مكتملة، عدّلها)</span></a></li>
+              <li class="is-current" aria-current="step"><span>أكمل بيانات العرض</span></li>
+            </ol>
+          </div>
+
+        <section class="tz-form-section">
+          <div class="tz-src-chosen">
+            <img src="assets/img/products/product-example-thumb.jpg" alt="" width="88" height="88">
+            <div class="tz-src-chosen-main">
+              <span class="tz-src-badge"><i class="bi bi-cloud-check" aria-hidden="true"></i>من {{SOURCE}} · للقراءة فقط</span>
+              <b>{{PNAME}}</b>
+              <small><span dir="ltr">{{PID}}</span> · {{PMETA}}</small>
+            </div>
+            <a class="tz-btn tz-btn-secondary tz-btn-sm" href="{{OUT}}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>غيّر المنتج</a>
+          </div>
+          <details class="tz-perm-more mt-3">
+            <summary>كل بيانات المنتج من {{SOURCE}}</summary>
+{{PDETAIL}}
+          </details>
+        </section>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">تصنيف المنتج</h2><p>اقترحناه من بيانات {{SOURCE}}. غيّره إن لزم.</p></header>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="s-sector">القطاع<span class="tz-req">*</span></label>
+              <select class="form-select" id="s-sector" name="sector" required><option value="">اختر القطاع</option><option selected>{{SECTOR}}</option><option>السباكة</option><option>مواد البناء</option><option>الإنارة</option></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="s-cat">فئة المنتج<span class="tz-req">*</span></label>
+              <select class="form-select" id="s-cat" name="category" required><option value="">اختر الفئة</option><option selected>{{CATEGORY}}</option><option>مفاتيح ومقابس</option><option>قواطع</option></select>
+            </div>
+          </div>
+        </section>
+
+{{REST}}
+
+        <div class="tz-panel-foot tz-wiz-foot">
+          <button class="tz-btn tz-btn-primary" type="submit"><i class="bi bi-check2" aria-hidden="true"></i>أضف المنتج</button>
+          <a class="tz-btn tz-btn-secondary" href="{{OUT}}"><i class="bi bi-arrow-right" aria-hidden="true"></i>السابق</a>
+          <button class="tz-btn tz-btn-ghost tz-wiz-draft" type="submit" name="save_draft" value="1" formnovalidate><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i>احفظ كمسودة</button>
+        </div>
+      </form>

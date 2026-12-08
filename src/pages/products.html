@@ -1,0 +1,129 @@
+<!--META {"title": "منتجاتي", "nav": "products", "crumbs": [["منتجاتي", "products.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">منتجاتي</h1>
+          <p>المنتجات المرتبطة بحسابك. يصلك طلب التسعير عندما يطلب عميل منتجًا من هذه القائمة.</p>
+        </div>
+        <div class="tz-page-actions">
+          <a class="tz-btn tz-btn-secondary" href="product-import.html"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>استيراد من Excel</a>
+          <a class="tz-btn tz-btn-secondary" href="product-catalog.html"><i class="bi bi-collection" aria-hidden="true"></i>اختر من كتالوج المنصة</a>
+          <a class="tz-btn tz-btn-primary" href="product-add.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>أضف منتجًا</a>
+        </div>
+      </div>
+
+      <section class="tz-panel tz-ftabs">
+        <!-- Working tabs (CSS only). BACKEND: counts come from the server; can switch to ?source= filtering. -->
+        <input class="tz-f" type="radio" name="f" id="f0" checked>
+        <input class="tz-f" type="radio" name="f" id="f1">
+        <input class="tz-f" type="radio" name="f" id="f2">
+        <input class="tz-f" type="radio" name="f" id="f3">
+        <input class="tz-f" type="radio" name="f" id="f4">
+        <div class="tz-ftabs-nav" role="tablist" aria-label="مصدر المنتج">
+          <label for="f0">الكل <span class="tz-count">7</span></label>
+          <label for="f1">أضفتها بنفسي <span class="tz-count">4</span></label>
+          <label for="f2">من كتالوج المنصة <span class="tz-count">2</span></label>
+          <label for="f3">مستوردة من Excel <span class="tz-count">1</span></label>
+          <label for="f4">موقوفة <span class="tz-count">1</span></label>
+        </div>
+        <form class="tz-toolbar" action="products.html" method="get">
+          <label class="tz-field-search">
+            <span class="visually-hidden">ابحث في منتجاتك</span>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input class="tz-input" type="search" name="q" placeholder="اسم المنتج أو الرمز">
+          </label>
+          <select class="tz-select" name="sector" aria-label="القطاع">
+            <option>كل القطاعات</option><option>الكهرباء</option><option>السباكة</option><option>مواد البناء</option><option>الإنارة</option>
+          </select>
+          <select class="tz-select" name="status" aria-label="الحالة">
+            <option>كل الحالات</option><option>نشط</option><option>موقوف</option>
+          </select>
+          <select class="tz-select" name="sort" aria-label="الترتيب">
+            <option>الأكثر طلبًا</option><option>الأحدث إضافة</option><option>الاسم</option>
+          </select>
+          <button class="tz-btn tz-btn-secondary" type="submit">تطبيق</button>
+        </form>
+
+        <div class="tz-table-wrap tz-fbody">
+          <table class="tz-table is-stack">
+            <thead>
+              <tr><th>المنتج</th><th>القطاع</th><th>الوحدة</th><th>المصدر</th><th class="is-num">طلبات العملاء</th><th class="is-num">ظهور في التقارير</th><th>الحالة</th><th class="tz-th-acts">الإجراءات</th></tr>
+            </thead>
+            <tbody>
+              <tr data-f="1">
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">كابل نحاس 4×16 مم معزول XLPE<span class="tz-row-sub">CU-416-XL</span></a></div></td>
+                <td data-label="القطاع">الكهرباء</td>
+                <td data-label="الوحدة">متر طولي</td>
+                <td data-label="المصدر"><span class="tz-tag is-own">أضفته</span></td>
+                <td data-label="طلبات العملاء" class="is-num">10</td>
+                <td data-label="ظهور في التقارير" class="is-num">15</td>
+                <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="2">
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">أنبوب PVC ضغط عالٍ 4 إنش<span class="tz-row-sub">PVC-4-HP</span></a></div></td>
+                <td data-label="القطاع">السباكة</td>
+                <td data-label="الوحدة">قطعة 6 م</td>
+                <td data-label="المصدر"><span class="tz-tag">كتالوج المنصة</span></td>
+                <td data-label="طلبات العملاء" class="is-num">8</td>
+                <td data-label="ظهور في التقارير" class="is-num">11</td>
+                <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><span class="tz-act is-disabled" tabindex="0" role="img" aria-label="منتجات الكتالوج تُعدَّل من إدارة المنصة"><i class="bi bi-pencil" aria-hidden="true"></i></span><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="1">
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">كشاف LED صناعي 150 واط<span class="tz-row-sub">LED-HB-150</span></a></div></td>
+                <td data-label="القطاع">الإنارة</td>
+                <td data-label="الوحدة">قطعة</td>
+                <td data-label="المصدر"><span class="tz-tag is-own">أضفته</span></td>
+                <td data-label="طلبات العملاء" class="is-num">6</td>
+                <td data-label="ظهور في التقارير" class="is-num">9</td>
+                <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="3">
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">مفتاح إنارة مزدوج 16 أمبير<span class="tz-row-sub">SW-D16</span></a></div></td>
+                <td data-label="القطاع">الكهرباء</td>
+                <td data-label="الوحدة">علبة 20 قطعة</td>
+                <td data-label="المصدر"><span class="tz-tag">مستورد</span></td>
+                <td data-label="طلبات العملاء" class="is-num">4</td>
+                <td data-label="ظهور في التقارير" class="is-num">5</td>
+                <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="2">
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">أسمنت بورتلاندي مقاوم للكبريتات<span class="tz-row-sub">CEM-SRC-50</span></a></div></td>
+                <td data-label="القطاع">مواد البناء</td>
+                <td data-label="الوحدة">كيس 50 كجم</td>
+                <td data-label="المصدر"><span class="tz-tag">كتالوج المنصة</span></td>
+                <td data-label="طلبات العملاء" class="is-num">3</td>
+                <td data-label="ظهور في التقارير" class="is-num">7</td>
+                <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><span class="tz-act is-disabled" tabindex="0" role="img" aria-label="منتجات الكتالوج تُعدَّل من إدارة المنصة"><i class="bi bi-pencil" aria-hidden="true"></i></span><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="1 4">
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">لوحة توزيع فرعية 12 خط<span class="tz-row-sub">DB-12-IP</span></a></div></td>
+                <td data-label="القطاع">الكهرباء</td>
+                <td data-label="الوحدة">قطعة</td>
+                <td data-label="المصدر"><span class="tz-tag is-own">أضفته</span></td>
+                <td data-label="طلبات العملاء" class="is-num">0</td>
+                <td data-label="ظهور في التقارير" class="is-num">0</td>
+                <td data-label="الحالة"><span class="tz-chip tz-chip-mute">موقوف</span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act" href="product-details.html" aria-label="إعادة التفعيل"><i class="bi bi-play-circle" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="1">
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">دهان أكريليك خارجي أبيض<span class="tz-row-sub">PNT-AC-18</span></a></div></td>
+                <td data-label="القطاع">مواد البناء</td>
+                <td data-label="الوحدة">جالون 18 لتر</td>
+                <td data-label="المصدر"><span class="tz-tag is-own">أضفته</span></td>
+                <td data-label="طلبات العملاء" class="is-num">2</td>
+                <td data-label="ظهور في التقارير" class="is-num">3</td>
+                <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tz-pager">
+          <span>عرض <span class="tz-fnote" data-f="0">7 منتجات</span><span class="tz-fnote" data-f="1">4 منتجات</span><span class="tz-fnote" data-f="2">منتجين</span><span class="tz-fnote" data-f="3">منتج واحد</span><span class="tz-fnote" data-f="4">منتج واحد</span></span>
+          <span class="tz-xs">بيانات توضيحية: العدد الفعلي والصفحات من الخادم</span>
+        </div>
+      </section>

@@ -1,0 +1,115 @@
+<!--META {"title": "استيراد المنتجات", "nav": "products", "crumbs": [["منتجاتي", "products.html"], ["استيراد من Excel", "product-import.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">استيراد المنتجات من Excel</h1>
+          <p>لن يُضاف أي منتج قبل أن تراجع الصفوف وتؤكد. الصفوف التي فيها أخطاء لا تُضاف حتى تصححها.</p>
+        </div>
+        <div class="tz-page-actions"><a class="tz-btn tz-btn-secondary" href="#" download><i class="bi bi-download" aria-hidden="true"></i>نزّل القالب (xlsx)</a></div>
+      </div>
+
+      <section class="tz-panel mb-4">
+        <div class="tz-panel-body">
+          <ol class="tz-steps" aria-label="خطوات الاستيراد">
+            <li class="is-done"><span>نزّل القالب واملأه</span></li>
+            <li class="is-done"><span>ارفع الملف</span></li>
+            <li class="is-current" aria-current="step"><span>راجع الصفوف</span></li>
+            <li><span>أكّد الإضافة</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <section class="tz-panel tz-ftabs">
+            <div class="tz-panel-head">
+              <div>
+                <h2 class="tz-h2">معاينة الملف</h2>
+                <p>products-nov.xlsx · 22 صفًا · رُفع 28 نوفمبر 4:10م</p>
+              </div>
+              <a class="tz-btn tz-btn-ghost tz-btn-sm" href="#upload">ارفع ملفًا آخر</a>
+            </div>
+            <div class="p-3 pb-0">
+              <div class="tz-notice tz-notice-error">
+                <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+                <p><strong>3 صفوف تحتاج تصحيحًا.</strong> صحّحها في الملف وارفعه من جديد، أو تابع بإضافة الصفوف السليمة فقط (19 صفًا).</p>
+              </div>
+            </div>
+            <!-- Working tabs (CSS only) -->
+            <input class="tz-f" type="radio" name="f" id="f0" checked>
+            <input class="tz-f" type="radio" name="f" id="f1">
+            <input class="tz-f" type="radio" name="f" id="f2">
+            <input class="tz-f" type="radio" name="f" id="f3">
+            <div class="tz-ftabs-nav mt-3" role="tablist" aria-label="تصفية الصفوف">
+              <label for="f0">كل الصفوف <span class="tz-count">8</span></label>
+              <label for="f1">فيها أخطاء <span class="tz-count">3</span></label>
+              <label for="f2">جاهزة <span class="tz-count">4</span></label>
+              <label for="f3">مكررة <span class="tz-count">1</span></label>
+            </div>
+            <div class="tz-table-wrap tz-fbody">
+              <table class="tz-table">
+                <thead><tr><th>الصف</th><th>اسم المنتج</th><th>القطاع</th><th>الوحدة</th><th>النتيجة</th></tr></thead>
+                <tbody>
+                  <tr data-f="2"><td class="tz-num">2</td><td>مقبس أرضي 13 أمبير</td><td>الكهرباء</td><td>علبة 10</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
+                  <tr data-f="2"><td class="tz-num">3</td><td>كابل 3×2.5 مم</td><td>الكهرباء</td><td>لفة 100 م</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
+                  <tr style="background:var(--tz-danger-bg)" data-f="1">
+                    <td class="tz-num">4</td><td>محوّل جهد 500 ك.ف.أ</td><td>الكهرباء</td><td class="text-danger">—</td>
+                    <td><span class="tz-chip tz-chip-bad">وحدة القياس فارغة</span></td>
+                  </tr>
+                  <tr data-f="2"><td class="tz-num">5</td><td>كوع PVC 90° 4 إنش</td><td>السباكة</td><td>قطعة</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
+                  <tr style="background:var(--tz-danger-bg)" data-f="1">
+                    <td class="tz-num">6</td><td>بلوك أسمنتي 20 سم</td><td class="text-danger">بناء</td><td>قطعة</td>
+                    <td><span class="tz-chip tz-chip-bad">قطاع غير معروف</span><span class="tz-row-sub mt-1">استخدم أحد القطاعات في ورقة «القوائم» داخل القالب</span></td>
+                  </tr>
+                  <tr data-f="3"><td class="tz-num">7</td><td>أنبوب PVC 4 إنش</td><td>السباكة</td><td>قطعة 6 م</td><td><span class="tz-chip tz-chip-wait">موجود في كتالوجك</span><span class="tz-row-sub mt-1">سيُتجاهل لتجنب التكرار</span></td></tr>
+                  <tr style="background:var(--tz-danger-bg)" data-f="1">
+                    <td class="tz-num">8</td><td class="text-danger">—</td><td>الإنارة</td><td>قطعة</td>
+                    <td><span class="tz-chip tz-chip-bad">اسم المنتج مطلوب</span></td>
+                  </tr>
+                  <tr data-f="2"><td class="tz-num">9</td><td>كشاف LED 50 واط</td><td>الإنارة</td><td>قطعة</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="tz-pager"><span>عرض <span class="tz-fnote" data-f="0">8 صفوف</span><span class="tz-fnote" data-f="1">3 صفوف</span><span class="tz-fnote" data-f="2">4 صفوف</span><span class="tz-fnote" data-f="3">صف واحد</span> من أول صفحة في الملف</span></div>
+          </section>
+        </div>
+
+        <div class="col-xl-4">
+          <section class="tz-panel mb-4">
+            <div class="tz-panel-head"><h2 class="tz-h2">ملخص المراجعة</h2></div>
+            <div class="tz-panel-body">
+              <dl class="tz-dl">
+                <dt>صفوف جاهزة</dt><dd class="tz-num"><strong>18</strong></dd>
+                <dt>مكررة (ستُتجاهل)</dt><dd class="tz-num">1</dd>
+                <dt>فيها أخطاء</dt><dd class="tz-num text-danger">3</dd>
+              </dl>
+            </div>
+            <div class="tz-panel-foot d-grid gap-2">
+              <a class="tz-btn tz-btn-primary" href="#confirm-import">أضف 18 منتجًا جاهزًا</a>
+              <span class="tz-xs tz-muted text-center">الصفوف التي فيها أخطاء تبقى في الملف ولا تُضاف.</span>
+            </div>
+          </section>
+
+          <section class="tz-panel" id="upload">
+            <div class="tz-panel-head"><h2 class="tz-h2">رفع ملف جديد</h2></div>
+            <div class="tz-panel-body">
+              <label class="tz-dropzone d-block" for="xls">
+                <i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i>
+                <p><strong>اسحب ملف Excel هنا</strong><br><span class="tz-small tz-muted">xlsx فقط، حتى 500 صف</span></p>
+                <input class="visually-hidden" id="xls" type="file" accept=".xlsx">
+              </label>
+              <div class="tz-notice tz-notice-neutral mt-3 tz-small">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <p>استخدم قالب المنصة دون تغيير أسماء الأعمدة، حتى نتعرف على البيانات بشكل صحيح.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+<!--DIALOGS-->
+<div class="tz-dialog" id="confirm-import" role="dialog" aria-modal="true" aria-labelledby="ci-t">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="ci-t">إضافة 18 منتجًا إلى كتالوجك؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">ستُضاف الصفوف الجاهزة بحالة «نشط». الصف المكرر يُتجاهل، والصفوف الثلاثة التي فيها أخطاء لا تُضاف حتى تصححها وترفع الملف من جديد.</div>
+    <footer><a class="tz-btn tz-btn-primary" href="products.html?imported=18">أضف المنتجات</a><a class="tz-btn tz-btn-secondary" href="#">عد للمراجعة</a></footer>
+  </div>
+</div>

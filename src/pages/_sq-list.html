@@ -1,0 +1,55 @@
+<!--META {"title": "طلبات تسعير خاصة", "nav": "quotations", "crumbs": [["طلبات تسعير خاصة", "quotations.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">طلبات تسعير خاصة</h1>
+          <p>طلبات تنشئها إدارة منصة تسعير وترسلها إليك مباشرة. اقبل الطلب ليُفتح جدول التسعير، أو ارفضه مع ذكر السبب.</p>
+        </div>
+      </div>
+
+      <section class="tz-panel tz-ftabs">
+        <!-- Working tabs (CSS only). BACKEND: lists, counts and remaining times come from the server. -->
+        <input class="tz-f" type="radio" name="f" id="f0" checked>
+        <input class="tz-f" type="radio" name="f" id="f1">
+        <input class="tz-f" type="radio" name="f" id="f2">
+        <div class="tz-ftabs-nav" role="tablist" aria-label="حالة الطلب">
+          <label for="f0">الطلبات الجديدة <span class="tz-count">{{C_NEW}}</span></label>
+          <label for="f1">قيد التسعير <span class="tz-count">{{C_WORK}}</span></label>
+          <label for="f2">الأرشيف <span class="tz-count">{{C_ARCH}}</span></label>
+        </div>
+
+        <div class="tz-tp tz-tp0">
+          <p class="tz-list-note"><i class="bi bi-sort-down" aria-hidden="true"></i> مرتبة حسب أقرب موعد للقرار. لون الموعد يوضح مدى الاستعجال.</p>
+          <div class="tz-table-wrap">
+            <table class="tz-table is-stack">
+              <thead><tr><th>الطلب</th><th>العميل والمنطقة</th><th>نوع الطلب</th><th class="is-num">المنتجات</th><th>موعد التسليم</th><th>آخر موعد للقرار</th><th class="tz-th-acts">الإجراءات</th></tr></thead>
+              <tbody>
+{{NEW_CARDS}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tz-tp tz-tp1">
+          <div class="tz-table-wrap">
+            <table class="tz-table is-stack">
+              <thead><tr><th>الطلب</th><th>العميل والمنطقة</th><th>التسعير</th><th>موعد التسليم</th><th>متبقٍ للتعديل</th><th class="tz-th-acts">الإجراءات</th></tr></thead>
+              <tbody>
+{{WORK_CARDS}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tz-tp tz-tp2">
+          <div class="tz-table-wrap">
+            <table class="tz-table is-stack">
+              <thead><tr><th>الطلب</th><th>منطقة التوريد</th><th class="is-num">المنتجات</th><th>الحالة</th><th>التاريخ</th><th class="tz-th-acts">الإجراءات</th></tr></thead>
+              <tbody>
+{{ARCHIVE_ROWS}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+<!--DIALOGS-->
+{{DIALOGS}}

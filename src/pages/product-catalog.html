@@ -1,0 +1,121 @@
+<!--META {"title": "كتالوج المنصة", "nav": "products", "crumbs": [["منتجاتي", "products.html"], ["كتالوج المنصة", "product-catalog.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">اختر من كتالوج المنصة</h1>
+          <p>منتجات معرّفة مسبقًا في تسعير. اختيار منتج يربطه بحسابك فقط، ولا ينشئ نسخة جديدة منه.</p>
+        </div>
+        <div class="tz-page-actions"><a class="tz-btn tz-btn-ghost" href="product-add.html"><i class="bi bi-pencil-square" aria-hidden="true"></i>لم تجد المنتج؟ أضفه يدويًا</a></div>
+      </div>
+
+      <section class="tz-panel tz-ftabs">
+        <!-- Working tabs + switch (CSS only). BACKEND: can switch to server-side ?sector=&hide_mine= filtering. -->
+        <input class="tz-f" type="radio" name="f" id="f0" checked>
+        <input class="tz-f" type="radio" name="f" id="f1">
+        <input class="tz-f" type="radio" name="f" id="f2">
+        <input class="tz-f" type="radio" name="f" id="f3">
+        <input class="tz-f" type="radio" name="f" id="f4">
+        <input class="tz-toggle" type="checkbox" id="hide-mine">
+        <div class="tz-ftabs-nav" role="tablist" aria-label="القطاع">
+          <label for="f0">الكل <span class="tz-count">9</span></label>
+          <label for="f1">الكهرباء <span class="tz-count">3</span></label>
+          <label for="f2">السباكة <span class="tz-count">2</span></label>
+          <label for="f3">مواد البناء <span class="tz-count">2</span></label>
+          <label for="f4">الإنارة <span class="tz-count">2</span></label>
+        </div>
+        <form class="tz-toolbar" action="product-catalog.html" method="get">
+          <label class="tz-field-search">
+            <span class="visually-hidden">ابحث في الكتالوج</span>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input class="tz-input" type="search" name="q" placeholder="اسم المنتج أو رمز المنصة">
+          </label>
+          <select class="tz-select" name="demand" aria-label="الطلب">
+            <option>كل المنتجات</option><option>المطلوبة هذا الشهر</option><option>الأكثر طلبًا في قطاعي</option>
+          </select>
+          <select class="tz-select" name="sort" aria-label="الترتيب">
+            <option>الأكثر طلبًا</option><option>الأقل موردين</option><option>الاسم</option>
+          </select>
+          <button class="tz-btn tz-btn-secondary" type="submit">تطبيق</button>
+          <div class="tz-toolbar-end">
+            <label class="tz-switch" for="hide-mine"><span class="tz-switch-track" aria-hidden="true"></span>أخفِ ما في كتالوجي</label>
+          </div>
+        </form>
+
+        <div class="tz-table-wrap tz-fbody">
+          <table class="tz-table is-stack">
+            <thead><tr><th><span class="visually-hidden">اختيار</span></th><th>المنتج</th><th>الفئة</th><th>الوحدة</th><th class="is-num">طلبات هذا الشهر</th><th class="is-num">موردون</th><th class="tz-th-acts">الإجراءات</th></tr></thead>
+            <tbody>
+              <tr data-f="1">
+                <td data-label="اختيار"><input class="form-check-input" type="checkbox" id="c1" checked aria-label="اختيار لوحة توزيع رئيسية 24 خط"></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><label for="c1" class="tz-row-link">لوحة توزيع رئيسية 24 خط IP65<span class="tz-row-sub">TZ-EL-30217</span></label></div></td>
+                <td data-label="الفئة">لوحات توزيع</td><td data-label="الوحدة">قطعة</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">88</td><td data-label="موردون" class="is-num">14</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="1">
+                <td data-label="اختيار"><input class="form-check-input" type="checkbox" id="c2" checked aria-label="اختيار قاطع تفاضلي 40 أمبير"></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><label for="c2" class="tz-row-link">قاطع تفاضلي 40 أمبير 30 ملي<span class="tz-row-sub">TZ-EL-31008</span></label></div></td>
+                <td data-label="الفئة">قواطع</td><td data-label="الوحدة">قطعة</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">35</td><td data-label="موردون" class="is-num">17</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="1" class="is-mine">
+                <td data-label="اختيار"><span class="tz-tag is-own">في كتالوجك</span></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="tz-row-link">لوحة توزيع فرعية 12 خط<span class="tz-row-sub">TZ-EL-30150</span></span></div></td>
+                <td data-label="الفئة">لوحات توزيع</td><td data-label="الوحدة">قطعة</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">17</td><td data-label="موردون" class="is-num">12</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="2">
+                <td data-label="اختيار"><input class="form-check-input" type="checkbox" id="c4" aria-label="اختيار محبس كروي نحاس 2 إنش"></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><label for="c4" class="tz-row-link">محبس كروي نحاس 2 إنش<span class="tz-row-sub">TZ-PL-20411</span></label></div></td>
+                <td data-label="الفئة">محابس</td><td data-label="الوحدة">قطعة</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">52</td><td data-label="موردون" class="is-num">11</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="2">
+                <td data-label="اختيار"><input class="form-check-input" type="checkbox" id="c5" aria-label="اختيار خزان مياه 2000 لتر"></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><label for="c5" class="tz-row-link">خزان مياه بولي إيثيلين 2000 لتر<span class="tz-row-sub">TZ-PL-20890</span></label></div></td>
+                <td data-label="الفئة">خزانات</td><td data-label="الوحدة">قطعة</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">31</td><td data-label="موردون" class="is-num">8</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="3">
+                <td data-label="اختيار"><input class="form-check-input" type="checkbox" id="c6" aria-label="اختيار حديد تسليح 12 مم"></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><label for="c6" class="tz-row-link">حديد تسليح 12 مم<span class="tz-row-sub">TZ-BM-10012</span></label></div></td>
+                <td data-label="الفئة">حديد</td><td data-label="الوحدة">طن</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">412</td><td data-label="موردون" class="is-num">26</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="3">
+                <td data-label="اختيار"><input class="form-check-input" type="checkbox" id="c7" aria-label="اختيار بلوك أسمنتي 20 سم"></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><label for="c7" class="tz-row-link">بلوك أسمنتي 20 سم<span class="tz-row-sub">TZ-BM-10220</span></label></div></td>
+                <td data-label="الفئة">بلوك</td><td data-label="الوحدة">قطعة</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">167</td><td data-label="موردون" class="is-num">19</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="4">
+                <td data-label="اختيار"><input class="form-check-input" type="checkbox" id="c8" aria-label="اختيار كشاف LED 100 واط"></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><label for="c8" class="tz-row-link">كشاف LED 100 واط<span class="tz-row-sub">TZ-LT-40100</span></label></div></td>
+                <td data-label="الفئة">كشافات</td><td data-label="الوحدة">قطعة</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">74</td><td data-label="موردون" class="is-num">15</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+              <tr data-f="4">
+                <td data-label="اختيار"><input class="form-check-input" type="checkbox" id="c9" aria-label="اختيار بانل LED 60×60"></td>
+                <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><label for="c9" class="tz-row-link">بانل LED سقفي 60×60 سم<span class="tz-row-sub">TZ-LT-40660</span></label></div></td>
+                <td data-label="الفئة">إضاءة داخلية</td><td data-label="الوحدة">قطعة</td>
+                <td data-label="طلبات هذا الشهر" class="is-num">46</td><td data-label="موردون" class="is-num">22</td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض المنتج"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tz-pager">
+          <span>عرض <span class="tz-fnote" data-f="0">9 منتجات</span><span class="tz-fnote" data-f="1">3 منتجات</span><span class="tz-fnote" data-f="2">منتجين</span><span class="tz-fnote" data-f="3">منتجين</span><span class="tz-fnote" data-f="4">منتجين</span></span>
+          <span class="tz-xs">بيانات توضيحية: العدد الفعلي والصفحات من الخادم</span>
+        </div>
+        <div class="tz-boq-total" style="margin:0;border-radius:0 0 var(--tz-r-panel) var(--tz-r-panel)">
+          <div><span class="tz-boq-figure">2</span> <span>منتجان محددان</span><small>سيُضافان إلى كتالوجك بحالة «نشط»</small></div>
+          <a class="tz-btn" href="products.html" style="background:#fff;color:var(--tz-primary)"><i class="bi bi-plus-lg" aria-hidden="true"></i>أضف المنتجات المحددة</a>
+        </div>
+      </section>

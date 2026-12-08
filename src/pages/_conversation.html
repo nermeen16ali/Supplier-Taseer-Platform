@@ -1,0 +1,58 @@
+<!--META {"title": "المحادثة — {{REQ}}", "nav": "conversations", "crumbs": [["المحادثات", "conversations.html"], ["{{REQ}}", "{{OUT}}"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">المحادثات</h1>
+          <p>كل محادثة مرتبطة بطلب تسعير وتمر بثلاث مراحل متتالية. لا تنتقل المحادثة إلى المرحلة التالية إلا بموافقة الطرفين.</p>
+        </div>
+        <a class="tz-btn tz-btn-secondary tz-only-mobile" href="conversations.html">كل المحادثات</a>
+      </div>
+
+      {{DEMO_BAR}}
+
+      <!-- Stage track: current stage + both parties' approval states -->
+      <section class="tz-track" aria-label="مراحل المحادثة">
+{{TRACK}}
+      </section>
+
+      <div class="tz-actionbar {{BAR_CLASS}}" role="status">
+        <p>{{BAR_TEXT}}</p>
+        <div class="d-flex gap-2 flex-wrap">{{BAR_ACTIONS}}</div>
+      </div>
+
+      <div class="tz-chat has-aside {{CHAT_CLASS}}">
+        <aside class="tz-chat-list" aria-label="قائمة المحادثات">
+          <div class="tz-chat-list-head">
+            <label class="tz-field-search" style="max-width:none"><span class="visually-hidden">ابحث في المحادثات</span><i class="bi bi-search" aria-hidden="true"></i><input class="tz-input" type="search" placeholder="رقم الطلب أو المنتج"></label>
+          </div>
+          <div class="tz-chat-items">
+{{CONVO_LIST}}
+          </div>
+        </aside>
+
+        <section class="tz-chat-thread" aria-label="الرسائل">
+          <header class="tz-thread-head">
+            <span class="tz-avatar {{AV_CLASS}}">{{AV}}</span>
+            <div class="me-auto">
+              <div class="fw-medium">{{CUSTOMER}}</div>
+              <div class="tz-xs tz-muted">طلب <a href="request-details.html">{{REQ}}</a> · {{REQ_TITLE}}</div>
+            </div>
+            <span class="tz-chip tz-chip-work no-dot">{{STAGE_LABEL}}</span>
+          </header>
+          <div class="tz-thread-body" aria-live="polite" tabindex="0" aria-label="الرسائل، الأحدث في الأسفل">
+            <div class="tz-thread-inner">
+{{MESSAGES}}
+            </div>
+          </div>
+          <form class="tz-composer" action="#" method="post">
+            <label class="visually-hidden" for="msg">اكتب رسالة</label>
+            <textarea class="form-control" id="msg" rows="1" placeholder="{{COMPOSER_HINT}}"></textarea>
+            <button class="tz-btn tz-btn-primary" type="submit"><i class="bi bi-send" aria-hidden="true" style="transform:scaleX(-1)"></i>إرسال</button>
+          </form>
+        </section>
+
+        <aside class="tz-chat-aside" aria-label="تفاصيل المرحلة">
+{{ASIDE}}
+        </aside>
+      </div>
+<!--DIALOGS-->
+{{DIALOGS}}

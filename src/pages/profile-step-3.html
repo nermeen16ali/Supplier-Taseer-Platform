@@ -1,0 +1,37 @@
+<!--META {"title": "الدفع والضريبة — إكمال الملف", "nav": "profile", "crumbs": [["ملف المنشأة", "profile.html"], ["إكمال الملف", "profile-incomplete.html"], ["الدفع والضريبة", "profile-step-3.html"]]}-->
+      <div class="tz-page-head">
+        <div><h1 class="tz-h1">إكمال ملف المنشأة</h1><p>الخطوة 3 من 4 · يُحفظ تقدّمك تلقائيًا ويمكنك المتابعة لاحقًا.</p></div>
+        <a class="tz-btn tz-btn-secondary" href="profile-incomplete.html"><i class="bi bi-x-lg" aria-hidden="true"></i>إنهاء والمتابعة لاحقًا</a>
+      </div>
+      <ol class="tz-bidsteps" aria-label="خطوات إكمال الملف"><li><a class="is-done" href="profile-step-1.html"><i class="n">✓</i>معلومات المنشأة</a></li><li><a class="is-done" href="profile-step-2.html"><i class="n">✓</i>معلومات التواصل</a></li><li><a class="is-current" href="profile-step-3.html" aria-current="step"><i class="n">3</i>الدفع والضريبة</a></li><li><a class="" href="profile-step-4.html"><i class="n">4</i>المراجعة والإرسال</a></li></ol>
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <form class="tz-panel" action="#" method="post" aria-labelledby="ws-h" novalidate>
+            <div class="tz-panel-head"><div class="d-flex gap-3 align-items-start"><span class="tz-team-ic" aria-hidden="true"><i class="bi bi-credit-card"></i></span><div><h2 class="tz-h2" id="ws-h">الدفع والضريبة</h2><p>حسابك البنكي لاستلام المستحقات، وبياناتك الضريبية للفواتير.</p></div></div></div>
+            <div class="tz-panel-body">
+              <div class="tz-notice tz-notice-neutral mb-4"><i class="bi bi-lock" aria-hidden="true"></i><p>بيانات الدفع مشفّرة ولا تظهر للعملاء. تُستخدم لاستلام مستحقاتك وإصدار الفواتير.</p></div>
+              <h3 class="tz-h3 mb-3"><i class="bi bi-bank" aria-hidden="true"></i> الحساب البنكي</h3>
+              <div class="row g-3 mb-4">
+              <div class="col-12"><label class="form-label" for="b-iban">رقم الآيبان (IBAN)<span class="tz-req">*</span></label><input class="form-control tz-ltr tz-mono" id="b-iban" value="SA03 8000 0000 6080 1016 7519" dir="ltr" maxlength="29" autocomplete="off" required><div class="form-text"><span class="text-success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> رقم صحيح · مصرف الراجحي</span> — نتعرّف على البنك من الآيبان تلقائيًا.</div></div>
+              <div class="col-md-6"><label class="form-label" for="b-bank">البنك<span class="tz-req">*</span></label><input class="form-control" id="b-bank" value="مصرف الراجحي" readonly aria-readonly="true"><div class="form-text">يُملأ تلقائيًا.</div></div>
+              <div class="col-md-6"><label class="form-label" for="b-holder">اسم صاحب الحساب<span class="tz-req">*</span></label><input class="form-control" id="b-holder" value="مؤسسة الرواد للتوريد" required><div class="form-text">يجب أن يطابق الاسم في السجل التجاري.</div></div>
+              <div class="col-md-6"><label class="form-label" for="b-swift">رمز SWIFT<span class="tz-opt">اختياري</span></label><input class="form-control tz-ltr" id="b-swift" value="RJHISARI" dir="ltr" maxlength="11"><div class="form-text">للتحويلات الدولية فقط.</div></div>
+              <div class="col-md-6"><label class="form-label" for="b-cur">عملة الحساب</label><input class="form-control" id="b-cur" value="ريال سعودي (SAR)" readonly aria-readonly="true"></div>
+              </div>
+              <h3 class="tz-h3 mb-3"><i class="bi bi-receipt" aria-hidden="true"></i> المعلومات الضريبية</h3>
+              <fieldset class="mb-3"><legend class="form-label">هل منشأتك مسجّلة في ضريبة القيمة المضافة؟<span class="tz-req">*</span></legend>
+                <div class="tz-perms is-2"><label class="tz-perm" for="v1"><input class="form-check-input" type="radio" name="vat" id="v1" checked><span><b>نعم، مسجّلة</b><small>سنضيف الضريبة على فواتيرك</small></span></label><label class="tz-perm" for="v2"><input class="form-check-input" type="radio" name="vat" id="v2"><span><b>غير مسجّلة</b><small>الإيرادات أقل من حد التسجيل الإلزامي</small></span></label></div>
+              </fieldset>
+              <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="t-vat">الرقم الضريبي<span class="tz-req">*</span></label><input class="form-control tz-ltr" id="t-vat" value="310245876500003" dir="ltr" inputmode="numeric" maxlength="15" pattern="3[0-9]{13}3" required><div class="form-text">15 رقمًا، يبدأ بـ 3 وينتهي بـ 3.</div></div>
+              <div class="col-md-6"><label class="form-label" for="t-type">نوع المنشأة<span class="tz-req">*</span></label><select class="form-select" id="t-type" required><option>مؤسسة فردية</option><option>شركة ذات مسؤولية محدودة</option><option>شركة مساهمة</option></select></div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <aside class="col-xl-4">
+          <section class="tz-panel tz-pcard mb-4"><div class="tz-panel-body"><h2 class="tz-h3 mb-2"><i class="bi bi-info-circle" aria-hidden="true"></i> لماذا خطاب الآيبان؟</h2><p class="tz-small tz-ink-2 mb-0">في الخطوة التالية سنطلب خطابًا من بنكك يثبت ملكية الحساب. يمكنك طلبه من تطبيق البنك عادةً خلال دقائق.</p></div></section>
+          <section class="tz-panel tz-pcard mb-4"><div class="tz-panel-body"><h2 class="tz-h3 mb-2"><i class="bi bi-life-preserver" aria-hidden="true"></i> تحتاج مساعدة؟</h2><p class="tz-small tz-ink-2 mb-2">فريق الدعم متاح من الأحد إلى الخميس، 9ص – 5م.</p><label class="tz-link-btn" for="help-open"><i class="bi bi-chat-dots" aria-hidden="true"></i> تحدث مع الدعم</label></div></section>
+        </aside>
+      </div>
+      <div class="tz-actionbar2"><p>الحقول المطلوبة: <strong>6 من 6 مكتملة</strong></p><div class="d-flex flex-wrap"><button class="tz-btn tz-btn-secondary" type="button"><i class="bi bi-save" aria-hidden="true"></i>حفظ كمسودة</button><a class="tz-btn tz-btn-secondary" href="profile-step-2.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>السابق</a><a class="tz-btn tz-btn-primary" href="profile-step-4.html">التالي: المراجعة والإرسال<i class="bi bi-arrow-left" aria-hidden="true"></i></a></div></div>

@@ -1,0 +1,22 @@
+<!--META {"title": "إعادة تعيين رقم الهاتف", "layout": "auth"}-->
+      <span class="tz-auth-badge"><i class="bi bi-key" aria-hidden="true"></i></span>
+      <h1>إعادة تعيين رقم الهاتف</h1>
+      <p class="tz-auth-sub">أدخل رقم الهاتف الجديد</p>
+      <!-- BACKEND: verify ownership before changing the number (e.g. code to the new number). -->
+      <form action="login-phone-updated.html" method="get">
+        <div class="mb-3">
+          <label class="form-label" for="old-phone">رقم الهاتف القديم</label>
+          <div class="tz-ifield"><i class="bi bi-telephone-fill" aria-hidden="true"></i><input class="form-control" id="old-phone" name="old-phone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel-national" inputmode="tel" required></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="new-phone">رقم الهاتف الجديد</label>
+          <div class="tz-ifield"><i class="bi bi-telephone-fill" aria-hidden="true"></i><input class="form-control" id="new-phone" name="new-phone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel-national" inputmode="tel" required></div>
+          <div class="tz-field-note">سنرسل رمز التحقق إلى هذا الرقم عبر رسالة نصية</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="confirm-phone">تأكيد رقم الهاتف</label>
+          <div class="tz-ifield"><i class="bi bi-telephone-fill" aria-hidden="true"></i><input class="form-control" id="confirm-phone" name="confirm-phone" type="tel" placeholder="05xxxxxxxx" autocomplete="off" inputmode="tel" required></div>
+        </div>
+        <button class="tz-btn tz-btn-primary tz-auth-submit mt-2" type="submit"><i class="bi bi-chat-dots" aria-hidden="true"></i>تحديث رقم الهاتف</button>
+      </form>
+      <p class="tz-auth-switch">العودة لتسجيل الدخول <a class="tz-auth-link" href="login.html">لا أرغب بالتحديث</a></p>

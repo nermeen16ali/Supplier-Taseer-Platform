@@ -1,0 +1,66 @@
+<!--META {"title": "جدول الكميات — {{OPP_ID}}", "nav": "{{NAV}}", "crumbs": [["{{SECTION}}", "{{NAV}}.html"], ["{{OPP_ID}}", "{{DETAILS}}"], ["جدول الكميات", "{{OUT}}"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <div class="d-flex gap-2 align-items-center flex-wrap"><span class="tz-tag">{{SINGULAR}}</span>{{STATUS_CHIP}}</div>
+          <h1 class="tz-h1 mt-2">جدول الكميات: {{OPP_TITLE}}</h1>
+          <p>أدخل سعر الوحدة لكل بند. يُحتسب الإجمالي تلقائيًا في النظام المتصل، ويُحفظ تسعيرك كمسودة حتى ترسله. يُغلق التسعير {{CLOSES}}.</p>
+        </div>
+        <div class="tz-page-actions">
+          <a class="tz-btn tz-btn-secondary" href="{{DETAILS}}">تفاصيل {{SINGULAR}}</a>
+          <button class="tz-btn tz-btn-secondary" type="button"><i class="bi bi-download" aria-hidden="true"></i>تصدير Excel</button>
+        </div>
+      </div>
+
+      {{DEMO_BAR}}
+
+      {{NOTICE}}
+
+      <!-- BACKEND: line totals and the overall total are calculated server-side. Values below illustrate the layout only. -->
+      <form action="#" method="post">
+        <section class="tz-panel">
+          <div class="tz-table-wrap">
+            <table class="tz-table tz-boq">
+              <thead><tr><th>م</th><th>البند والمواصفات</th><th class="is-num">الكمية</th><th>الوحدة</th><th>سعر الوحدة</th><th class="is-num">الإجمالي (ر.س)</th><th>ملاحظات</th></tr></thead>
+              <tbody>
+                <tr><td class="tz-num">1</td><td>كابل نحاس 4×16 مم XLPE<span class="tz-row-sub">IEC 60502-1</span></td><td class="is-num">1,200</td><td>متر</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="38.50" inputmode="decimal" aria-label="سعر وحدة البند 1"><span class="tz-cur">ر.س</span></span></td><td class="is-num">46,200.00</td><td><input class="form-control form-control-sm" value="توريد خلال 7 أيام" aria-label="ملاحظات البند 1"></td></tr>
+                <tr><td class="tz-num">2</td><td>كابل نحاس 4×25 مم XLPE<span class="tz-row-sub">IEC 60502-1</span></td><td class="is-num">400</td><td>متر</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="57.00" inputmode="decimal" aria-label="سعر وحدة البند 2"><span class="tz-cur">ر.س</span></span></td><td class="is-num">22,800.00</td><td><input class="form-control form-control-sm" value="توريد خلال 10 أيام" aria-label="ملاحظات البند 2"></td></tr>
+                <tr><td class="tz-num">3</td><td>كابل 3×2.5 مم<span class="tz-row-sub">لفة 100 م</span></td><td class="is-num">30</td><td>لفة</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="185.00" inputmode="decimal" aria-label="سعر وحدة البند 3"><span class="tz-cur">ر.س</span></span></td><td class="is-num">5,550.00</td><td><input class="form-control form-control-sm" aria-label="ملاحظات البند 3"></td></tr>
+                <tr><td class="tz-num">4</td><td>لوحة توزيع رئيسية 24 خط IP65</td><td class="is-num">6</td><td>قطعة</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="2,450.00" inputmode="decimal" aria-label="سعر وحدة البند 4"><span class="tz-cur">ر.س</span></span></td><td class="is-num">14,700.00</td><td><input class="form-control form-control-sm" aria-label="ملاحظات البند 4"></td></tr>
+                <tr><td class="tz-num">5</td><td>لوحة توزيع فرعية 12 خط</td><td class="is-num">18</td><td>قطعة</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="690.00" inputmode="decimal" aria-label="سعر وحدة البند 5"><span class="tz-cur">ر.س</span></span></td><td class="is-num">12,420.00</td><td><input class="form-control form-control-sm" aria-label="ملاحظات البند 5"></td></tr>
+                <tr><td class="tz-num">6</td><td>قاطع تفاضلي 40 أمبير 30 ملي</td><td class="is-num">40</td><td>قطعة</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="145.00" inputmode="decimal" aria-label="سعر وحدة البند 6"><span class="tz-cur">ر.س</span></span></td><td class="is-num">5,800.00</td><td><input class="form-control form-control-sm" aria-label="ملاحظات البند 6"></td></tr>
+                <tr><td class="tz-num">7</td><td>كشاف LED صناعي 150 واط</td><td class="is-num">85</td><td>قطعة</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="310.00" inputmode="decimal" aria-label="سعر وحدة البند 7"><span class="tz-cur">ر.س</span></span></td><td class="is-num">26,350.00</td><td><input class="form-control form-control-sm" value="ضمان سنتان" aria-label="ملاحظات البند 7"></td></tr>
+                <tr><td class="tz-num">8</td><td>مفتاح إنارة مزدوج 16 أمبير</td><td class="is-num">60</td><td>علبة</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="210.00" inputmode="decimal" aria-label="سعر وحدة البند 8"><span class="tz-cur">ر.س</span></span></td><td class="is-num">12,600.00</td><td><input class="form-control form-control-sm" aria-label="ملاحظات البند 8"></td></tr>
+                <tr><td class="tz-num">9</td><td>مقبس أرضي 13 أمبير</td><td class="is-num">50</td><td>علبة</td><td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="175.00" inputmode="decimal" aria-label="سعر وحدة البند 9"><span class="tz-cur">ر.س</span></span></td><td class="is-num">8,750.00</td><td><input class="form-control form-control-sm" aria-label="ملاحظات البند 9"></td></tr>
+{{ROWS_10_12}}
+              </tbody>
+            </table>
+          </div>
+          <div class="tz-panel-body border-top">
+            <label class="form-label" for="boq-notes">ملاحظات عامة على العرض<span class="tz-opt">اختياري</span></label>
+            <textarea class="form-control" id="boq-notes" rows="3" placeholder="شروط التوريد، مدة صلاحية العرض، أي بدائل مقترحة…"></textarea>
+          </div>
+        </section>
+
+        <div class="tz-boq-total">
+          <div>
+            <small>{{TOTAL_LABEL}}</small>
+            <span class="tz-boq-figure">{{TOTAL}}</span> <span>ر.س</span>
+            <div class="tz-boq-progress" aria-label="اكتمال التسعير {{PCT}}٪"><span style="width:{{PCT}}%"></span></div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap align-items-center">
+            <a class="tz-btn tz-btn-secondary" href="{{SAVE_HREF}}">احفظ المسودة</a>
+            {{SUBMIT_BTN}}
+          </div>
+        </div>
+      </form>
+<!--DIALOGS-->
+<div class="tz-dialog" id="review" role="dialog" aria-modal="true" aria-labelledby="rev-title">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="rev-title">إرسال العرض إلى المنصة؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">
+      <dl class="tz-dl mb-3"><dt>البنود المسعّرة</dt><dd>12 من 12</dd><dt>الإجمالي قبل الضريبة</dt><dd class="tz-num">187,000.00 ر.س</dd></dl>
+      <p class="mb-0">لا يمكن تعديل الأسعار بعد الإرسال إلا إذا طلبت إدارة المنصة ذلك.</p>
+    </div>
+    <footer><a class="tz-btn tz-btn-primary" href="{{SUBMITTED}}">أرسل العرض</a><a class="tz-btn tz-btn-secondary" href="#">عد للتسعير</a></footer>
+  </div>
+</div>

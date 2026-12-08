@@ -1,0 +1,61 @@
+<!--META {"title": "تسعير {{OPP_ID}}", "nav": "quotations", "crumbs": [["طلبات تسعير خاصة", "quotations.html"], ["{{OPP_ID}}", "{{DETAILS}}"], ["التسعير", "{{OUT}}"]]}-->
+      {{DEMO_BAR}}
+
+      <div class="tz-pr-head">
+        <h2>تسعير الطلب: {{OPP_TITLE}} <span># {{OPP_ID}}</span></h2>
+        <span class="tz-timechip"><i class="bi bi-clock-fill" aria-hidden="true"></i>الوقت المتبقي للتعديل: {{EDIT_LEFT}}</span>
+      </div>
+
+      {{NOTICE}}
+
+      <section class="tz-panel is-tint mb-4">
+        <div class="tz-panel-body">
+          <h2 class="tz-h2 mb-3">تفاصيل إضافية للطلب</h2>
+{{INFO_BOXES}}
+        </div>
+      </section>
+
+      <!-- BACKEND: line total = quantity × (unit price + delivery per unit + installation per unit). Totals are calculated server-side. -->
+      <form action="#" method="post">
+        <section class="tz-panel">
+          <div class="tz-panel-head"><div><h2 class="tz-h2">جدول التسعير</h2><p>الأسعار بالريال السعودي. التوصيل والتركيب لكل وحدة؛ اكتب 0 إذا لم يكن مطلوبًا.</p></div>
+            <button class="tz-btn tz-btn-secondary tz-btn-sm" type="button"><i class="bi bi-download" aria-hidden="true"></i>تصدير Excel</button></div>
+          <div class="tz-table-wrap">
+            <table class="tz-table tz-boq tz-sq-table">
+              <thead><tr><th>م</th><th>القطاع</th><th>فئة المنتج</th><th>اسم المنتج والوصف</th><th class="is-num">الكمية</th><th>سعر الوحدة</th><th>سعر التوصيل للوحدة</th><th>سعر التركيب للوحدة</th><th class="is-num">الإجمالي (ر.س)</th></tr></thead>
+              <tbody>
+{{ROWS}}
+              </tbody>
+            </table>
+          </div>
+          <div class="tz-panel-body border-top">
+            <label class="form-label" for="pr-notes">ملاحظات إضافية<span class="tz-opt">اختياري</span></label>
+            <textarea class="form-control" id="pr-notes" rows="3" placeholder="مثال: جميع الأسعار شاملة الضريبة. يمكن توفير خصم إضافي في حالة الطلبات الكبيرة."></textarea>
+          </div>
+        </section>
+
+        <p class="tz-pr-note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>يمكنك تعديل الأسعار خلال 24 ساعة من قبول الطلب، وحتى إرسال التسعير.</p>
+
+        <div class="tz-boq-total">
+          <div>
+            <small>{{TOTAL_LABEL}}</small>
+            <span class="tz-boq-figure">{{TOTAL}}</span> <span>ر.س</span>
+            <div class="tz-boq-progress" aria-label="اكتمال التسعير {{PCT}}٪"><span style="width:{{PCT}}%"></span></div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap align-items-center">
+            <a class="tz-btn tz-btn-secondary" href="{{SAVE_HREF}}"><i class="bi bi-save" aria-hidden="true"></i>حفظ كمسودة</a>
+            {{SUBMIT_BTN}}
+          </div>
+        </div>
+      </form>
+<!--DIALOGS-->
+<div class="tz-dialog" id="review" role="dialog" aria-modal="true" aria-labelledby="rev-title">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="rev-title">إرسال التسعير إلى المنصة؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">
+      <dl class="tz-dl mb-3"><dt>البنود المسعّرة</dt><dd>12 من 12</dd><dt>الإجمالي الكلي</dt><dd class="tz-num">204,690.00 ر.س</dd></dl>
+      <p class="mb-0">لا يمكن تعديل الأسعار بعد الإرسال إلا إذا طلبت إدارة المنصة ذلك.</p>
+    </div>
+    <footer><a class="tz-btn tz-btn-primary" href="{{SUBMITTED}}"><i class="bi bi-send" aria-hidden="true"></i>إرسال التسعير</a><a class="tz-btn tz-btn-secondary" href="#">عد للتسعير</a></footer>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<!--META {"title": "{{TITLE}}", "nav": "{{NAV}}", "crumbs": [["{{TITLE}}", "{{NAV}}.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">{{TITLE}}</h1>
+          <p>{{INTRO}}</p>
+        </div>
+      </div>
+
+      <div class="tz-notice tz-notice-neutral mb-4">
+        <i class="bi bi-diagram-3" aria-hidden="true"></i>
+        <p>تصلك هذه الفرص من إدارة منصة تسعير مباشرة، وهي منفصلة عن طلبات العملاء العادية. راجع الملخص، ثم اقبل أو اعتذر. بعد القبول يُفتح جدول الكميات لتسعّر بنوده.</p>
+      </div>
+
+      <section class="tz-panel tz-ftabs">
+        <!-- Working tabs (CSS only). BACKEND: can switch to server-side ?status= filtering. -->
+        <input class="tz-f" type="radio" name="f" id="f0" checked>
+        <input class="tz-f" type="radio" name="f" id="f1">
+        <input class="tz-f" type="radio" name="f" id="f2">
+        <input class="tz-f" type="radio" name="f" id="f3">
+        <input class="tz-f" type="radio" name="f" id="f4">
+        <div class="tz-ftabs-nav" role="tablist" aria-label="الحالة">
+          <label for="f0">الكل <span class="tz-count">{{C_ALL}}</span></label>
+          <label for="f1">بانتظار قرارك <span class="tz-count">{{C_WAIT}}</span></label>
+          <label for="f2">قيد التسعير <span class="tz-count">{{C_PRICING}}</span></label>
+          <label for="f3">تم تقديم العرض <span class="tz-count">{{C_SUB}}</span></label>
+          <label for="f4">معتذَر عنها <span class="tz-count">{{C_REJ}}</span></label>
+        </div>
+        <form class="tz-toolbar" action="{{NAV}}.html" method="get">
+          <label class="tz-field-search"><span class="visually-hidden">بحث</span><i class="bi bi-search" aria-hidden="true"></i><input class="tz-input" type="search" name="q" placeholder="الرقم أو العنوان"></label>
+          <select class="tz-select" name="sort" aria-label="الترتيب"><option>أقرب موعد إغلاق</option><option>الأحدث</option></select>
+          <button class="tz-btn tz-btn-secondary" type="submit">تطبيق</button>
+        </form>
+        <div class="tz-table-wrap tz-fbody">
+          <table class="tz-table is-stack">
+            <thead><tr><th>{{SINGULAR}}</th><th>الجهة</th><th class="is-num">البنود</th><th>الحالة</th><th>موعد الإغلاق</th><th class="tz-th-acts">الإجراءات</th></tr></thead>
+            <tbody>
+{{ROWS}}
+              <tr class="tz-empty-row" data-f="{{EMPTY_F}}"><td colspan="6"><i class="bi bi-inbox" aria-hidden="true"></i>لا توجد فرص في هذه الحالة حاليًا.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tz-pager">{{PAGER}}</div>
+      </section>

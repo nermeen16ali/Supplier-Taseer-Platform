@@ -1,0 +1,85 @@
+<!--META {"title": "{{OPP_TITLE}}", "nav": "{{NAV}}", "crumbs": [["{{SECTION}}", "{{NAV}}.html"], ["{{OPP_ID}}", "{{OUT}}"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <div class="d-flex gap-2 align-items-center flex-wrap"><h1 class="tz-h1">{{OPP_TITLE}}</h1>{{STATUS_CHIP}}</div>
+          <p>{{SINGULAR}} {{OPP_ID}} · أُسند إليك {{ASSIGNED}} من إدارة المنصة</p>
+        </div>
+        <div class="tz-page-actions">{{ACTIONS}}</div>
+      </div>
+
+      {{DEMO_BAR}}
+
+      <section class="tz-panel mb-4">
+        <div class="tz-panel-body">
+          <ol class="tz-steps" aria-label="مراحل الفرصة">
+{{STEPS}}
+          </ol>
+        </div>
+      </section>
+
+      {{NOTICE}}
+
+{{INFO_BOXES}}
+
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <section class="tz-panel mb-4">
+            <div class="tz-panel-head"><h2 class="tz-h2">ملخص {{SINGULAR}}</h2></div>
+            <div class="tz-panel-body">
+              <p style="max-width:72ch">{{SUMMARY}}</p>
+              <h3 class="tz-h3 mt-4 mb-2">المتطلبات</h3>
+              <ul class="mb-0" style="max-width:72ch">
+                <li>تسعير جميع البنود بالريال السعودي شاملة التوريد إلى الموقع.</li>
+                <li>ذكر مدة التوريد المتوقعة لكل بند في خانة الملاحظات.</li>
+                <li>المنتجات مطابقة للمواصفات المذكورة أو بديل مكافئ مع توضيح ذلك.</li>
+              </ul>
+            </div>
+          </section>
+
+{{BOQ_BLOCK}}
+        </div>
+
+        <div class="col-xl-4">
+          <section class="tz-panel mb-4">
+            <div class="tz-panel-head"><h2 class="tz-h2">التفاصيل</h2></div>
+            <div class="tz-panel-body">
+              <dl class="tz-dl">
+                <dt>الجهة</dt><dd>{{CLIENT}}</dd>
+                <dt>الموقع</dt><dd>{{CITY}}</dd>
+                <dt>عدد البنود</dt><dd class="tz-num">{{ITEMS}}</dd>
+                <dt>موعد القرار</dt><dd>{{DECIDE_BY}}</dd>
+                <dt>إغلاق التسعير</dt><dd>{{CLOSES}}</dd>
+                <dt>المرفقات</dt><dd><a href="#"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> نطاق العمل.pdf</a></dd>
+              </dl>
+            </div>
+          </section>
+          <section class="tz-panel">
+            <div class="tz-panel-head"><h2 class="tz-h2">السجل</h2></div>
+            <div class="tz-panel-body">
+              <ol class="tz-timeline">
+{{HISTORY}}
+              </ol>
+            </div>
+          </section>
+        </div>
+      </div>
+<!--DIALOGS-->
+<div class="tz-dialog" id="accept" role="dialog" aria-modal="true" aria-labelledby="acc-title">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="acc-title">قبول {{SINGULAR}} {{OPP_ID}}؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">بعد القبول يُفتح جدول الكميات ({{ITEMS}} بندًا) لتسعّره قبل {{CLOSES}}. يمكنك حفظ التسعير والعودة إليه قبل الإرسال.</div>
+    <footer><a class="tz-btn tz-btn-primary" href="{{BOQ}}">اقبل وابدأ التسعير</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
+  </div>
+</div>
+<div class="tz-dialog" id="reject" role="dialog" aria-modal="true" aria-labelledby="rej-title">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="rej-title">الاعتذار عن {{SINGULAR}} {{OPP_ID}}؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">
+      <p>لن تتمكن من تسعير هذه الفرصة بعد الاعتذار. يساعد ذكر السبب إدارة المنصة على إرسال فرص أنسب لك.</p>
+      <label class="form-label" for="rej-reason">سبب الاعتذار<span class="tz-req">*</span></label>
+      <select class="form-select mb-2" id="rej-reason" required><option value="">اختر السبب</option><option>البنود خارج نشاطنا</option><option>المدة غير كافية</option><option>الكميات أكبر من قدرتنا الحالية</option><option>سبب آخر</option></select>
+      <textarea class="form-control" rows="2" placeholder="تفاصيل إضافية (اختياري)" aria-label="تفاصيل إضافية"></textarea>
+    </div>
+    <footer><a class="tz-btn tz-btn-danger-solid" href="{{REJECTED}}">أرسل الاعتذار</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
+  </div>
+</div>

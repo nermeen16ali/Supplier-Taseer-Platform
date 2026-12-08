@@ -1,0 +1,117 @@
+<!--META {"title": "الإشعارات", "nav": "", "crumbs": [["الإشعارات", "notifications.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">الإشعارات</h1>
+          <p>كل ما وصلك من طلبات وفرص ومحادثات وتنبيهات الحساب، من الأحدث إلى الأقدم.</p>
+        </div>
+        <div class="tz-page-actions">
+          <a class="tz-btn tz-btn-secondary" href="settings.html"><i class="bi bi-gear" aria-hidden="true"></i>إعدادات الإشعارات</a>
+          <!-- BACKEND: POST mark-all-read -->
+          <button class="tz-btn tz-btn-primary" type="button"><i class="bi bi-check2-all" aria-hidden="true"></i>تحديد الكل كمقروء</button>
+        </div>
+      </div>
+
+      <section class="tz-panel tz-ftabs">
+        <!-- Working tabs (CSS only). BACKEND: list, counts and read state come from the notifications endpoint. -->
+        <input class="tz-f" type="radio" name="f" id="f0" checked>
+        <input class="tz-f" type="radio" name="f" id="f1">
+        <input class="tz-f" type="radio" name="f" id="f2">
+        <input class="tz-f" type="radio" name="f" id="f3">
+        <input class="tz-f" type="radio" name="f" id="f4">
+        <input class="tz-f" type="radio" name="f" id="f5">
+        <div class="tz-ftabs-nav" role="tablist" aria-label="نوع الإشعار">
+          <label for="f0">الكل <span class="tz-count">15</span></label>
+          <label for="f1">غير مقروءة <span class="tz-count">5</span></label>
+          <label for="f2">الطلبات <span class="tz-count">2</span></label>
+          <label for="f3">الفرص المسندة <span class="tz-count">4</span></label>
+          <label for="f4">المحادثات <span class="tz-count">3</span></label>
+          <label for="f5">الحساب والنظام <span class="tz-count">6</span></label>
+        </div>
+        <div class="tz-fbody">
+          <ul class="tz-nlist">
+            <li class="tz-ngroup" data-f="1 2 3 4 5">اليوم</li>
+            <li class="tz-nitem is-unread" data-f="5 1">
+              <span class="tz-nicon is-opp"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="commission.html">تذكير: فاتورة عمولة نوفمبر مستحقة قبل 10 ديسمبر</a><p>المبلغ 4,825.00 ر.س. ادفعها الآن أو فعّل الدفع التلقائي.</p><div class="tz-nmeta"><span>فاتورة CM-2611-0418</span></div></div>
+              <div class="tz-nside"><time>اليوم 9:00ص</time><span class="tz-ndot" aria-label="غير مقروء"></span><span class="tz-acts"><button class="tz-act" type="button" aria-label="تحديد كمقروء"><i class="bi bi-check2" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem is-unread" data-f="3 1">
+              <span class="tz-nicon is-opp"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="tn-077-awaiting.html">آخر موعد لقرار مناقصة «توريد كابلات لمشروع مجمع الملقا السكني» غدًا 12:00م</a><p>راجع المناقصة واقبلها أو اعتذر قبل انتهاء الموعد.</p><div class="tz-nmeta"><span>مناقصة TN-077</span></div></div>
+              <div class="tz-nside"><time>منذ ساعة</time><span class="tz-ndot" aria-label="غير مقروء"></span><span class="tz-acts"><button class="tz-act" type="button" aria-label="تحديد كمقروء"><i class="bi bi-check2" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem is-unread" data-f="4 1">
+              <span class="tz-nicon "><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="conversation-24081-s1-incoming.html">العميل ع-7731 طلب الانتقال إلى مرحلة تأكيد الاتفاق</a><p>لن تبدأ المرحلة الثانية إلا بموافقتك.</p><div class="tz-nmeta"><span>طلب TR-24081</span></div></div>
+              <div class="tz-nside"><time>منذ 4 ساعات</time><span class="tz-ndot" aria-label="غير مقروء"></span><span class="tz-acts"><button class="tz-act" type="button" aria-label="تحديد كمقروء"><i class="bi bi-check2" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem is-unread" data-f="2 1">
+              <span class="tz-nicon is-req"><i class="bi bi-inbox" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="request-details.html">طلب تسعير جديد: حديد تسليح 12 مم — 40 طن</a><p>عميل في الرياض طلب منتجًا من كتالوجك.</p><div class="tz-nmeta"><span>طلب TR-24107</span></div></div>
+              <div class="tz-nside"><time>منذ ساعتين</time><span class="tz-ndot" aria-label="غير مقروء"></span><span class="tz-acts"><button class="tz-act" type="button" aria-label="تحديد كمقروء"><i class="bi bi-check2" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem is-unread" data-f="3 1">
+              <span class="tz-nicon is-opp"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="sq-1051-awaiting.html">طلب تسعير خاص جديد: إنارة خارجية لمواقف مستشفى</a><p>أسندت إدارة المنصة إليك طلبًا من 12 بندًا. آخر موعد للقرار 1 ديسمبر.</p><div class="tz-nmeta"><span>طلب SQ-1051</span></div></div>
+              <div class="tz-nside"><time>اليوم 9:15ص</time><span class="tz-ndot" aria-label="غير مقروء"></span><span class="tz-acts"><button class="tz-act" type="button" aria-label="تحديد كمقروء"><i class="bi bi-check2" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-ngroup" data-f="4 5">أمس</li>
+            <li class="tz-nitem" data-f="5">
+              <span class="tz-nicon"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="commission.html">صدرت فاتورة عمولة نوفمبر 2026</a><p>482,500.00 ر.س مبيعات مصرّح بها · العمولة 4,825.00 ر.س · تُدفع قبل 10 ديسمبر.</p><div class="tz-nmeta"><span>فاتورة CM-2611-0418</span></div></div>
+              <div class="tz-nside"><time>1 ديسمبر</time><span class="tz-acts"><a class="tz-act" href="#" aria-label="تنزيل الفاتورة"><i class="bi bi-download" aria-hidden="true"></i></a></span></div>
+            </li>
+            <li class="tz-nitem" data-f="5">
+              <span class="tz-nicon is-sys"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="product-import.html">3 صفوف في ملف الاستيراد تحتاج تصحيحًا</a><p>صحّح الصفوف أو أضف الصفوف السليمة فقط.</p><div class="tz-nmeta"><span>products-nov.xlsx</span></div></div>
+              <div class="tz-nside"><time>أمس 4:10م</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem" data-f="4">
+              <span class="tz-nicon "><i class="bi bi-chat-left-text" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="conversation-24052.html">رسالة جديدة من العميل ع-3118</a><p>«ما مدة الضمان على الكشافات؟»</p><div class="tz-nmeta"><span>طلب TR-24052</span></div></div>
+              <div class="tz-nside"><time>أمس 8:40م</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem" data-f="5">
+              <span class="tz-nicon is-ok"><i class="bi bi-trophy" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="product-details.html">ظهر منتجك في تقرير تسعير جديد</a><p>«كابل نحاس 4×16 مم» جاء في المرتبة الثالثة من 9 موردين.</p><div class="tz-nmeta"><span>تقرير RP-8812</span></div></div>
+              <div class="tz-nside"><time>أمس 11:02ص</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-ngroup" data-f="3 4 5">هذا الأسبوع</li>
+            <li class="tz-nitem" data-f="3">
+              <span class="tz-nicon is-ok"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="sq-1020-submitted.html">وصل عرضك على «كابلات جهد منخفض لمدرسة» إلى المنصة</a><p>العرض قيد المراجعة لدى إدارة المنصة.</p><div class="tz-nmeta"><span>طلب SQ-1020</span></div></div>
+              <div class="tz-nside"><time>20 نوفمبر</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem" data-f="4">
+              <span class="tz-nicon is-ok"><i class="bi bi-unlock" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="conversation-23990.html">أُتيحت معلومات التواصل مع العميل</a><p>وافق الطرفان على المرحلة الثالثة في محادثة الأسمنت البورتلاندي.</p><div class="tz-nmeta"><span>طلب TR-23990</span></div></div>
+              <div class="tz-nside"><time>24 نوفمبر</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem" data-f="3">
+              <span class="tz-nicon is-ok"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="tn-064-submitted.html">وصل عرضك على مناقصة «إنارة طرق داخلية — مدينة صناعية»</a><p>سنبلغك عند أي تحديث من إدارة المنصة.</p><div class="tz-nmeta"><span>مناقصة TN-064</span></div></div>
+              <div class="tz-nside"><time>18 نوفمبر</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem" data-f="5">
+              <span class="tz-nicon is-sys"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="settings.html">تم تغيير كلمة مرور حسابك</a><p>إن لم تكن أنت، غيّر كلمة المرور فورًا وتواصل مع الدعم.</p><div class="tz-nmeta"><span>الأمان</span></div></div>
+              <div class="tz-nside"><time>17 نوفمبر</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-ngroup" data-f="2 5">أقدم</li>
+            <li class="tz-nitem" data-f="5">
+              <span class="tz-nicon is-sys"><i class="bi bi-graph-up" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="analytics.html">ملخصك الأسبوعي جاهز</a><p>37 طلبًا هذا الشهر، و112 ظهورًا في تقارير التسعير.</p><div class="tz-nmeta"><span>التحليلات</span></div></div>
+              <div class="tz-nside"><time>10 نوفمبر</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+            <li class="tz-nitem" data-f="2">
+              <span class="tz-nicon is-req"><i class="bi bi-x-circle" aria-hidden="true"></i></span>
+              <div><a class="tz-nlink" href="requests.html">أُغلق طلب «دهان خارجي لمجمع تجاري»</a><p>أغلق العميل الطلب دون الانتقال إلى المرحلة الثانية.</p><div class="tz-nmeta"><span>طلب TR-23944</span></div></div>
+              <div class="tz-nside"><time>9 نوفمبر</time><span class="tz-acts"><button class="tz-act" type="button" aria-label="حذف الإشعار"><i class="bi bi-trash3" aria-hidden="true"></i></button></span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="tz-pager">
+          <span>عرض <span class="tz-fnote" data-f="0">15 إشعارًا</span><span class="tz-fnote" data-f="1">5 إشعارات غير مقروءة</span><span class="tz-fnote" data-f="2">2 إشعارات</span><span class="tz-fnote" data-f="3">4 إشعارات</span><span class="tz-fnote" data-f="4">3 إشعارات</span><span class="tz-fnote" data-f="5">6 إشعارات</span></span>
+          <span class="tz-xs">بيانات توضيحية: الإشعارات الفعلية من الخادم</span>
+        </div>
+      </section>

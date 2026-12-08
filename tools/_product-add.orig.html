@@ -1,0 +1,171 @@
+<!--META {"title": "إضافة منتج", "nav": "products", "crumbs": [["منتجاتي", "products.html"], ["إضافة منتج", "product-add.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">إضافة منتج</h1>
+          <p>اختر طريقة الإضافة الأنسب لك. إن كان المنتج موجودًا في كتالوج المنصة فاختره بدل إنشائه من جديد.</p>
+        </div>
+      </div>
+
+      <nav class="tz-methods" aria-label="طريقة إضافة المنتج">
+        <a class="tz-choice" href="product-catalog.html"><i class="bi bi-collection" aria-hidden="true"></i><h3>كتالوج المنصة</h3><p>اربط منتجًا موجودًا دون نسخة مكررة.</p></a>
+        <a class="tz-choice" href="product-import.html"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><h3>استيراد Excel</h3><p>أضف عدة منتجات وراجع الصفوف قبل التأكيد.</p></a>
+        <a class="tz-choice" href="product-add-etimad.html"><i class="bi bi-bank" aria-hidden="true"></i><h3>منصة اعتماد</h3><p>استورد بيانات المنتج برقمه في اعتماد.</p></a>
+        <a class="tz-choice" href="product-add-local-content.html"><i class="bi bi-award" aria-hidden="true"></i><h3>المحتوى المحلي</h3><p>استورد منتجًا وطنيًا برقمه في المحتوى المحلي.</p></a>
+        <div class="tz-choice is-active" aria-current="page"><i class="bi bi-pencil-square" aria-hidden="true"></i><h3>إدخال يدوي</h3><p>للمنتجات غير الموجودة في أي مصدر.</p></div>
+      </nav>
+
+      <!-- BACKEND: form posts to the product create/update endpoint. Validation messages below show the intended invalid state. -->
+      <form class="tz-panel" action="products.html" method="get" enctype="multipart/form-data" novalidate>
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">صور المنتج</h2><p>أضف حتى 8 صور بصيغة JPG أو PNG أو WebP، وبحجم لا يتجاوز 5 ميجابايت للصورة. تظهر الصورة الرئيسية أولًا للعملاء.</p></header>
+          <!-- BACKEND: multiple upload (images[]). Order, main image and removal are saved server-side; buttons below need JS or server actions. -->
+          <ul class="tz-gallery" aria-label="الصور المرفوعة">
+            <li class="tz-gallery-item is-main">
+              <img src="assets/img/products/product-example-thumb.jpg" alt="الصورة 1 من 3" width="240" height="240">
+              <span class="tz-gallery-badge">الصورة الرئيسية</span>
+              <span class="tz-gallery-acts"><button class="tz-act is-danger" type="button" aria-label="حذف الصورة 1"><i class="bi bi-trash3" aria-hidden="true"></i></button></span>
+            </li>
+            <li class="tz-gallery-item">
+              <img src="assets/img/products/product-example-thumb.jpg" alt="الصورة 2 من 3" width="240" height="240" style="object-position:20% 60%;transform:scale(1.35)">
+              <span class="tz-gallery-acts"><button class="tz-act" type="button" aria-label="اجعلها الصورة الرئيسية"><i class="bi bi-star" aria-hidden="true"></i></button><button class="tz-act is-danger" type="button" aria-label="حذف الصورة 2"><i class="bi bi-trash3" aria-hidden="true"></i></button></span>
+            </li>
+            <li class="tz-gallery-item">
+              <img src="assets/img/products/product-example-thumb.jpg" alt="الصورة 3 من 3" width="240" height="240" style="object-position:75% 40%;transform:scale(1.6)">
+              <span class="tz-gallery-acts"><button class="tz-act" type="button" aria-label="اجعلها الصورة الرئيسية"><i class="bi bi-star" aria-hidden="true"></i></button><button class="tz-act is-danger" type="button" aria-label="حذف الصورة 3"><i class="bi bi-trash3" aria-hidden="true"></i></button></span>
+            </li>
+            <li>
+              <label class="tz-gallery-add" for="p-images">
+                <i class="bi bi-images" aria-hidden="true"></i>
+                <strong>أضف صورًا</strong>
+                <span>اسحبها هنا أو اختر من جهازك</span>
+                <input class="visually-hidden" type="file" id="p-images" name="images[]" accept="image/png,image/jpeg,image/webp" multiple>
+              </label>
+            </li>
+          </ul>
+          <p class="form-text mt-2 mb-0">3 من 8 صور. يمكنك اختيار عدة صور مرة واحدة.</p>
+        </section>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">المعلومات الأساسية</h2><p>هذه البيانات تظهر للعملاء في نتائج البحث وطلبات التسعير.</p></header>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="p-name-ar">اسم المنتج بالعربية<span class="tz-req">*</span></label>
+              <input class="form-control tz-invalid" id="p-name-ar" name="name_ar" lang="ar" required aria-describedby="p-name-ar-err" aria-invalid="true">
+              <div class="tz-error-text" id="p-name-ar-err"><i class="bi bi-exclamation-circle" aria-hidden="true"></i>اكتب اسم المنتج بالعربية كما يعرفه العملاء.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="p-name-en">اسم المنتج بالإنجليزية<span class="tz-req">*</span></label>
+              <input class="form-control tz-ltr" id="p-name-en" name="name_en" lang="en" dir="ltr" required value="Copper cable 4×16 mm² XLPE" placeholder="e.g. Copper cable 4×16 mm² XLPE">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="p-sector">القطاع<span class="tz-req">*</span></label>
+              <select class="form-select" id="p-sector" name="sector" required><option value="">اختر القطاع</option><option selected>الكهرباء</option><option>السباكة</option><option>مواد البناء</option><option>الإنارة</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="p-cat">الفئة<span class="tz-req">*</span></label>
+              <select class="form-select" id="p-cat" name="category" required><option value="">اختر الفئة</option><option selected>كابلات وأسلاك</option><option>مفاتيح ومقابس</option><option>لوحات توزيع</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="p-sku">رمز المنتج لديك<span class="tz-opt">اختياري</span></label>
+              <input class="form-control tz-ltr" id="p-sku" name="sku" placeholder="مثال: CU-416-XL" dir="ltr">
+            </div>
+          </div>
+        </section>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">السعر والمخزون</h2><p>سعر الوحدة والكمية المتوفرة لديك حاليًا. يمكنك تعديلهما في أي وقت.</p></header>
+          <!-- BACKEND: price stored in SAR per selected unit; stock as a non-negative number in the same unit. -->
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="p-unit">وحدة القياس<span class="tz-req">*</span></label>
+              <select class="form-select" id="p-unit" name="unit" required><option value="">اختر الوحدة</option><option selected>متر طولي</option><option>قطعة</option><option>لفة</option><option>كيس</option><option>طن</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="p-price">سعر الوحدة<span class="tz-req">*</span></label>
+              <div class="input-group tz-suffix">
+                <input class="form-control tz-ltr tz-num" id="p-price" name="price" type="number" inputmode="decimal" min="0.01" step="0.01" required value="38.50" dir="ltr" aria-describedby="p-price-hint">
+                <span class="input-group-text">ر.س</span>
+              </div>
+              <div class="form-text" id="p-price-hint">لكل متر طولي، بالريال السعودي.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="p-stock">الكمية في المخزون<span class="tz-req">*</span></label>
+              <div class="input-group tz-suffix">
+                <input class="form-control tz-ltr tz-num" id="p-stock" name="stock_qty" type="number" inputmode="numeric" min="0" step="1" required value="12500" dir="ltr" aria-describedby="p-stock-hint">
+                <span class="input-group-text">متر طولي</span>
+              </div>
+              <div class="form-text" id="p-stock-hint">اكتب 0 إذا كان المنتج غير متوفر حاليًا.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">مناطق التغطية</h2><p>المناطق التي توفّر لها هذا المنتج. تصلك طلبات التسعير من العملاء في هذه المناطق فقط.</p></header>
+          <!-- BACKEND: coverage = "account" (company default) | "all" | "custom" + regions[]. CSS reveals the region list for "custom". -->
+          <fieldset class="tz-cover">
+            <legend class="visually-hidden">نطاق التغطية</legend>
+            <input type="radio" name="coverage" id="cov-account" value="account">
+            <label class="tz-cover-opt" for="cov-account"><i class="bi bi-building" aria-hidden="true"></i><span><b>مناطق منشأتي</b><small>الرياض، القصيم، المنطقة الشرقية · <a href="settings.html">تعديل</a></small></span></label>
+            <input type="radio" name="coverage" id="cov-all" value="all">
+            <label class="tz-cover-opt" for="cov-all"><i class="bi bi-globe-americas" aria-hidden="true"></i><span><b>كل مناطق المملكة</b><small>13 منطقة</small></span></label>
+            <input type="radio" name="coverage" id="cov-custom" value="custom" checked>
+            <label class="tz-cover-opt" for="cov-custom"><i class="bi bi-geo-alt" aria-hidden="true"></i><span><b>مناطق محددة لهذا المنتج</b><small>اختر من القائمة</small></span></label>
+            <div class="tz-regions-wrap">
+              <span class="form-label d-block mb-2">المناطق المختارة<span class="tz-req">*</span></span>
+              <ul class="tz-regions" aria-label="مناطق المملكة">
+              <li><input type="checkbox" id="rg1" name="regions[]" value="الرياض" checked><label for="rg1"><i class="bi bi-check-lg" aria-hidden="true"></i>الرياض</label></li>
+              <li><input type="checkbox" id="rg2" name="regions[]" value="مكة المكرمة"><label for="rg2"><i class="bi bi-check-lg" aria-hidden="true"></i>مكة المكرمة</label></li>
+              <li><input type="checkbox" id="rg3" name="regions[]" value="المدينة المنورة"><label for="rg3"><i class="bi bi-check-lg" aria-hidden="true"></i>المدينة المنورة</label></li>
+              <li><input type="checkbox" id="rg4" name="regions[]" value="القصيم" checked><label for="rg4"><i class="bi bi-check-lg" aria-hidden="true"></i>القصيم</label></li>
+              <li><input type="checkbox" id="rg5" name="regions[]" value="المنطقة الشرقية" checked><label for="rg5"><i class="bi bi-check-lg" aria-hidden="true"></i>المنطقة الشرقية</label></li>
+              <li><input type="checkbox" id="rg6" name="regions[]" value="عسير"><label for="rg6"><i class="bi bi-check-lg" aria-hidden="true"></i>عسير</label></li>
+              <li><input type="checkbox" id="rg7" name="regions[]" value="تبوك"><label for="rg7"><i class="bi bi-check-lg" aria-hidden="true"></i>تبوك</label></li>
+              <li><input type="checkbox" id="rg8" name="regions[]" value="حائل"><label for="rg8"><i class="bi bi-check-lg" aria-hidden="true"></i>حائل</label></li>
+              <li><input type="checkbox" id="rg9" name="regions[]" value="الحدود الشمالية"><label for="rg9"><i class="bi bi-check-lg" aria-hidden="true"></i>الحدود الشمالية</label></li>
+              <li><input type="checkbox" id="rg10" name="regions[]" value="جازان"><label for="rg10"><i class="bi bi-check-lg" aria-hidden="true"></i>جازان</label></li>
+              <li><input type="checkbox" id="rg11" name="regions[]" value="نجران"><label for="rg11"><i class="bi bi-check-lg" aria-hidden="true"></i>نجران</label></li>
+              <li><input type="checkbox" id="rg12" name="regions[]" value="الباحة"><label for="rg12"><i class="bi bi-check-lg" aria-hidden="true"></i>الباحة</label></li>
+              <li><input type="checkbox" id="rg13" name="regions[]" value="الجوف"><label for="rg13"><i class="bi bi-check-lg" aria-hidden="true"></i>الجوف</label></li>
+              </ul>
+              <p class="tz-regions-count" aria-live="polite"></p>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">وصف المنتج</h2><p>اذكر الاستخدام والمواصفات التي يسأل عنها العملاء عادةً.</p></header>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="p-desc-ar">وصف المنتج بالعربية<span class="tz-req">*</span></label>
+              <textarea class="form-control" id="p-desc-ar" name="description_ar" lang="ar" rows="5" required>كابل نحاس رباعي الأقطاب مقطع 16 مم²، عزل XLPE وغلاف PVC، مناسب للتمديدات الأرضية والهوائية حتى 1 كيلوفولت.</textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="p-desc-en">وصف المنتج بالإنجليزية<span class="tz-req">*</span></label>
+              <textarea class="form-control tz-ltr" id="p-desc-en" name="description_en" lang="en" dir="ltr" rows="5" required>Four-core copper cable, 16 mm² cross-section, XLPE insulation with PVC sheath. Suitable for underground and overhead installations up to 1 kV.</textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">المعلومات الفنية</h2><p>أضف ما يتوفر لديك. كلما كانت المواصفات أدق، قلّت أسئلة العملاء في المحادثة.</p></header>
+          <div class="row g-3">
+            <div class="col-md-4"><label class="form-label" for="p-brand">العلامة التجارية<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-brand" name="brand" value="الفنار"></div>
+            <div class="col-md-4"><label class="form-label" for="p-origin">بلد المنشأ<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-origin" name="origin" value="السعودية"></div>
+            <div class="col-md-4"><label class="form-label" for="p-model">رقم الموديل<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-model" name="model" dir="ltr"></div>
+            <div class="col-md-6"><label class="form-label" for="p-std">المواصفة القياسية<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-std" name="standard" value="IEC 60502-1" dir="ltr"></div>
+            <div class="col-md-6"><label class="form-label" for="p-spec">مواصفات إضافية<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-spec" name="specs" placeholder="الجهد، المقاس، اللون…"></div>
+          </div>
+        </section>
+
+        <section class="tz-form-section">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="p-active" name="active" checked>
+            <label class="form-check-label" for="p-active">المنتج نشط ويستقبل طلبات التسعير</label>
+          </div>
+        </section>
+
+        <div class="tz-panel-foot d-flex gap-2 flex-wrap">
+          <button class="tz-btn tz-btn-primary" type="submit">حفظ المنتج</button>
+          <a class="tz-btn tz-btn-secondary" href="products.html">إلغاء</a>
+        </div>
+      </form>

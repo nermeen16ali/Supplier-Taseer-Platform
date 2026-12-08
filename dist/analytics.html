@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>التحليلات | تسعير — منصة المورد</title>
+  <meta name="description" content="منصة المورد في تسعير">
+  <link rel="icon" type="image/svg+xml" href="assets/img/brand/taseer-logo-dark.svg">
+  <link rel="stylesheet" href="assets/vendor/tajawal/tajawal.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/taseer.css">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#main">تخطَّ إلى المحتوى</a>
+<div class="tz-app">
+  <!-- Mobile navigation toggle (CSS only: checkbox + label) -->
+  <input type="checkbox" id="tz-nav" class="tz-nav-toggle" aria-label="فتح القائمة">
+  <aside class="tz-sidebar" aria-label="القائمة الرئيسية">
+    <a class="tz-brand" href="index.html">
+      <img class="tz-brand-logo" src="assets/img/brand/taseer-logo.svg" alt="تسعير" width="68" height="49">
+      <span class="tz-brand-sub">منصة المورد</span>
+    </a>
+    <nav class="tz-nav">
+      <div class="tz-nav-group">
+        <span class="tz-nav-label">العمل اليومي</span>
+        <a href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="requests.html"><i class="bi bi-inbox" aria-hidden="true"></i><span>الطلبات الواردة</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="conversations.html"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>المحادثات</span><span class="tz-nav-count is-attention">2</span></a>
+      </div>
+      <div class="tz-nav-group">
+        <span class="tz-nav-label">الفرص المسندة من المنصة</span>
+        <a href="quotations.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
+        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+      </div>
+      <div class="tz-nav-group">
+        <span class="tz-nav-label">الكتالوج والأداء</span>
+        <a href="products.html"><i class="bi bi-box-seam" aria-hidden="true"></i><span>منتجاتي</span></a>
+        <a href="analytics.html" class="is-active" aria-current="page"><i class="bi bi-graph-up" aria-hidden="true"></i><span>التحليلات</span></a>
+      </div>
+      <div class="tz-nav-group">
+        <span class="tz-nav-label">الحساب</span>
+        <a href="profile.html"><i class="bi bi-building" aria-hidden="true"></i><span>ملف المنشأة</span></a>
+        <a href="commission.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>عمولة تسعير</span><span class="tz-nav-count is-attention">1</span></a>
+        <a href="settings.html"><i class="bi bi-gear" aria-hidden="true"></i><span>الإعدادات</span></a>
+        <a href="user-guide.html"><i class="bi bi-life-preserver" aria-hidden="true"></i><span>مركز المساعدة</span></a>
+      </div>
+    </nav>
+    <div class="tz-sidebar-foot">
+      <strong>تحتاج مساعدة؟</strong>
+      <p>فريق الدعم متاح من الأحد إلى الخميس، 9ص – 5م.</p>
+      <a href="user-guide.html">مركز المساعدة</a>
+    </div>
+  </aside>
+  <label for="tz-nav" class="tz-scrim" aria-hidden="true"></label>
+
+  <div class="tz-main">
+    <header class="tz-topbar">
+      <label for="tz-nav" class="tz-burger" aria-label="القائمة"><i class="bi bi-list"></i></label>
+      <ol class="tz-crumbs" aria-label="مسار التنقل"><li><a href="index.html">الرئيسية</a></li><li aria-current="page">التحليلات</li></ol>
+      <form class="tz-search" role="search" action="#">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" placeholder="ابحث برقم طلب أو اسم منتج" aria-label="بحث">
+        <kbd>/</kbd>
+      </form>
+      <!-- Notifications: CSS-only dropdown (<details>). BACKEND: count + items from notifications endpoint. -->
+      <details class="tz-notif">
+        <summary class="tz-icon-btn" aria-label="الإشعارات، 5 غير مقروءة"><i class="bi bi-bell" aria-hidden="true"></i><span class="tz-badge">5</span></summary>
+        <div class="tz-notif-panel">
+          <div class="tz-notif-head"><strong>الإشعارات</strong><span class="tz-xs tz-muted">4 غير مقروءة</span></div>
+          <ul class="tz-notif-list">
+            <li class="is-unread"><a href="commission.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>تذكير: فاتورة عمولة نوفمبر (4,825.00 ر.س) مستحقة قبل 10 ديسمبر<time>اليوم 9:00ص</time></span></a></li>
+            <li class="is-unread"><a href="tn-077-awaiting.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>آخر موعد لقرار مناقصة «توريد كابلات لمشروع مجمع الملقا» غدًا 12:00م<time>منذ ساعة</time></span></a></li>
+            <li class="is-unread"><a href="conversation-24081-s1-incoming.html"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>العميل ع-7731 طلب الانتقال إلى مرحلة تأكيد الاتفاق<time>منذ 4 ساعات</time></span></a></li>
+            <li class="is-unread"><a href="request-details.html"><i class="bi bi-inbox" aria-hidden="true"></i><span>طلب تسعير جديد: حديد تسليح 12 مم — 40 طن<time>منذ ساعتين</time></span></a></li>
+            <li class="is-unread"><a href="sq-1051-awaiting.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلب تسعير خاص جديد: إنارة خارجية لمواقف مستشفى<time>اليوم 9:15ص</time></span></a></li>
+            <li><a href="product-import.html"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><span>3 صفوف في ملف الاستيراد تحتاج تصحيحًا<time>أمس</time></span></a></li>
+            <li><a href="sq-1020-submitted.html"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>وصل عرضك على «كابلات جهد منخفض لمدرسة» إلى المنصة<time>20 نوفمبر</time></span></a></li>
+          </ul>
+          <div class="tz-notif-foot"><a href="notifications.html">اعرض كل الإشعارات</a></div>
+        </div>
+      </details>
+      <details class="tz-acct">
+        <summary class="tz-account" aria-label="حسابي">
+          <span class="tz-avatar">ر</span>
+          <span class="tz-account-text"><span class="tz-account-name d-block">مؤسسة الرواد للتوريد</span><span class="tz-account-role">مورد معتمد</span></span>
+          <i class="bi bi-chevron-down tz-xs tz-muted" aria-hidden="true"></i>
+        </summary>
+        <div class="tz-acct-panel">
+          <a href="profile.html"><i class="bi bi-building" aria-hidden="true"></i>ملف المنشأة</a>
+          <a href="settings.html"><i class="bi bi-shield-lock" aria-hidden="true"></i>كلمة المرور والأمان</a>
+          <a href="user-guide.html"><i class="bi bi-life-preserver" aria-hidden="true"></i>مركز المساعدة</a>
+          <hr>
+          <!-- BACKEND: POST to logout endpoint, then redirect to login with ?logged_out=1 -->
+          <a class="is-danger" href="login-logged-out.html"><i class="bi bi-box-arrow-left" aria-hidden="true"></i>تسجيل الخروج</a>
+        </div>
+      </details>
+    </header>
+
+    <main id="main" class="tz-content">
+<div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">التحليلات</h1>
+          <p>كيف تؤدي منتجاتك في طلبات العملاء وتقارير التسعير، وأين توجد فرص لتوسيع كتالوجك.</p>
+        </div>
+        <form class="tz-page-actions" action="analytics.html" method="get">
+          <select class="tz-select" name="period" aria-label="الفترة"><option>آخر 30 يومًا</option><option>آخر 90 يومًا</option><option>هذا العام</option></select>
+          <button class="tz-btn tz-btn-secondary" type="button"><i class="bi bi-download" aria-hidden="true"></i>تصدير</button>
+        </form>
+      </div>
+
+      <section class="tz-ledger mb-4" aria-label="ملخص الأداء">
+        <div class="tz-ledger-cell"><span class="tz-ledger-label"><i class="bi bi-box-seam" aria-hidden="true"></i>منتجات مسجّلة</span><div class="tz-ledger-value tz-odo" role="text" aria-label="248"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:2;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:4;--i:1"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:8;--i:2"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div><span class="tz-ledger-note">12 أُضيفت هذا الشهر</span></div>
+        <div class="tz-ledger-cell"><span class="tz-ledger-label"><i class="bi bi-people" aria-hidden="true"></i>عملاء طلبوا منتجاتك</span><div class="tz-ledger-value tz-odo" role="text" aria-label="64"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:6;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:4;--i:1"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div><span class="tz-ledger-note"><span class="tz-trend-up">+11</span> عن الفترة السابقة</span></div>
+        <div class="tz-ledger-cell"><span class="tz-ledger-label"><i class="bi bi-file-earmark-bar-graph" aria-hidden="true"></i>ظهور في تقارير التسعير</span><div class="tz-ledger-value tz-odo" role="text" aria-label="112"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:1;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:1;--i:1"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-d" style="--d:2;--i:2"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div><span class="tz-ledger-note">في 43 منتجًا</span></div>
+        <div class="tz-ledger-cell"><span class="tz-ledger-label"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>متوسط ترتيبك</span><div class="tz-ledger-value tz-odo" role="text" aria-label="4.2"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:4;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="tz-odo-s">.</span><span class="tz-odo-d" style="--d:2;--i:1"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div><span class="tz-ledger-note"><span class="tz-trend-up">تحسّن 0.6</span> عن الفترة السابقة</span></div>
+      </section>
+
+      <div class="row g-4">
+        <div class="col-xl-7">
+          <section class="tz-panel h-100" id="ranking">
+            <div class="tz-panel-head"><div><h2 class="tz-h2">توزيع ترتيبك في التقارير</h2><p>عدد التقارير حسب ترتيبك بين الموردين، كل المنتجات</p></div></div>
+            <div class="tz-panel-body">
+              <div class="tz-hist" role="img" aria-label="الأول 9، الثاني 14، الثالث 23، الرابع 20، الخامس 18، السادس 16، السابع فأكثر 12">
+                <div class="tz-hist-col"><div class="tz-hist-bar is-top" style="height:37%"><span>9</span></div><span class="tz-hist-label">الأول</span></div>
+                <div class="tz-hist-col"><div class="tz-hist-bar is-top" style="height:58%"><span>14</span></div><span class="tz-hist-label">الثاني</span></div>
+                <div class="tz-hist-col"><div class="tz-hist-bar is-top" style="height:95%"><span>23</span></div><span class="tz-hist-label">الثالث</span></div>
+                <div class="tz-hist-col"><div class="tz-hist-bar" style="height:83%"><span>20</span></div><span class="tz-hist-label">الرابع</span></div>
+                <div class="tz-hist-col"><div class="tz-hist-bar" style="height:74%"><span>18</span></div><span class="tz-hist-label">الخامس</span></div>
+                <div class="tz-hist-col"><div class="tz-hist-bar" style="height:66%"><span>16</span></div><span class="tz-hist-label">السادس</span></div>
+                <div class="tz-hist-col"><div class="tz-hist-bar" style="height:50%"><span>12</span></div><span class="tz-hist-label">السابع فأكثر</span></div>
+              </div>
+              <p class="tz-small tz-muted mt-3 mb-0">46 من 112 ظهورًا (41٪) كنت فيها ضمن أفضل ثلاثة موردين.</p>
+            </div>
+          </section>
+        </div>
+        <div class="col-xl-5">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><div><h2 class="tz-h2">مشاركتك في الفرص المسندة</h2><p>طلبات تسعير خاصة ومناقصات، هذا العام</p></div></div>
+            <div class="tz-panel-body">
+              <div class="tz-ledger is-2 mb-4">
+                <div class="tz-ledger-cell"><span class="tz-ledger-label"><i class="bi bi-briefcase" aria-hidden="true"></i>مناقصات أُرسلت إليك</span><div class="tz-ledger-value tz-odo" role="text" aria-label="4"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:4;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div><span class="tz-ledger-note">هذا العام</span></div>
+                <div class="tz-ledger-cell"><span class="tz-ledger-label"><i class="bi bi-stars" aria-hidden="true"></i>طلبات تسعير خاصة أُرسلت إليك</span><div class="tz-ledger-value tz-odo" role="text" aria-label="5"><span aria-hidden="true" class="tz-odo-in"><span class="tz-odo-d" style="--d:5;--i:0"><span class="tz-odo-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></div><span class="tz-ledger-note">هذا العام</span></div>
+              </div>
+              <ul class="tz-bars">
+                <li><span>مقبولة</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:67%"></span></span><span class="tz-bar-val">16</span></li>
+                <li><span>عروض مقدَّمة</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:42%"></span></span><span class="tz-bar-val">10</span></li>
+                <li><span>معتذَر عنها</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:21%;background:var(--tz-red)"></span></span><span class="tz-bar-val">5</span></li>
+              </ul>
+              <p class="tz-small tz-muted mt-3 mb-0">من أصل 24 فرصة. 3 فرص ما زالت بانتظار قرارك.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="tz-panel mt-4">
+        <div class="tz-panel-head">
+          <div><h2 class="tz-h2">أداء المنتجات</h2><p>مرتبة حسب عدد العملاء الذين طلبوا المنتج</p></div>
+          <a class="tz-link-more" href="products.html">كل المنتجات</a>
+        </div>
+        <div class="tz-table-wrap">
+          <table class="tz-table is-stack">
+            <thead><tr><th>المنتج</th><th class="is-num">عملاء طلبوه</th><th class="is-num">ظهور في التقارير</th><th>آخر 10 ترتيبات</th><th class="tz-th-acts">التفاصيل</th></tr></thead>
+            <tbody>
+              <tr><td class="is-main"><a class="tz-row-link" href="product-details.html">كابل نحاس 4×16 مم XLPE</a></td><td data-label="عملاء" class="is-num">10</td><td data-label="ظهور" class="is-num">15</td><td data-label="الترتيبات"><div class="tz-rankpills"><span class="r3">3</span><span class="r5">5</span><span class="r3">3</span><span>6</span><span class="r3">3</span><span class="r5">5</span><span>6</span><span class="r3">3</span><span class="r4">4</span><span class="r3">3</span></div></td><td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="أداء المنتج"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a></span></td></tr>
+              <tr><td class="is-main"><a class="tz-row-link" href="product-details.html">أنبوب PVC ضغط عالٍ 4 إنش</a></td><td data-label="عملاء" class="is-num">8</td><td data-label="ظهور" class="is-num">11</td><td data-label="الترتيبات"><div class="tz-rankpills"><span class="r2">2</span><span class="r1">1</span><span class="r2">2</span><span class="r4">4</span><span class="r2">2</span><span class="r3">3</span><span class="r1">1</span><span class="r2">2</span><span class="r5">5</span><span class="r2">2</span></div></td><td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="أداء المنتج"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a></span></td></tr>
+              <tr><td class="is-main"><a class="tz-row-link" href="product-details.html">كشاف LED صناعي 150 واط</a></td><td data-label="عملاء" class="is-num">6</td><td data-label="ظهور" class="is-num">9</td><td data-label="الترتيبات"><div class="tz-rankpills"><span>7</span><span>6</span><span class="r5">5</span><span>7</span><span>6</span><span>8</span><span class="r5">5</span><span>6</span><span>7</span></div></td><td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="أداء المنتج"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a></span></td></tr>
+              <tr><td class="is-main"><a class="tz-row-link" href="product-details.html">مفتاح إنارة مزدوج 16 أمبير</a></td><td data-label="عملاء" class="is-num">4</td><td data-label="ظهور" class="is-num">5</td><td data-label="الترتيبات"><div class="tz-rankpills"><span class="r1">1</span><span class="r3">3</span><span class="r1">1</span><span class="r2">2</span><span class="r4">4</span></div></td><td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="أداء المنتج"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a></span></td></tr>
+              <tr><td class="is-main"><a class="tz-row-link" href="product-details.html">أسمنت بورتلاندي مقاوم للكبريتات</a></td><td data-label="عملاء" class="is-num">3</td><td data-label="ظهور" class="is-num">7</td><td data-label="الترتيبات"><div class="tz-rankpills"><span class="r4">4</span><span class="r4">4</span><span class="r3">3</span><span class="r5">5</span><span class="r4">4</span><span>6</span><span class="r4">4</span></div></td><td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="أداء المنتج"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="row g-4 mt-0">
+        <div class="col-lg-6">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><div><h2 class="tz-h2">الأكثر طلبًا على مستوى المنصة</h2><p>عدد العملاء الطالبين · آخر 30 يومًا</p></div></div>
+            <div class="tz-panel-body">
+              <ul class="tz-bars">
+                <li><span>حديد تسليح 12 مم</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:96%"></span></span><span class="tz-bar-val">412</span></li>
+                <li><span>أسمنت بورتلاندي عادي</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:81%"></span></span><span class="tz-bar-val">348</span></li>
+                <li class="is-mine"><span>كابل نحاس 4×16 مم</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:43%"></span></span><span class="tz-bar-val">184</span></li>
+                <li><span>بلوك أسمنتي 20 سم</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:39%"></span></span><span class="tz-bar-val">167</span></li>
+                <li class="is-mine"><span>أنبوب PVC 4 إنش</span><span class="tz-bar-track"><span class="tz-bar-fill" style="width:28%"></span></span><span class="tz-bar-val">122</span></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-6">
+          <section class="tz-panel h-100">
+            <div class="tz-panel-head"><div><h2 class="tz-h2">مطلوبة في قطاعك وليست في كتالوجك</h2><p>فرص محتملة لتوسيع منتجاتك</p></div></div>
+            <ul class="list-unstyled m-0">
+              <li class="d-flex align-items-center gap-3 px-3 py-3 border-bottom"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="flex-grow-1">لوحة توزيع رئيسية 24 خط<span class="tz-row-sub">88 عميلًا طلبوها هذا الشهر</span></span><a class="tz-act" href="product-catalog.html" aria-label="أضف إلى كتالوجي"><i class="bi bi-plus-lg" aria-hidden="true"></i></a></li>
+              <li class="d-flex align-items-center gap-3 px-3 py-3 border-bottom"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="flex-grow-1">قاطع تفاضلي 40 أمبير<span class="tz-row-sub">35 عميلًا</span></span><a class="tz-act" href="product-catalog.html" aria-label="أضف إلى كتالوجي"><i class="bi bi-plus-lg" aria-hidden="true"></i></a></li>
+              <li class="d-flex align-items-center gap-3 px-3 py-3"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="flex-grow-1">كابل نحاس 4×25 مم<span class="tz-row-sub">29 عميلًا</span></span><a class="tz-act" href="product-catalog.html" aria-label="أضف إلى كتالوجي"><i class="bi bi-plus-lg" aria-hidden="true"></i></a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="tz-footer">© 2026 تسعير. جميع البيانات المعروضة في هذا النموذج بيانات توضيحية.</footer>
+  </div>
+</div>
+
+<!-- Help-center chat (floating). CSS only; see section 29 in taseer.css. -->
+<div class="tz-help">
+  <input type="checkbox" id="help-open" aria-label="فتح مركز المساعدة">
+  <input type="radio" name="hs" id="hs-home" checked aria-label="الرئيسية">
+  <input type="radio" name="hs" id="hs-chat" aria-label="المحادثة">
+  <input type="radio" name="hs" id="hs-agent" aria-label="التحدث مع موظف">
+  <input type="radio" name="hs" id="hs-done" aria-label="تقييم المحادثة">
+
+  <section class="tz-help-panel" role="dialog" aria-label="مركز المساعدة">
+    <header class="tz-help-head">
+      <label class="tz-help-back" for="hs-home" aria-label="رجوع"><i class="bi bi-arrow-right" aria-hidden="true"></i></label>
+      <div class="h-bot align-items-center gap-2"><span class="tz-help-avatar">ت</span><div><strong>مركز المساعدة</strong><small>متصل الآن · نرد عادةً خلال دقائق</small></div></div>
+      <div class="h-agent align-items-center gap-2"><span class="tz-help-avatar is-agent">س</span><div><strong>سارة — فريق الدعم</strong><small>متصلة الآن</small></div></div>
+      <label class="tz-help-x" for="help-open" aria-label="إغلاق"><i class="bi bi-x-lg" aria-hidden="true"></i></label>
+    </header>
+
+    <!-- 1. Home -->
+    <div class="tz-help-view v-home">
+      <div class="tz-help-scroll">
+        <div class="tz-help-hello"><h2>أهلًا نرمين، كيف نقدر نساعدك اليوم؟</h2><p>فريق تسعير متاح من الأحد إلى الخميس، 9ص – 5م.</p></div>
+        <label class="tz-help-card tz-help-start" for="hs-chat">
+          <span class="tz-help-avatar" style="background:var(--tz-primary-50)">ت</span>
+          <div><b>ابدأ محادثة</b><span>المساعد الآلي يرد فورًا، ويحوّلك لموظف عند الحاجة</span></div>
+          <i class="bi bi-send-fill" aria-hidden="true"></i>
+        </label>
+        <div class="tz-help-card"><h3>اختر موضوعًا</h3><div class="tz-help-topics"><label for="hs-chat"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>استيراد المنتجات</label><label for="hs-chat"><i class="bi bi-table" aria-hidden="true"></i>تسعير جدول الكميات</label><label for="hs-chat"><i class="bi bi-chat-left-text" aria-hidden="true"></i>مراحل المحادثة مع العميل</label><label for="hs-chat"><i class="bi bi-gear" aria-hidden="true"></i>الحساب والإعدادات</label></div></div>
+        <div class="tz-help-card">
+          <form class="tz-help-search" action="user-guide.html" method="get" role="search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="q" placeholder="ابحث في الأسئلة الشائعة" aria-label="ابحث في الأسئلة الشائعة"></form>
+          <ul class="tz-help-links"><li><a href="user-guide.html#faq">لماذا لا أرى اسم العميل في الطلب؟<i class="bi bi-chevron-left" aria-hidden="true"></i></a></li><li><a href="user-guide.html#faq">كيف أضيف منتجات كثيرة دفعة واحدة؟<i class="bi bi-chevron-left" aria-hidden="true"></i></a></li><li><a href="user-guide.html#faq">هل يمكنني تعديل الأسعار بعد إرسال العرض؟<i class="bi bi-chevron-left" aria-hidden="true"></i></a></li></ul>
+        </div>
+          <div class="tz-help-card"><h3>آخر محادثاتك</h3>
+            <div class="tz-help-recent"><i class="bi bi-chat-square-text" aria-hidden="true"></i><div><b class="d-block fw-medium">استفسار عن رفع السجل التجاري</b><span class="tz-xs tz-muted">مغلقة · 24 نوفمبر</span></div></div>
+          </div>
+      </div>
+      <div class="tz-help-foot">مركز مساعدة تسعير</div>
+    </div>
+
+    <!-- 2. Automated answer -->
+    <div class="tz-help-view v-chat">
+      <div class="tz-help-thread" aria-live="polite">
+            <div class="tz-help-sys"><i class="bi bi-robot" aria-hidden="true"></i>المساعد الآلي · اليوم 8:05م</div>
+            <div class="tz-help-msg is-bot"><div>أهلًا نرمين، كيف نقدر نساعدك اليوم؟ اختر موضوعًا أو اكتب سؤالك.</div><small>المساعد الآلي</small></div>
+            <div class="tz-help-msg is-me"><div>استيراد المنتجات</div><small>الآن</small></div>
+            <div class="tz-help-msg is-bot"><div>لاستيراد عدة منتجات دفعة واحدة:
+              <ol><li>نزّل قالب Excel من صفحة الاستيراد</li><li>املأ الأعمدة دون تغيير أسمائها</li><li>ارفع الملف وراجع الصفوف قبل التأكيد</li></ol><a href="product-import.html">افتح صفحة الاستيراد</a></div><small>المساعد الآلي · الآن</small></div>
+            <div class="tz-help-msg is-bot"><div>هل حُلت مشكلتك؟</div></div>
+            <div class="tz-help-chips"><label for="hs-done"><i class="bi bi-check2" aria-hidden="true"></i>نعم، حُلت</label><label for="hs-agent"><i class="bi bi-headset" aria-hidden="true"></i>تحدث مع موظف</label></div>
+      </div>
+        <form class="tz-help-composer" action="#" method="post">
+          <label for="help-file" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file"></label>
+          <input type="text" placeholder="اكتب رسالتك…" aria-label="اكتب رسالتك">
+          <button type="submit" aria-label="إرسال"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+        </form>
+    </div>
+
+    <!-- 3. Handoff to a support agent -->
+    <div class="tz-help-view v-agent">
+      <div class="tz-help-thread" aria-live="polite">
+            <div class="tz-help-sys"><i class="bi bi-robot" aria-hidden="true"></i>المساعد الآلي · اليوم 8:05م</div>
+            <div class="tz-help-msg is-bot"><div>أهلًا نرمين، كيف نقدر نساعدك اليوم؟ اختر موضوعًا أو اكتب سؤالك.</div><small>المساعد الآلي</small></div>
+            <div class="tz-help-msg is-me"><div>استيراد المنتجات</div><small>الآن</small></div>
+            <div class="tz-help-msg is-bot"><div>لاستيراد عدة منتجات دفعة واحدة:
+              <ol><li>نزّل قالب Excel من صفحة الاستيراد</li><li>املأ الأعمدة دون تغيير أسمائها</li><li>ارفع الملف وراجع الصفوف قبل التأكيد</li></ol><a href="product-import.html">افتح صفحة الاستيراد</a></div><small>المساعد الآلي · الآن</small></div>
+            <div class="tz-help-msg is-bot"><div>هل حُلت مشكلتك؟</div></div>
+            <div class="tz-help-msg is-me"><div>تحدث مع موظف</div><small>الآن</small></div>
+            <div class="tz-help-sys is-wait"><i class="bi bi-hourglass-split" aria-hidden="true"></i>حوّلناك إلى فريق الدعم · ترتيبك 2، الانتظار نحو 3 دقائق</div>
+            <div class="tz-help-sys"><i class="bi bi-person-check" aria-hidden="true"></i>انضمت سارة إلى المحادثة</div>
+            <div class="tz-help-msg is-agent"><div>مرحبًا، معك سارة من فريق دعم تسعير. اطلعت على ما سبق، أخبرني بالخطوة التي توقفت عندها وسأساعدك مباشرة.</div><small>سارة · الآن</small></div>
+            <div class="tz-help-typing" aria-label="سارة تكتب"><i></i><i></i><i></i></div>
+            <div class="tz-help-chips"><label for="hs-done"><i class="bi bi-flag" aria-hidden="true"></i>إنهاء المحادثة</label></div>
+      </div>
+        <form class="tz-help-composer" action="#" method="post">
+          <label for="help-file" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file"></label>
+          <input type="text" placeholder="اكتب رسالتك…" aria-label="اكتب رسالتك">
+          <button type="submit" aria-label="إرسال"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+        </form>
+    </div>
+
+    <!-- 4. End + rating -->
+    <div class="tz-help-view v-done">
+      <form class="tz-help-rate" action="#" method="post">
+        <span class="tz-auth-badge"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+        <h2>انتهت المحادثة</h2>
+        <p>أرسلنا نسخة من المحادثة إلى بريدك. كيف كانت تجربتك؟</p>
+        <fieldset class="tz-help-stars" aria-label="التقييم من 5">
+          <input type="radio" name="rate" id="r5" value="5"><label for="r5" aria-label="5 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+          <input type="radio" name="rate" id="r4" value="4" checked><label for="r4" aria-label="4 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+          <input type="radio" name="rate" id="r3" value="3"><label for="r3" aria-label="3 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+          <input type="radio" name="rate" id="r2" value="2"><label for="r2" aria-label="2 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+          <input type="radio" name="rate" id="r1" value="1"><label for="r1" aria-label="1 من 5"><i class="bi bi-star-fill" aria-hidden="true"></i></label>
+        </fieldset>
+        <label class="visually-hidden" for="rate-note">ملاحظاتك</label>
+        <textarea id="rate-note" rows="3" placeholder="أخبرنا بما يمكن تحسينه (اختياري)"></textarea>
+        <label class="tz-btn tz-btn-primary w-100 mt-3" for="hs-home">أرسل التقييم</label>
+        <label class="tz-btn tz-btn-ghost w-100 mt-1" for="hs-chat">ابدأ محادثة جديدة</label>
+      </form>
+    </div>
+  </section>
+
+  <label class="tz-help-fab" for="help-open" aria-hidden="true"><i class="bi bi-chat-dots-fill i-open"></i><i class="bi bi-x-lg i-close"></i><span class="tz-badge">1</span></label>
+  <span class="tz-help-tip" aria-hidden="true">تحتاج مساعدة؟ تحدث معنا</span>
+</div>
+
+<script src="assets/js/odometer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!--META {"title": "إضافة منتج · المعلومات الأساسية", "nav": "products", "crumbs": [["منتجاتي", "products.html"], ["إضافة منتج", "product-add.html"]]}-->
+      <div class="tz-page-head">
+        <div>
+          <h1 class="tz-h1">إضافة منتج</h1>
+          <p>اختر طريقة الإضافة الأنسب لك. إن كان المنتج موجودًا في كتالوج المنصة فاختره بدل إنشائه من جديد.</p>
+        </div>
+
+      </div>
+
+      <nav class="tz-methods" id="methods" aria-label="طريقة إضافة المنتج">
+        <a class="tz-choice" href="product-catalog.html"><i class="bi bi-collection" aria-hidden="true"></i><h3>كتالوج المنصة</h3><p>اربط منتجًا موجودًا دون نسخة مكررة.</p></a>
+        <a class="tz-choice" href="product-import.html"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><h3>استيراد Excel</h3><p>أضف عدة منتجات وراجع الصفوف قبل التأكيد.</p></a>
+        <a class="tz-choice" href="product-add-etimad.html"><i class="bi bi-bank" aria-hidden="true"></i><h3>منصة اعتماد</h3><p>استورد بيانات المنتج برقمه في اعتماد.</p></a>
+        <a class="tz-choice" href="product-add-local-content.html"><i class="bi bi-award" aria-hidden="true"></i><h3>المحتوى المحلي</h3><p>استورد منتجًا وطنيًا برقمه في المحتوى المحلي.</p></a>
+        <div class="tz-choice is-active" aria-current="page"><i class="bi bi-pencil-square" aria-hidden="true"></i><h3>إدخال يدوي</h3><p>للمنتجات غير الموجودة في أي مصدر.</p></div>
+      </nav>
+
+      <!-- BACKEND: each step posts and validates its own fields, then redirects to the next step. «احفظ كمسودة» saves without validation. -->
+      <form class="tz-panel tz-wiz" action="product-add-2.html" method="get" novalidate>
+          <div class="tz-wiz-head">
+            <p class="tz-wiz-count">الخطوة 1 من 4</p>
+            <ol class="tz-steps tz-wiz-steps" aria-label="خطوات إضافة المنتج">
+              <li class="is-current" aria-current="step"><span>المعلومات الأساسية</span></li>
+              <li><span>الصور والوصف</span></li>
+              <li><span>السعر والتغطية</span></li>
+              <li><span>المراجعة والنشر</span></li>
+            </ol>
+          </div>
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">المعلومات الأساسية</h2><p>هذه البيانات تظهر للعملاء في نتائج البحث وطلبات التسعير.</p></header>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="p-name-ar">اسم المنتج بالعربية<span class="tz-req">*</span></label>
+              <input class="form-control" id="p-name-ar" name="name_ar" lang="ar" required value="كابل نحاس 4×16 مم² XLPE">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="p-name-en">اسم المنتج بالإنجليزية<span class="tz-req">*</span></label>
+              <input class="form-control tz-ltr" id="p-name-en" name="name_en" lang="en" dir="ltr" required value="Copper cable 4×16 mm² XLPE" placeholder="e.g. Copper cable 4×16 mm² XLPE">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="p-sector">القطاع<span class="tz-req">*</span></label>
+              <select class="form-select" id="p-sector" name="sector" required><option value="">اختر القطاع</option><option selected>الكهرباء</option><option>السباكة</option><option>مواد البناء</option><option>الإنارة</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="p-cat">الفئة<span class="tz-req">*</span></label>
+              <select class="form-select" id="p-cat" name="category" required><option value="">اختر الفئة</option><option selected>كابلات وأسلاك</option><option>مفاتيح ومقابس</option><option>لوحات توزيع</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="p-sku">رمز المنتج لديك<span class="tz-opt">اختياري</span></label>
+              <input class="form-control tz-ltr" id="p-sku" name="sku" placeholder="مثال: CU-416-XL" dir="ltr">
+            </div>
+          </div>
+        </section>
+
+        <section class="tz-form-section">
+          <header><h2 class="tz-h2">المعلومات الفنية <span class="tz-opt">اختياري</span></h2><p>أضف ما يتوفر لديك. كلما كانت المواصفات أدق، قلّت أسئلة العملاء في المحادثة.</p></header>
+          <div class="row g-3">
+            <div class="col-md-4"><label class="form-label" for="p-brand">العلامة التجارية<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-brand" name="brand" value="الفنار"></div>
+            <div class="col-md-4"><label class="form-label" for="p-origin">بلد المنشأ<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-origin" name="origin" value="السعودية"></div>
+            <div class="col-md-4"><label class="form-label" for="p-model">رقم الموديل<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-model" name="model" dir="ltr"></div>
+            <div class="col-md-6"><label class="form-label" for="p-std">المواصفة القياسية<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-std" name="standard" value="IEC 60502-1" dir="ltr"></div>
+            <div class="col-md-6"><label class="form-label" for="p-spec">مواصفات إضافية<span class="tz-opt">اختياري</span></label><input class="form-control" id="p-spec" name="specs" placeholder="الجهد، المقاس، اللون…"></div>
+          </div>
+        </section>
+        <div class="tz-panel-foot tz-wiz-foot">
+          <button class="tz-btn tz-btn-primary" type="submit">التالي: الصور والوصف<i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+          <a class="tz-btn tz-btn-secondary" href="products.html">إلغاء</a>
+          <button class="tz-btn tz-btn-ghost tz-wiz-draft" type="submit" name="save_draft" value="1" formnovalidate><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i>احفظ كمسودة</button>
+        </div>
+      </form>
