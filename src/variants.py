@@ -454,8 +454,9 @@ def msg(side, text, meta):
     return f'            <div class="tz-msg is-{side}"><div class="tz-msg-bubble">{text}</div><div class="tz-msg-meta">{meta}</div></div>'
 
 
-def sysm(text, warn=False, icon="bi-info-circle"):
-    return f'            <div class="tz-sys{" is-warn" if warn else ""}"><i class="bi {icon}" aria-hidden="true"></i>{text}</div>'
+def sysm(text, warn=False, icon="bi-info-circle", danger=False):
+    cls = " is-danger" if danger else (" is-warn" if warn else "")
+    return f'            <div class="tz-sys{cls}"><i class="bi {icon}" aria-hidden="true"></i>{text}</div>'
 
 
 def dialog(
@@ -601,8 +602,9 @@ M1 = [
     ),
     sysm(
         "أُخفي رقم هاتف من رسالة. مشاركة وسائل التواصل غير متاحة قبل المرحلة الثالثة.",
-        True,
+        False,
         "bi-shield-exclamation",
+        True,
     ),
     msg("them", "هل يمكن التوريد على دفعتين خلال ديسمبر؟", "العميل · اليوم 5:20م"),
 ]

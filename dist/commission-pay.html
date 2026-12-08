@@ -103,6 +103,10 @@
         <a class="tz-btn tz-btn-secondary" href="commission.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>رجوع</a>
         <a class="tz-btn tz-btn-secondary tz-back" href="commission.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>العودة إلى عمولة تسعير</a>
       </div>
+      <nav class="tz-demo-bar tz-state-bar" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالات هذه الصفحة في النموذج:</strong><a href="#">الوضع الطبيعي</a><a href="#pay-pending">بانتظار التأكيد</a><a href="#pay-failed">فشل الدفع</a></nav>
+      <span id="pay-pending" class="tz-anchor"></span><span id="pay-failed" class="tz-anchor"></span>
+      <div class="tz-notice tz-notice-warn tz-pay-note is-pending mb-3" role="status"><i class="bi bi-hourglass-split" aria-hidden="true"></i><p><strong>بانتظار تأكيد الدفع.</strong> أرسلنا العملية إلى مزوّد الدفع، وقد يستغرق التأكيد بضع دقائق. لا تدفع مرة أخرى؛ سنحدّث الحالة ونرسل لك الإيصال تلقائيًا.</p></div>
+      <div class="tz-notice tz-notice-error tz-pay-note is-failed mb-3" role="alert"><i class="bi bi-x-octagon" aria-hidden="true"></i><p><strong>تعذّر إتمام الدفع، ولم يُخصم أي مبلغ.</strong> رفض مزوّد الدفع العملية. تحقق من بيانات الدفع أو اختر طريقة أخرى ثم أعد المحاولة.</p></div>
       <div class="row g-4">
         <div class="col-xl-7">
           <form class="tz-panel" action="#" method="post" aria-labelledby="pm-h">

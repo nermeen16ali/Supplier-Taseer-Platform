@@ -490,9 +490,12 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tz-choice {
   display: block; height: 100%;
   padding: 1.25rem; border: 1px solid var(--tz-line); border-radius: var(--tz-r-panel);
-  background: #fff; color: var(--tz-ink);
+  background: #fff; color: var(--tz-ink); text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
-.tz-choice:hover { border-color: var(--tz-primary); color: var(--tz-ink); }
+.tz-choice:hover, .tz-choice:focus-visible { text-decoration: none; border-color: var(--tz-primary-100); background: var(--tz-primary-50); color: var(--tz-ink); box-shadow: 0 2px 8px rgba(10,74,79,.08); }
+.tz-choice:hover h3, .tz-choice:focus-visible h3 { color: var(--tz-primary); text-decoration: none; }
+.tz-choice:focus-visible { outline: 2px solid var(--tz-primary); outline-offset: 2px; }
 .tz-choice .bi { font-size: 1.5rem; color: var(--tz-primary); }
 .tz-choice h3 { font-size: 1rem; margin: .6rem 0 .25rem; }
 .tz-choice p { font-size: .87rem; color: var(--tz-muted); margin: 0; }
@@ -705,7 +708,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .tz-dialog-box header { padding: 1.15rem 1.35rem .5rem; display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .tz-dialog-box .tz-dialog-body { padding: .25rem 1.35rem 1rem; color: var(--tz-ink-2); font-size: .93rem; }
-.tz-dialog-box footer { padding: 1rem 1.35rem; border-top: 1px solid var(--tz-line-soft); display: flex; gap: .5rem; justify-content: flex-start; flex-wrap: wrap; }
+.tz-dialog-box footer { padding: 1rem 1.35rem; border-top: 1px solid var(--tz-line-soft); display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
 .tz-dialog-close { color: var(--tz-muted); font-size: 1.3rem; line-height: 1; }
 @keyframes tz-pop { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -2485,3 +2488,62 @@ a:hover, a:focus-visible { color: var(--tz-primary-800); }
   .tz-page-head > .tz-back, .tz-pr-head > .tz-back { flex-basis: auto; align-self: flex-start; }
   .tz-page-head > .tz-back + * { flex-basis: 100%; }
 }
+
+/* ---------- 55. UI states (section 8): demo switching with :target ---------- */
+.tz-anchor { position: absolute; width: 0; height: 0; overflow: hidden; scroll-margin-top: 120px; }
+.tz-state-bar { font-size: .82rem; }
+.tz-state-bar a { white-space: nowrap; }
+.tz-state { display: none; scroll-margin-top: 140px; }
+.tz-state:target { display: block; }
+main:has(.tz-state:target) .tz-state-host { display: none; }
+.tz-state-bar a[href="#"] { background: #fff; }
+.tz-skel-row { display: flex; align-items: center; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--tz-line-soft); }
+.tz-skel-row:last-child { border-bottom: 0; }
+
+/* validation example */
+.tz-vd-sum, .tz-vd-msg { display: none; }
+main:has(#invalid:target) .tz-vd-sum { display: flex; }
+main:has(#invalid:target) .tz-vd-msg { display: flex; align-items: center; gap: .3rem; margin-top: .35rem; }
+main:has(#invalid:target) .tz-vd { border-color: var(--tz-danger-fg) !important; background-color: var(--tz-danger-bg); }
+main:has(#invalid:target) .tz-vd:focus { box-shadow: 0 0 0 .2rem rgba(169, 68, 59, .15); }
+
+/* no-permission view of team management */
+.tz-perm-note { display: none; }
+main:has(#as-editor:target) .tz-perm-note { display: flex; }
+main:has(#as-editor:target) .tz-team-head .tz-btn,
+main:has(#as-editor:target) .tz-team .tz-acts,
+main:has(#as-editor:target) .tz-team.is-invites .tz-acts { display: none !important; }
+
+/* payment status switch (request details) */
+.tz-paychips > .tz-chip:not(.is-default) { display: none; }
+main:has(#pay-wait:target) .tz-paychips > .tz-chip, main:has(#pay-paid:target) .tz-paychips > .tz-chip,
+main:has(#pay-failed:target) .tz-paychips > .tz-chip, main:has(#pay-cancelled:target) .tz-paychips > .tz-chip { display: none; }
+main:has(#pay-wait:target) .tz-paychips > .is-pay-wait, main:has(#pay-paid:target) .tz-paychips > .is-pay-paid,
+main:has(#pay-failed:target) .tz-paychips > .is-pay-failed, main:has(#pay-cancelled:target) .tz-paychips > .is-pay-cancelled { display: inline-flex; }
+/* payment outcome (commission payment) */
+.tz-pay-note { display: none; }
+main:has(#pay-pending:target) .tz-pay-note.is-pending, main:has(#pay-failed:target) .tz-pay-note.is-failed { display: flex; }
+
+/* success toast after a form is submitted (page#id) */
+.tz-toast-t { display: none; }
+.tz-toast-t:target { display: flex; align-items: center; gap: .6rem; position: fixed; z-index: 1080; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  max-width: calc(100vw - 2rem); padding: .8rem 1rem; border-radius: 14px; background: var(--tz-ink); color: #fff; font-size: .9rem;
+  box-shadow: 0 18px 40px rgba(6, 44, 47, .28); animation: tz-toast-in .22s ease-out; }
+.tz-toast-t .bi { color: #7FD3A6; font-size: 1.1rem; }
+.tz-toast-x { color: rgba(255,255,255,.7); text-decoration: none; font-size: 1.2rem; line-height: 1; margin-inline-start: .5rem; }
+.tz-toast-x:hover { color: #fff; }
+@keyframes tz-toast-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .tz-toast-t:target { animation: none; } }
+.tz-sys.is-danger { background: var(--tz-danger-bg); border-color: var(--tz-danger-line); color: var(--tz-danger-fg); }
+
+/* ---------- 56. Icons inside boxes: optically centred ----------
+   Bootstrap Icons shift glyphs down (vertical-align: -.125em) for inline text use.
+   Inside a box, the glyph sits on its own line, so remove that shift and centre the box. */
+:is([class*="-ic "], [class$="-ic"], [class*="-icon"], .tz-act, .tz-dp-arrow, .tz-btn-icon, .tz-sec-shield, .tz-avatar, .tz-paid-ic, .tz-alert-top) > .bi,
+.tz-act > .bi, .tz-dialog-close > .bi { line-height: 1; }
+:is([class*="-ic "], [class$="-ic"], [class*="-icon"], .tz-act, .tz-dp-arrow, .tz-btn-icon, .tz-sec-shield, .tz-avatar, .tz-paid-ic) > .bi::before,
+.tz-alert-top > .bi::before { vertical-align: 0; display: block; }
+:is([class*="-ic "], [class$="-ic"], [class*="-icon"], .tz-sec-shield, .tz-paid-ic):not(.bi) { display: inline-grid; place-items: center; line-height: 1; }
+.tz-alert-top > .bi { display: grid; place-items: center; }
+:is(.tz-docicon, .tz-nicon, .tz-auth-badge, .tz-flow li > span, .tz-help-composer button, .tz-help-fab, .tz-bell, .tz-icon-btn) > .bi { line-height: 1; }
+:is(.tz-docicon, .tz-nicon, .tz-auth-badge, .tz-flow li > span, .tz-help-composer button, .tz-help-fab, .tz-bell, .tz-icon-btn) > .bi::before { vertical-align: 0; display: block; }

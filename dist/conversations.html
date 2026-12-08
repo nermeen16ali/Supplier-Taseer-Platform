@@ -105,6 +105,11 @@
         </div>
         <a class="tz-btn tz-btn-secondary tz-only-mobile" href="conversations.html">كل المحادثات</a>
       </div>
+      <nav class="tz-demo-bar tz-state-bar" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالات هذه الصفحة في النموذج:</strong><a href="#">الوضع الطبيعي</a><a href="#st-loading">جارٍ التحميل</a><a href="#st-empty">لا توجد محادثات</a><a href="#st-error">تعذّر الاتصال</a></nav>
+      <div class="tz-state" id="st-loading"><section class="tz-panel" aria-busy="true" aria-label="جارٍ تحميل المحادثات"><div class="tz-panel-head"><div class="tz-skel" style="width:180px;height:16px"></div><div class="tz-skel" style="width:120px;height:34px;border-radius:10px"></div></div><div class="tz-panel-body"><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:62%"></div><div class="tz-skel" style="width:38%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:48%"></div><div class="tz-skel" style="width:30%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:70%"></div><div class="tz-skel" style="width:44%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:55%"></div><div class="tz-skel" style="width:26%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div></div><p class="visually-hidden" role="status">جارٍ تحميل المحادثات</p></section></div>
+      <div class="tz-state" id="st-empty"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon" style="background:var(--tz-paper);color:var(--tz-ink-2)"><i class="bi bi-chat-dots" aria-hidden="true"></i></span><h3>لا توجد محادثات بعد</h3><p>تبدأ المحادثة عندما يفتحها العميل من طلب تسعير، أو عندما تفتحها أنت من تفاصيل الطلب.</p><a class="tz-btn tz-btn-secondary" href="requests.html">الطلبات الواردة</a></div></section></div>
+      <div class="tz-state" id="st-error"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon" style="background:var(--tz-danger-soft);color:var(--tz-danger-fg)"><i class="bi bi-wifi-off" aria-hidden="true"></i></span><h3>تعذّر تحميل المحادثات</h3><p>انقطع الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم أعد المحاولة. لن تفقد أي بيانات حفظتها.</p><a class="tz-btn tz-btn-secondary" href="conversations.html"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i>أعد المحاولة</a></div></section></div>
+      <div class="tz-state-host">
 
       <nav class="tz-demo-bar" aria-label="حالات النموذج"><strong><i class="bi bi-diagram-3" aria-hidden="true"></i> حالات هذه المحادثة في النموذج:</strong><a href="conversation-24081-s1-open.html">م1: النقاش</a><a href="conversation-24081-s1-sent.html">م1: طلبتَ الانتقال</a><a href="conversation-24081-s1-incoming.html" class="is-on" aria-current="page">م1: العميل طلب الانتقال</a><a href="conversation-24081-s1-declined.html">م1: العميل لم يوافق</a><a href="conversation-24081-s2-review.html">م2: مراجعة التعهد</a><a href="conversation-24081-s2-signed.html">م2: بانتظار اعتماد العميل</a><a href="conversation-24081-s2-both.html">م2: اعتمد الطرفان</a><a href="conversation-24081-s2-sent.html">م2: طلبتَ الانتقال</a><a href="conversation-24081-s3.html">م3: معلومات التواصل</a></nav>
 
@@ -177,7 +182,7 @@
             <div class="tz-msg is-me"><div class="tz-msg-bubble">وعليكم السلام. نعم، الكابل من إنتاج مصنع محلي والشهادة متوفرة ونرفقها مع التوريد.</div><div class="tz-msg-meta">أنت · 11:20ص · قُرئت</div></div>
             <div class="tz-msg is-them"><div class="tz-msg-bubble">ممتاز. وبالنسبة للبند الثاني 4×25 مم، هل يمكن توفيره بنفس المواصفات؟</div><div class="tz-msg-meta">العميل · 28 نوفمبر 9:40ص</div></div>
             <div class="tz-msg is-me"><div class="tz-msg-bubble">متوفر بنفس المواصفات، ومدة التوريد 10 أيام من تأكيد الطلب.</div><div class="tz-msg-meta">أنت · 9:55ص · قُرئت</div></div>
-            <div class="tz-sys is-warn"><i class="bi bi-shield-exclamation" aria-hidden="true"></i>أُخفي رقم هاتف من رسالة. مشاركة وسائل التواصل غير متاحة قبل المرحلة الثالثة.</div>
+            <div class="tz-sys is-danger"><i class="bi bi-shield-exclamation" aria-hidden="true"></i>أُخفي رقم هاتف من رسالة. مشاركة وسائل التواصل غير متاحة قبل المرحلة الثالثة.</div>
             <div class="tz-msg is-them"><div class="tz-msg-bubble">هل يمكن التوريد على دفعتين خلال ديسمبر؟</div><div class="tz-msg-meta">العميل · اليوم 5:20م</div></div>
             <div class="tz-sys"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>العميل طلب الانتقال إلى المرحلة 2 · اليوم 5:22م</div>
             </div>
@@ -208,6 +213,7 @@
             </ol>
           </section>
         </aside>
+      </div>
       </div>
     </main>
     <footer class="tz-footer">© 2026 تسعير. جميع البيانات المعروضة في هذا النموذج بيانات توضيحية.</footer>

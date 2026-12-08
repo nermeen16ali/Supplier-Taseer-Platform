@@ -109,6 +109,10 @@
           <button class="tz-btn tz-btn-primary" type="button"><i class="bi bi-check2-all" aria-hidden="true"></i>تحديد الكل كمقروء</button>
         </div>
       </div>
+      <nav class="tz-demo-bar tz-state-bar" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالات هذه الصفحة في النموذج:</strong><a href="#">الوضع الطبيعي</a><a href="#st-empty">لا توجد إشعارات</a><a href="#st-error">تعذّر الاتصال</a></nav>
+      <div class="tz-state" id="st-empty"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon" style="background:var(--tz-paper);color:var(--tz-ink-2)"><i class="bi bi-bell" aria-hidden="true"></i></span><h3>لا إشعارات جديدة</h3><p>ستظهر هنا الطلبات والفرص الجديدة وتحديثات المحادثات.</p></div></section></div>
+      <div class="tz-state" id="st-error"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon" style="background:var(--tz-danger-soft);color:var(--tz-danger-fg)"><i class="bi bi-wifi-off" aria-hidden="true"></i></span><h3>تعذّر تحميل الإشعارات</h3><p>انقطع الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم أعد المحاولة. لن تفقد أي بيانات حفظتها.</p><a class="tz-btn tz-btn-secondary" href="notifications.html"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i>أعد المحاولة</a></div></section></div>
+      <div class="tz-state-host">
 
       <section class="tz-panel tz-ftabs">
         <!-- Working tabs (CSS only). BACKEND: list, counts and read state come from the notifications endpoint. -->
@@ -214,6 +218,7 @@
           <span class="tz-xs">بيانات توضيحية: الإشعارات الفعلية من الخادم</span>
         </div>
       </section>
+      </div>
     </main>
     <footer class="tz-footer">© 2026 تسعير. جميع البيانات المعروضة في هذا النموذج بيانات توضيحية.</footer>
   </div>

@@ -106,6 +106,8 @@
 
         <a class="tz-btn tz-btn-secondary tz-back" href="products.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>العودة إلى منتجاتي</a>
       </div>
+      <nav class="tz-demo-bar tz-state-bar" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالات هذه الصفحة في النموذج:</strong><a href="#">الوضع الطبيعي</a><a href="#invalid">حقول مطلوبة ناقصة</a></nav>
+      <span id="invalid" class="tz-anchor"></span><div class="tz-notice tz-notice-error tz-vd-sum mb-3" role="alert"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i><p><strong>أكمل 3 حقول مطلوبة قبل المتابعة.</strong> الحقول المطلوب تصحيحها مميزة بالأحمر.</p></div>
 
       <nav class="tz-methods" id="methods" aria-label="طريقة إضافة المنتج">
         <a class="tz-choice" href="product-catalog.html"><i class="bi bi-collection" aria-hidden="true"></i><h3>كتالوج المنصة</h3><p>اربط منتجًا موجودًا دون نسخة مكررة.</p></a>
@@ -131,7 +133,7 @@
           <div class="row g-3">
             <div class="col-md-6">
               <label class="form-label" for="p-name-ar">اسم المنتج بالعربية<span class="tz-req">*</span></label>
-              <input class="form-control" id="p-name-ar" name="name_ar" lang="ar" required value="كابل نحاس 4×16 مم² XLPE">
+              <input class="tz-vd form-control" id="p-name-ar" name="name_ar" lang="ar" required value="كابل نحاس 4×16 مم² XLPE" aria-describedby="p-name-ar-err"><div class="tz-error-text tz-vd-msg" id="p-name-ar-err"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> أدخل اسم المنتج بالعربية.</div>
             </div>
             <div class="col-md-6">
               <label class="form-label" for="p-name-en">اسم المنتج بالإنجليزية<span class="tz-req">*</span></label>
@@ -139,11 +141,11 @@
             </div>
             <div class="col-md-4">
               <label class="form-label" for="p-sector">القطاع<span class="tz-req">*</span></label>
-              <select class="form-select" id="p-sector" name="sector" required><option value="">اختر القطاع</option><option selected>الكهرباء</option><option>السباكة</option><option>مواد البناء</option><option>الإنارة</option></select>
+              <select class="tz-vd form-select" id="p-sector" name="sector" required aria-describedby="p-sector-err"><option value="">اختر القطاع</option><option selected>الكهرباء</option><option>السباكة</option><option>مواد البناء</option><option>الإنارة</option></select><div class="tz-error-text tz-vd-msg" id="p-sector-err"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> اختر القطاع.</div>
             </div>
             <div class="col-md-4">
               <label class="form-label" for="p-cat">الفئة<span class="tz-req">*</span></label>
-              <select class="form-select" id="p-cat" name="category" required><option value="">اختر الفئة</option><option selected>كابلات وأسلاك</option><option>مفاتيح ومقابس</option><option>لوحات توزيع</option></select>
+              <select class="tz-vd form-select" id="p-cat" name="category" required aria-describedby="p-cat-err"><option value="">اختر الفئة</option><option selected>كابلات وأسلاك</option><option>مفاتيح ومقابس</option><option>لوحات توزيع</option></select><div class="tz-error-text tz-vd-msg" id="p-cat-err"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> اختر فئة المنتج.</div>
             </div>
             <div class="col-md-4">
               <label class="form-label" for="p-sku">رمز المنتج لديك<span class="tz-opt">اختياري</span></label>

@@ -109,6 +109,12 @@
           <a class="tz-btn tz-btn-primary" href="product-add.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>أضف منتجًا</a>
         </div>
       </div>
+      <nav class="tz-demo-bar tz-state-bar" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالات هذه الصفحة في النموذج:</strong><a href="#">الوضع الطبيعي</a><a href="#st-loading">جارٍ التحميل</a><a href="#st-empty">لا توجد منتجات</a><a href="#st-no-results">بحث بلا نتائج</a><a href="#st-error">تعذّر الاتصال</a></nav>
+      <div class="tz-state" id="st-loading"><section class="tz-panel" aria-busy="true" aria-label="جارٍ تحميل منتجاتك"><div class="tz-panel-head"><div class="tz-skel" style="width:180px;height:16px"></div><div class="tz-skel" style="width:120px;height:34px;border-radius:10px"></div></div><div class="tz-panel-body"><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:62%"></div><div class="tz-skel" style="width:38%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:48%"></div><div class="tz-skel" style="width:30%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:70%"></div><div class="tz-skel" style="width:44%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:55%"></div><div class="tz-skel" style="width:26%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div></div><p class="visually-hidden" role="status">جارٍ تحميل منتجاتك</p></section></div>
+      <div class="tz-state" id="st-empty"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span><h3>أضف أول منتج لتبدأ باستقبال الطلبات</h3><p>تصلك طلبات التسعير على المنتجات الموجودة في كتالوجك فقط.</p><a class="tz-btn tz-btn-primary" href="product-add.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>أضف منتجًا</a></div></section></div>
+      <div class="tz-state" id="st-no-results"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon"><i class="bi bi-search" aria-hidden="true"></i></span><h3>لا توجد منتجات تطابق «محوّل 500»</h3><p>جرّب كلمة أخرى أو أزل بعض عوامل التصفية.</p><a class="tz-btn tz-btn-secondary" href="products.html">امسح البحث</a></div></section></div>
+      <div class="tz-state" id="st-error"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon" style="background:var(--tz-danger-soft);color:var(--tz-danger-fg)"><i class="bi bi-wifi-off" aria-hidden="true"></i></span><h3>تعذّر تحميل منتجاتك</h3><p>انقطع الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم أعد المحاولة. لن تفقد أي بيانات حفظتها.</p><a class="tz-btn tz-btn-secondary" href="products.html"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i>أعد المحاولة</a></div></section></div>
+      <div class="tz-state-host">
 
       <section class="tz-panel tz-ftabs">
         <!-- Working tabs (CSS only). BACKEND: counts come from the server; can switch to ?source= filtering. -->
@@ -156,7 +162,7 @@
                 <td data-label="طلبات العملاء" class="is-num">10</td>
                 <td data-label="ظهور في التقارير" class="is-num">15</td>
                 <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
-                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="#deactivate-1" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
               </tr>
               <tr data-f="2">
                 <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">أنبوب PVC ضغط عالٍ 4 إنش<span class="tz-row-sub">PVC-4-HP</span></a></div></td>
@@ -166,7 +172,7 @@
                 <td data-label="طلبات العملاء" class="is-num">8</td>
                 <td data-label="ظهور في التقارير" class="is-num">11</td>
                 <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
-                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><span class="tz-act is-disabled" tabindex="0" role="img" aria-label="منتجات الكتالوج تُعدَّل من إدارة المنصة"><i class="bi bi-pencil" aria-hidden="true"></i></span><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><span class="tz-act is-disabled" tabindex="0" role="img" aria-label="منتجات الكتالوج تُعدَّل من إدارة المنصة"><i class="bi bi-pencil" aria-hidden="true"></i></span><a class="tz-act is-danger" href="#deactivate-2" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
               </tr>
               <tr data-f="1">
                 <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">كشاف LED صناعي 150 واط<span class="tz-row-sub">LED-HB-150</span></a></div></td>
@@ -176,7 +182,7 @@
                 <td data-label="طلبات العملاء" class="is-num">6</td>
                 <td data-label="ظهور في التقارير" class="is-num">9</td>
                 <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
-                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="#deactivate-3" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
               </tr>
               <tr data-f="3">
                 <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">مفتاح إنارة مزدوج 16 أمبير<span class="tz-row-sub">SW-D16</span></a></div></td>
@@ -186,7 +192,7 @@
                 <td data-label="طلبات العملاء" class="is-num">4</td>
                 <td data-label="ظهور في التقارير" class="is-num">5</td>
                 <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
-                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="#deactivate-4" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
               </tr>
               <tr data-f="2">
                 <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">أسمنت بورتلاندي مقاوم للكبريتات<span class="tz-row-sub">CEM-SRC-50</span></a></div></td>
@@ -196,7 +202,7 @@
                 <td data-label="طلبات العملاء" class="is-num">3</td>
                 <td data-label="ظهور في التقارير" class="is-num">7</td>
                 <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
-                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><span class="tz-act is-disabled" tabindex="0" role="img" aria-label="منتجات الكتالوج تُعدَّل من إدارة المنصة"><i class="bi bi-pencil" aria-hidden="true"></i></span><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><span class="tz-act is-disabled" tabindex="0" role="img" aria-label="منتجات الكتالوج تُعدَّل من إدارة المنصة"><i class="bi bi-pencil" aria-hidden="true"></i></span><a class="tz-act is-danger" href="#deactivate-5" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
               </tr>
               <tr data-f="1 4">
                 <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">لوحة توزيع فرعية 12 خط<span class="tz-row-sub">DB-12-IP</span></a></div></td>
@@ -216,7 +222,7 @@
                 <td data-label="طلبات العملاء" class="is-num">2</td>
                 <td data-label="ظهور في التقارير" class="is-num">3</td>
                 <td data-label="الحالة"><span class="tz-chip tz-chip-ok">نشط</span></td>
-                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="product-details.html#deactivate" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act is-danger" href="#deactivate-6" aria-label="إيقاف المنتج"><i class="bi bi-pause-circle" aria-hidden="true"></i></a></span></td>
               </tr>
             </tbody>
           </table>
@@ -226,6 +232,9 @@
           <span class="tz-xs">بيانات توضيحية: العدد الفعلي والصفحات من الخادم</span>
         </div>
       </section>
+      </div>
+
+<div class="tz-toast-t" id="added" role="status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>أُضيف المنتج إلى كتالوجك وأصبح يستقبل طلبات التسعير.</span><a class="tz-toast-x" href="#_" aria-label="إغلاق">×</a></div>
     </main>
     <footer class="tz-footer">© 2026 تسعير. جميع البيانات المعروضة في هذا النموذج بيانات توضيحية.</footer>
   </div>
@@ -333,6 +342,47 @@
   <label class="tz-help-fab" for="help-open" aria-hidden="true"><i class="bi bi-chat-dots-fill i-open"></i><i class="bi bi-x-lg i-close"></i><span class="tz-badge">1</span></label>
   <span class="tz-help-tip" aria-hidden="true">تحتاج مساعدة؟ تحدث معنا</span>
 </div>
-
+<div class="tz-dialog" id="deactivate-1" role="dialog" aria-modal="true" aria-labelledby="deact-title-1">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="deact-title-1">إيقاف هذا المنتج؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">لن تصلك طلبات تسعير جديدة على «كابل نحاس 4×16 مم معزول XLPE» حتى تعيد تفعيله. الطلبات والمحادثات الحالية لا تتأثر.</div>
+    <footer><a class="tz-btn tz-btn-danger-solid" href="#">أوقف المنتج</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer>
+  </div>
+</div>
+<div class="tz-dialog" id="deactivate-2" role="dialog" aria-modal="true" aria-labelledby="deact-title-2">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="deact-title-2">إيقاف هذا المنتج؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">لن تصلك طلبات تسعير جديدة على «أنبوب PVC ضغط عالٍ 4 إنش» حتى تعيد تفعيله. الطلبات والمحادثات الحالية لا تتأثر.</div>
+    <footer><a class="tz-btn tz-btn-danger-solid" href="#">أوقف المنتج</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer>
+  </div>
+</div>
+<div class="tz-dialog" id="deactivate-3" role="dialog" aria-modal="true" aria-labelledby="deact-title-3">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="deact-title-3">إيقاف هذا المنتج؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">لن تصلك طلبات تسعير جديدة على «كشاف LED صناعي 150 واط» حتى تعيد تفعيله. الطلبات والمحادثات الحالية لا تتأثر.</div>
+    <footer><a class="tz-btn tz-btn-danger-solid" href="#">أوقف المنتج</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer>
+  </div>
+</div>
+<div class="tz-dialog" id="deactivate-4" role="dialog" aria-modal="true" aria-labelledby="deact-title-4">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="deact-title-4">إيقاف هذا المنتج؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">لن تصلك طلبات تسعير جديدة على «مفتاح إنارة مزدوج 16 أمبير» حتى تعيد تفعيله. الطلبات والمحادثات الحالية لا تتأثر.</div>
+    <footer><a class="tz-btn tz-btn-danger-solid" href="#">أوقف المنتج</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer>
+  </div>
+</div>
+<div class="tz-dialog" id="deactivate-5" role="dialog" aria-modal="true" aria-labelledby="deact-title-5">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="deact-title-5">إيقاف هذا المنتج؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">لن تصلك طلبات تسعير جديدة على «أسمنت بورتلاندي مقاوم للكبريتات» حتى تعيد تفعيله. الطلبات والمحادثات الحالية لا تتأثر.</div>
+    <footer><a class="tz-btn tz-btn-danger-solid" href="#">أوقف المنتج</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer>
+  </div>
+</div>
+<div class="tz-dialog" id="deactivate-6" role="dialog" aria-modal="true" aria-labelledby="deact-title-6">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="deact-title-6">إيقاف هذا المنتج؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">لن تصلك طلبات تسعير جديدة على «دهان أكريليك خارجي أبيض» حتى تعيد تفعيله. الطلبات والمحادثات الحالية لا تتأثر.</div>
+    <footer><a class="tz-btn tz-btn-danger-solid" href="#">أوقف المنتج</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer>
+  </div>
+</div>
 </body>
 </html>

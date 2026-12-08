@@ -109,6 +109,8 @@
         </div>
         <a class="tz-btn tz-btn-secondary tz-back" href="requests.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>العودة إلى الطلبات الواردة</a>
       </div>
+      <nav class="tz-demo-bar tz-state-bar" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالة الدفع في النموذج:</strong><a href="#">لم يبدأ</a><a href="#pay-wait">بانتظار التأكيد</a><a href="#pay-paid">مدفوع</a><a href="#pay-failed">فشل</a><a href="#pay-cancelled">ملغى</a></nav>
+      <span id="pay-wait" class="tz-anchor"></span><span id="pay-paid" class="tz-anchor"></span><span id="pay-failed" class="tz-anchor"></span><span id="pay-cancelled" class="tz-anchor"></span>
 
       <div class="tz-notice tz-notice-info mb-4">
         <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
@@ -151,7 +153,7 @@
                 <dt>المدينة</dt><dd>جدة</dd>
                 <dt>المرحلة</dt><dd>1 — التعارف ومناقشة المنتج</dd>
                 <dt>الحالة</dt><dd><span class="tz-chip tz-chip-wait">بانتظار موافقتك</span></dd>
-                <dt>حالة الدفع</dt><dd><span class="tz-chip tz-chip-mute">لم يبدأ</span></dd>
+                <dt>حالة الدفع</dt><dd><span class="tz-paychips"><span class="tz-chip tz-chip-mute is-default">لم يبدأ</span><span class="tz-chip tz-chip-wait is-pay-wait">بانتظار التأكيد</span><span class="tz-chip tz-chip-ok is-pay-paid">مدفوع</span><span class="tz-chip tz-chip-bad is-pay-failed">فشل</span><span class="tz-chip tz-chip-mute is-pay-cancelled">ملغى</span></span></dd>
               </dl>
             </div>
           </section>

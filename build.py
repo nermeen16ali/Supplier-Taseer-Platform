@@ -9,6 +9,8 @@ into their own server-side layout/partials.
 """
 
 import json, re, shutil, sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent / "tools"))
+import states
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -445,6 +447,8 @@ def write_page(out_name, meta, body, dialogs, vars_=None):
         )
         (DIST / out_name).write_text(html, encoding="utf-8")
         return
+    body = states.apply(out_name, body)
+    dialogs = states.actions(out_name, dialogs)
     body = place_back(body, back_link(out_name, [["الرئيسية", "index.html"]] + crumbs, meta))
     html = SHELL.format(
         title=title,

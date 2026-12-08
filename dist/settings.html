@@ -118,7 +118,7 @@
           <label for="t3">الأمان وكلمة المرور</label>
         </div>
 
-        <form class="tz-rtabs-panel tz-p1" action="#" method="post">
+        <form class="tz-rtabs-panel tz-p1" action="#saved" method="post">
           <section class="tz-form-section">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="tz-avatar" style="width:64px;height:64px;font-size:1.5rem">ر</span>
@@ -159,6 +159,7 @@
         </form>
 
         <div class="tz-rtabs-panel tz-p4">
+          <span id="as-editor" class="tz-anchor"></span><nav class="tz-demo-bar tz-state-bar mx-3 mt-3 mb-0" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالات هذا القسم في النموذج:</strong><a href="#">كمالك الحساب</a><a href="#as-editor">كعضو بدور «محرر»</a></nav><div class="tz-notice tz-notice-info tz-perm-note mx-3 mt-3" role="status"><i class="bi bi-shield-lock" aria-hidden="true"></i><p><strong>إدارة الفريق متاحة للمالك والمدير فقط.</strong> يمكنك رؤية الأعضاء، ولدعوة عضو أو تعديل صلاحية اطلب ذلك من نرمين علي (مالك الحساب).</p></div>
           <section class="tz-form-section tz-team-sec" aria-labelledby="team-h">
             <header class="tz-team-head">
               <div>
@@ -223,7 +224,7 @@
           </section>
         </div>
 
-        <form class="tz-rtabs-panel tz-p2" action="#" method="post">
+        <form class="tz-rtabs-panel tz-p2" action="#saved" method="post">
           <section class="tz-form-section" aria-labelledby="ntf-h">
             <header class="tz-pref-head">
               <div><h2 class="tz-h2" id="ntf-h">إشعارات البريد الإلكتروني</h2><p>اختر ما يصلك على بريدك. إشعارات المنصة (الجرس) تصلك دائمًا.</p></div>
@@ -392,7 +393,7 @@
             </div>
           </section>
 
-          <form class="tz-form-section" action="#" method="post" aria-labelledby="alerts-h">
+          <form class="tz-form-section" action="#saved" method="post" aria-labelledby="alerts-h">
             <header><h2 class="tz-h2" id="alerts-h">تنبيهات الأمان</h2><p>نرسلها إلى بريدك فور حدوثها.</p></header>
             <div class="tz-alert-grid">
               <label class="tz-alert-card" for="sa1">
@@ -416,6 +417,9 @@
           </form>
         </div>
       </div>
+
+
+<div class="tz-toast-t" id="saved" role="status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>حُفظت التغييرات.</span><a class="tz-toast-x" href="#_" aria-label="إغلاق">×</a></div><div class="tz-toast-t" id="invited" role="status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>أُرسلت الدعوة. تنتهي بعد 7 أيام.</span><a class="tz-toast-x" href="#_" aria-label="إغلاق">×</a></div><div class="tz-toast-t" id="member-saved" role="status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>حُفظ دور العضو وصلاحياته.</span><a class="tz-toast-x" href="#_" aria-label="إغلاق">×</a></div>
     </main>
     <footer class="tz-footer">© 2026 تسعير. جميع البيانات المعروضة في هذا النموذج بيانات توضيحية.</footer>
   </div>
@@ -555,7 +559,7 @@
     <div><label class="form-label" for="rc-ph">جوال الاسترداد</label><input class="form-control tz-ltr" id="rc-ph" name="recovery_phone" type="tel" dir="ltr" value="+966 5X XXX XX12" autocomplete="tel"></div>
   </div>
   <footer><button class="tz-btn tz-btn-primary" type="submit">أرسل رمز التأكيد</button><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></form></div>
-<div class="tz-dialog" id="invite-member" role="dialog" aria-modal="true" aria-labelledby="iv-t"><form class="tz-dialog-box is-form is-wide" action="#" method="post">
+<div class="tz-dialog" id="invite-member" role="dialog" aria-modal="true" aria-labelledby="iv-t"><form class="tz-dialog-box is-form is-wide" action="#invited" method="post">
   <header><div><h2 class="tz-h2" id="iv-t">دعوة عضو جديد</h2><p class="tz-xs tz-muted mb-0">يصله بريد برابط لإنشاء كلمة المرور. تنتهي الدعوة بعد 7 أيام.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
   <div class="tz-dialog-body">
     <div class="row g-3 mb-3">
@@ -577,7 +581,7 @@
     </fieldset>
   </div>
   <footer><button class="tz-btn tz-btn-primary" type="submit"><i class="bi bi-send" aria-hidden="true"></i>أرسل الدعوة</button><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></form></div>
-<div class="tz-dialog" id="edit-member" role="dialog" aria-modal="true" aria-labelledby="em-t"><form class="tz-dialog-box is-form" action="#" method="post">
+<div class="tz-dialog" id="edit-member" role="dialog" aria-modal="true" aria-labelledby="em-t"><form class="tz-dialog-box is-form" action="#member-saved" method="post">
   <header><div><h2 class="tz-h2" id="em-t">تعديل عضو: أحمد محمد</h2><p class="tz-xs tz-muted mb-0" dir="ltr" style="text-align:right">ahmed@company.com</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
   <div class="tz-dialog-body">
     <fieldset class="mb-3"><legend class="form-label">الدور<span class="tz-req">*</span></legend><div class="tz-perms is-roles">

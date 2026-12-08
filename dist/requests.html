@@ -104,6 +104,12 @@
           <p>طلبات تسعير من عملاء طلبوا منتجات موجودة في كتالوجك. هوية العميل تبقى محجوبة حتى تتم الموافقة على مشاركة معلومات التواصل.</p>
         </div>
       </div>
+      <nav class="tz-demo-bar tz-state-bar" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالات هذه الصفحة في النموذج:</strong><a href="#">الوضع الطبيعي</a><a href="#st-loading">جارٍ التحميل</a><a href="#st-empty">لا توجد طلبات بعد</a><a href="#st-no-results">بحث بلا نتائج</a><a href="#st-error">تعذّر الاتصال</a></nav>
+      <div class="tz-state" id="st-loading"><section class="tz-panel" aria-busy="true" aria-label="جارٍ تحميل الطلبات الواردة"><div class="tz-panel-head"><div class="tz-skel" style="width:180px;height:16px"></div><div class="tz-skel" style="width:120px;height:34px;border-radius:10px"></div></div><div class="tz-panel-body"><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:62%"></div><div class="tz-skel" style="width:38%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:48%"></div><div class="tz-skel" style="width:30%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:70%"></div><div class="tz-skel" style="width:44%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div><div class="tz-skel-row"><div class="tz-skel" style="width:40px;height:40px;border-radius:10px"></div><div class="flex-grow-1"><div class="tz-skel mb-2" style="width:55%"></div><div class="tz-skel" style="width:26%;height:10px"></div></div><div class="tz-skel d-none d-md-block" style="width:90px;height:28px;border-radius:999px"></div></div></div><p class="visually-hidden" role="status">جارٍ تحميل الطلبات الواردة</p></section></div>
+      <div class="tz-state" id="st-empty"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span><h3>لم تصلك طلبات تسعير بعد</h3><p>تصل الطلبات عندما يطلب العملاء منتجات من كتالوجك. كلما زادت منتجاتك زادت فرصك.</p><a class="tz-btn tz-btn-primary" href="product-add.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>أضف منتجات</a></div></section></div>
+      <div class="tz-state" id="st-no-results"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon"><i class="bi bi-search" aria-hidden="true"></i></span><h3>لا توجد طلبات تطابق التصفية</h3><p>غيّر الفترة أو الحالة أو أزل عوامل التصفية.</p><a class="tz-btn tz-btn-secondary" href="requests.html">امسح التصفية</a></div></section></div>
+      <div class="tz-state" id="st-error"><section class="tz-panel"><div class="tz-empty"><span class="tz-empty-icon" style="background:var(--tz-danger-soft);color:var(--tz-danger-fg)"><i class="bi bi-wifi-off" aria-hidden="true"></i></span><h3>تعذّر تحميل الطلبات</h3><p>انقطع الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم أعد المحاولة. لن تفقد أي بيانات حفظتها.</p><a class="tz-btn tz-btn-secondary" href="requests.html"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i>أعد المحاولة</a></div></section></div>
+      <div class="tz-state-host">
 
       <section class="tz-panel tz-ftabs">
         <!-- Working tabs (CSS only). BACKEND: counts come from the server; can switch to ?status= filtering. -->
@@ -274,6 +280,7 @@
   });
 })();
 </script>
+      </div>
     </main>
     <footer class="tz-footer">© 2026 تسعير. جميع البيانات المعروضة في هذا النموذج بيانات توضيحية.</footer>
   </div>
