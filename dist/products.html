@@ -212,7 +212,7 @@
                 <td data-label="طلبات العملاء" class="is-num">0</td>
                 <td data-label="ظهور في التقارير" class="is-num">0</td>
                 <td data-label="الحالة"><span class="tz-chip tz-chip-mute">موقوف</span></td>
-                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act" href="product-details.html" aria-label="إعادة التفعيل"><i class="bi bi-play-circle" aria-hidden="true"></i></a></span></td>
+                <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-act" href="product-details.html" aria-label="عرض التفاصيل"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="product-add.html" aria-label="تعديل"><i class="bi bi-pencil" aria-hidden="true"></i></a><a class="tz-act" href="#activate-p" aria-label="إعادة التفعيل"><i class="bi bi-play-circle" aria-hidden="true"></i></a></span></td>
               </tr>
               <tr data-f="1">
                 <td class="is-main"><div class="d-flex gap-3 align-items-center"><span class="tz-thumb"><img src="assets/img/products/product-example-thumb.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><a class="tz-row-link" href="product-details.html">دهان أكريليك خارجي أبيض<span class="tz-row-sub">PNT-AC-18</span></a></div></td>
@@ -289,7 +289,7 @@
             <div class="tz-help-chips"><label for="hs-done"><i class="bi bi-check2" aria-hidden="true"></i>نعم، حُلت</label><label for="hs-agent"><i class="bi bi-headset" aria-hidden="true"></i>تحدث مع موظف</label></div>
       </div>
         <form class="tz-help-composer" action="#" method="post">
-          <label for="help-file" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file"></label>
+          <label for="help-file-bot" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file-bot"></label>
           <input type="text" placeholder="اكتب رسالتك…" aria-label="اكتب رسالتك">
           <button type="submit" aria-label="إرسال"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
         </form>
@@ -312,7 +312,7 @@
             <div class="tz-help-chips"><label for="hs-done"><i class="bi bi-flag" aria-hidden="true"></i>إنهاء المحادثة</label></div>
       </div>
         <form class="tz-help-composer" action="#" method="post">
-          <label for="help-file" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file"></label>
+          <label for="help-file-agent" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file-agent"></label>
           <input type="text" placeholder="اكتب رسالتك…" aria-label="اكتب رسالتك">
           <button type="submit" aria-label="إرسال"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
         </form>
@@ -382,6 +382,13 @@
     <header><h2 class="tz-h2" id="deact-title-6">إيقاف هذا المنتج؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
     <div class="tz-dialog-body">لن تصلك طلبات تسعير جديدة على «دهان أكريليك خارجي أبيض» حتى تعيد تفعيله. الطلبات والمحادثات الحالية لا تتأثر.</div>
     <footer><a class="tz-btn tz-btn-danger-solid" href="#">أوقف المنتج</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer>
+  </div>
+</div>
+<div class="tz-dialog" id="activate-p" role="dialog" aria-modal="true" aria-labelledby="act-title-p">
+  <div class="tz-dialog-box">
+    <header><h2 class="tz-h2" id="act-title-p">إعادة تفعيل المنتج؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+    <div class="tz-dialog-body">سيظهر «لوحة توزيع فرعية 12 خط» للعملاء من جديد وتصلك طلبات التسعير عليه.</div>
+    <footer><a class="tz-btn tz-btn-primary" href="#">أعد التفعيل</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer>
   </div>
 </div>
 </body>

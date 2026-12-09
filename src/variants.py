@@ -1956,6 +1956,13 @@ def tn_page(t, st):
         v["SIDE"] = _dates(t, 1)
     return {"template": "_tn-page.html", "out": _tslug(t, st), "vars": v}
 
+def tn_join_dialog(t):
+    """Join confirmation opened from a list, so it shows on the list page itself."""
+    return f"""<div class="tz-dialog" id="join-{t['id']}" role="dialog" aria-modal="true" aria-labelledby="join-{t['id']}-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="join-{t['id']}-t">المشاركة في المناقصة {t["id"]}؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">ستُفتح خطوات إعداد العرض: المستندات، العرض الفني، العرض المالي، ثم المراجعة والتقديم. آخر موعد للتقديم {t["submission"]}.</div>
+  <footer><a class="tz-btn tz-btn-primary" href="{_tslug(t, 'docs')}">أشارك وابدأ الإعداد</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>"""
+
 def tn_card(t):
     infos = [("bi-buildings", "نوع الجهة", t["entity"]), ("bi-geo-alt", "منطقة التوريد", t["region"])]
     if t["stage"] == "awaiting":
@@ -1963,7 +1970,7 @@ def tn_card(t):
         hrs = 21 if t["id"] == "TN-077" else int(label.split()[0])
         ring = (hrs, "ساعة", max(4, round(hrs / 72 * 100)), cls, f"متبقٍ {hrs} ساعة لقرار المشاركة")
         actions = (f'<a class="tz-btn tz-btn-secondary" href="{_tslug(t, "awaiting")}">التفاصيل</a>'
-                   f'<a class="tz-btn tz-btn-primary" href="{_tslug(t, "awaiting")}#join">شارك في المناقصة<i class="bi bi-arrow-left" aria-hidden="true"></i></a>')
+                   f'<a class="tz-btn tz-btn-primary" href="#join-{t['id']}">شارك في المناقصة<i class="bi bi-arrow-left" aria-hidden="true"></i></a>')
         return _rq2("رقم المناقصة", t["id"], _c("new", "جديدة"), ("أُسندت", t["sent"]), t["title"], _tslug(t, "awaiting"),
                     t["req"], ring, ("عدد البنود", "12 بندًا"), infos,
                     [("آخر موعد للتقديم", t["submission"]), ("فتح العروض", t["opening"])], actions, cls)
@@ -1987,7 +1994,7 @@ def tn_row(t):
                   <td data-label="البنود" class="is-num">12</td>
                   <td data-label="آخر موعد للتقديم" class="text-nowrap">{t["submission"]}</td>
                   <td data-label="قرار المشاركة خلال">{chip}</td>
-                  <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-btn tz-btn-primary tz-btn-sm" href="{_tslug(t, 'awaiting')}#join">شارك</a><a class="tz-act" href="{_tslug(t, 'awaiting')}" aria-label="تفاصيل المناقصة {t['id']}"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
+                  <td class="tz-acts-cell"><span class="tz-acts"><a class="tz-btn tz-btn-primary tz-btn-sm" href="#join-{t['id']}">شارك</a><a class="tz-act" href="{_tslug(t, 'awaiting')}" aria-label="تفاصيل المناقصة {t['id']}"><i class="bi bi-eye" aria-hidden="true"></i></a></span></td>
                 </tr>"""
     return f"""                <tr>
                   <td class="is-main"><a class="tz-row-link" href="{_tslug(t, 'financial')}">{t["title"]}<span class="tz-row-sub"><span dir="ltr">{t["id"]}</span> · شاركت {t["accepted"]}</span></a></td>
@@ -2028,7 +2035,7 @@ VARIANTS[:] = [v for v in VARIANTS if not (v["out"] == "tenders.html" or v["out"
 VARIANTS.append({"template": "_tn-list.html", "out": "tenders.html", "vars": {
     "C_NEW": str(len(_tn_new)), "C_PREP": str(len(_tn_prep)), "C_SUB": str(len(_tn_sub)), "C_ARCH": str(len(_tn_arch)),
     "NEW_CARDS": "\n".join(tn_row(t) for t in _tn_new), "PREP_CARDS": "\n".join(tn_row(t) for t in _tn_prep),
-    "SUB_ROWS": "\n".join(tn_row_sub(t) for t in _tn_sub), "ARCH_ROWS": "\n".join(tn_row_arch(t) for t in _tn_arch), "DIALOGS": ""}})
+    "SUB_ROWS": "\n".join(tn_row_sub(t) for t in _tn_sub), "ARCH_ROWS": "\n".join(tn_row_arch(t) for t in _tn_arch), "DIALOGS": "\n".join(tn_join_dialog(t) for t in _tn_new)}})
 for t in TENDERS:
     for st, _ in TN_STATES:
         VARIANTS.append(tn_page(t, st))

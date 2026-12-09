@@ -37,13 +37,17 @@ DECLARED = [("5 ديسمبر 2026", "محادثة #24031", "مفتاح إنار�
             ("3 ديسمبر 2026", "طلب SQ-1013", "تجهيزات كهربائية — الجبيل", 1, "طلب", 79990.00),
             ("2 ديسمبر 2026", "محادثة #23990", "كشاف LED صناعي 150 واط", 30, "قطعة", 310.00)]
 
+def invoice_dialog(p, inv, sales, due, st, paid):
+    """Invoice details dialog, reused wherever an invoice is referenced."""
+    return f"""<div class="tz-dialog" id="inv-{inv}" role="dialog" aria-modal="true" aria-labelledby="inv-{inv}-t"><div class="tz-dialog-box">
+  <header><div><h2 class="tz-h2" id="inv-{inv}-t">فاتورة عمولة {p}</h2><p class="tz-xs tz-muted mb-0" dir="ltr" style="text-align:right">{inv}</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body"><dl class="tz-dl"><dt>المبيعات المصرّح بها</dt><dd class="tz-num">{m(sales)} ر.س</dd><dt>نسبة العمولة</dt><dd>1٪</dd><dt>قيمة العمولة</dt><dd class="tz-num fw-semibold">{m(sales*RATE)} ر.س</dd><dt>تاريخ الاستحقاق</dt><dd>{due}</dd><dt>الحالة</dt><dd>{"مدفوعة " + paid if paid else "غير مدفوعة"}</dd></dl></div>
+  <footer>{'<a class="tz-btn tz-btn-primary" href="commission-pay.html">ادفع الآن</a>' if st=="due" else ""}<a class="tz-btn tz-btn-secondary" href="#"><i class="bi bi-download" aria-hidden="true"></i>تنزيل PDF</a></footer></div></div>"""
+
 def overview():
     rows = "\n".join(stmt_row(*s) for s in STMTS)
     decl = "\n".join(f"""                <tr><td class="is-main"><b class="d-block fw-medium">{p}</b><span class="tz-row-sub">{src} · {d}</span></td><td data-label="الكمية" class="is-num">{q:,} {u}</td><td data-label="قيمة البيع" class="is-num">{m(q*pr)}</td><td data-label="العمولة" class="is-num">{m(q*pr*RATE)}</td></tr>""" for d, src, p, q, u, pr in DECLARED)
-    dlgs = "\n".join(f"""<div class="tz-dialog" id="inv-{inv}" role="dialog" aria-modal="true" aria-labelledby="inv-{inv}-t"><div class="tz-dialog-box">
-  <header><div><h2 class="tz-h2" id="inv-{inv}-t">فاتورة عمولة {p}</h2><p class="tz-xs tz-muted mb-0" dir="ltr" style="text-align:right">{inv}</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-  <div class="tz-dialog-body"><dl class="tz-dl"><dt>المبيعات المصرّح بها</dt><dd class="tz-num">{m(sales)} ر.س</dd><dt>نسبة العمولة</dt><dd>1٪</dd><dt>قيمة العمولة</dt><dd class="tz-num fw-semibold">{m(sales*RATE)} ر.س</dd><dt>تاريخ الاستحقاق</dt><dd>{due}</dd><dt>الحالة</dt><dd>{"مدفوعة " + paid if paid else "غير مدفوعة"}</dd></dl></div>
-  <footer>{'<a class="tz-btn tz-btn-primary" href="commission-pay.html">ادفع الآن</a>' if st=="due" else ""}<a class="tz-btn tz-btn-secondary" href="#"><i class="bi bi-download" aria-hidden="true"></i>تنزيل PDF</a></footer></div></div>""" for p, inv, sales, due, st, paid in STMTS)
+    dlgs = "\n".join(invoice_dialog(*s_) for s_ in STMTS)
     return meta("عمولة تسعير", [["عمولة تسعير", "commission.html"]]) + f"""      <div class="tz-page-head">
         <div><h1 class="tz-h1">عمولة منصة تسعير</h1><p>عمولة تسعير 1٪ من قيمة مبيعاتك التي تتم عبر المنصة. صرّح بمبيعاتك خلال الشهر، وتصلك فاتورة في أول الشهر التالي تُدفع قبل يوم 10.</p></div>
         <a class="tz-btn tz-btn-secondary" href="commission-declare.html"><i class="bi bi-plus-lg" aria-hidden="true"></i>صرّح بمبيعات</a>
@@ -247,6 +251,7 @@ def paid():
       </section>
 """
 
-for name, fn in [("commission.html", overview), ("commission-declare.html", declare), ("commission-pay.html", pay), ("commission-paid.html", paid)]:
+if __name__ == "__main__":
+  for name, fn in [("commission.html", overview), ("commission-declare.html", declare), ("commission-pay.html", pay), ("commission-paid.html", paid)]:
     (OUT / name).write_text(fn(), encoding="utf-8")
-print("ok")
+  print("ok")

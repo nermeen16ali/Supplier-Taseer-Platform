@@ -2547,3 +2547,6 @@ main:has(#pay-pending:target) .tz-pay-note.is-pending, main:has(#pay-failed:targ
 .tz-alert-top > .bi { display: grid; place-items: center; }
 :is(.tz-docicon, .tz-nicon, .tz-auth-badge, .tz-flow li > span, .tz-help-composer button, .tz-help-fab, .tz-bell, .tz-icon-btn) > .bi { line-height: 1; }
 :is(.tz-docicon, .tz-nicon, .tz-auth-badge, .tz-flow li > span, .tz-help-composer button, .tz-help-fab, .tz-bell, .tz-icon-btn) > .bi::before { vertical-align: 0; display: block; }
+
+/* declare-sale card inside the conversation aside: spaced off the panel edges */
+.tz-chat-aside section.tz-declare-card { margin: .9rem !important; align-self: start; border: 1px solid var(--tz-primary-100); border-radius: 12px; }

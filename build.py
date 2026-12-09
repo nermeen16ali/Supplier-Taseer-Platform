@@ -253,8 +253,8 @@ def help_widget(kind):
           </div>"""
     topic_html = "".join(f'<label for="hs-chat"><i class="bi {i}" aria-hidden="true"></i>{t}</label>' for t, i in topics)
     faq_html = "".join(f'<li><a href="user-guide.html#faq">{q}<i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>' for q in faqs)
-    composer = """        <form class="tz-help-composer" action="#" method="post">
-          <label for="help-file" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file"></label>
+    composer = lambda k: f"""        <form class="tz-help-composer" action="#" method="post">
+          <label for="help-file-{k}" aria-label="إرفاق ملف"><i class="bi bi-paperclip" aria-hidden="true"></i><input class="visually-hidden" type="file" id="help-file-{k}"></label>
           <input type="text" placeholder="اكتب رسالتك…" aria-label="اكتب رسالتك">
           <button type="submit" aria-label="إرسال"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
         </form>"""
@@ -305,7 +305,7 @@ def help_widget(kind):
 {bot_thread}
             <div class="tz-help-chips"><label for="hs-done"><i class="bi bi-check2" aria-hidden="true"></i>نعم، حُلت</label><label for="hs-agent"><i class="bi bi-headset" aria-hidden="true"></i>تحدث مع موظف</label></div>
       </div>
-{composer}
+{composer("bot")}
     </div>
 
     <!-- 3. Handoff to a support agent -->
@@ -319,7 +319,7 @@ def help_widget(kind):
             <div class="tz-help-typing" aria-label="سارة تكتب"><i></i><i></i><i></i></div>
             <div class="tz-help-chips"><label for="hs-done"><i class="bi bi-flag" aria-hidden="true"></i>إنهاء المحادثة</label></div>
       </div>
-{composer}
+{composer("agent")}
     </div>
 
     <!-- 4. End + rating -->

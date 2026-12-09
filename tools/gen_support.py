@@ -1,5 +1,7 @@
 """Generates the help-centre support pages (run before build.py)."""
 import json
+import sys as _sys; _sys.path.insert(0, __import__("os").path.dirname(__file__))
+from gen_commission import STMTS as _STMTS, invoice_dialog as _invoice_dialog
 from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "src" / "pages"
 C = lambda k, t: f'<span class="tz-chip tz-chip-{k}">{t}</span>'
@@ -122,6 +124,10 @@ def _att(n, s, kind="pdf"):
     return f'<a class="tz-att" href="#"><i class="bi {ic}" aria-hidden="true"></i><span>{n}<small>{s}</small></span></a>'
 ME = "نرمين علي · مؤسسة الرواد"
 
+def _rel_dialogs(tid):
+    """Dialogs for related records opened from a ticket, so they show in place."""
+    return "".join("\n" + _invoice_dialog(*x) for x in _STMTS if x[1] == "CM-2610-0377") if tid == "SR-1081" else ""
+
 THREADS = {
  "SR-1087": dict(agent="سارة · فريق الدعم", rel=('<a href="profile-submitted.html">طلب التوثيق VR-20871</a>'), created="3 ديسمبر 2026", upd="منذ ساعتين", items=[
     _ev("bi-plus-circle", "فتحت الطلب · 3 ديسمبر 10:12ص"),
@@ -129,7 +135,7 @@ THREADS = {
     _ev("bi-person-check", "استلمت سارة من فريق الدعم الطلب · 10:40ص"),
     _m("agent", "سارة · فريق الدعم", "3 ديسمبر 11:05ص", "<p>أهلًا نرمين، شكرًا لتواصلك. راجعت الملف: الخطاب صحيح، لكن الصورة مقصوصة ولا يظهر فيها رقم الآيبان كاملًا ولا الختم.</p><p>أرجو رفع نسخة PDF كاملة من تطبيق البنك، وسأعيد المراجعة فور وصولها.</p>"),
     _ev("bi-hourglass-split", "تغيّرت الحالة إلى «بانتظار ردك» · 11:05ص")]),
- "SR-1081": dict(agent="خالد · فريق الفوترة", rel='<a href="commission.html#inv-CM-2610-0377">فاتورة أكتوبر CM-2610-0377</a>', created="1 ديسمبر 2026", upd="أمس", items=[
+ "SR-1081": dict(agent="خالد · فريق الفوترة", rel='<a href="#inv-CM-2610-0377">فاتورة أكتوبر CM-2610-0377</a>', created="1 ديسمبر 2026", upd="أمس", items=[
     _ev("bi-plus-circle", "فتحت الطلب · 1 ديسمبر 2:30م"),
     _m("me", ME, "1 ديسمبر 2:30م", "<p>في فاتورة أكتوبر ظهر بيع «لوحات توزيع فرعية» بقيمة 12,420 ر.س مرتين. صرّحت به مرة واحدة فقط في 14 أكتوبر.</p>", _att("statement_oct.png", "180 كيلوبايت", "img")),
     _ev("bi-person-check", "استلم خالد من فريق الفوترة الطلب · 1 ديسمبر 3:10م"),
@@ -234,7 +240,7 @@ def thread(tid):
       </div>
 
 <!--DIALOGS-->
-{dialogs}"""
+{dialogs}{_rel_dialogs(tid)}"""
 
 for name, fn in [("support.html", tickets), ("support-new.html", new)]:
     (OUT / name).write_text(fn(), encoding="utf-8")
