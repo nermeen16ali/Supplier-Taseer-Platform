@@ -64,10 +64,11 @@
         </div>
       </div>
 <!--DIALOGS-->
+{{EXTRA_DIALOGS}}
 <div class="tz-dialog" id="accept" role="dialog" aria-modal="true" aria-labelledby="acc-title">
   <div class="tz-dialog-box">
     <header><h2 class="tz-h2" id="acc-title">قبول {{SINGULAR}} {{OPP_ID}}؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-    <div class="tz-dialog-body">بعد القبول يُفتح جدول الكميات ({{ITEMS}} بندًا) لتسعّره قبل {{CLOSES}}. يمكنك حفظ التسعير والعودة إليه قبل الإرسال.</div>
+    <div class="tz-dialog-body">بعد القبول تبدأ تسعير جدول الكميات ({{ITEMS}} بندًا) قبل {{CLOSES}}. يمكنك حفظ التسعير والعودة إليه قبل الإرسال.</div>
     <footer><a class="tz-btn tz-btn-primary" href="{{BOQ}}">اقبل وابدأ التسعير</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
 </div>
@@ -77,8 +78,8 @@
     <div class="tz-dialog-body">
       <p>لن تتمكن من تسعير هذه الفرصة بعد الاعتذار. يساعد ذكر السبب إدارة المنصة على إرسال فرص أنسب لك.</p>
       <label class="form-label" for="rej-reason">سبب الاعتذار<span class="tz-req">*</span></label>
-      <select class="form-select mb-2" id="rej-reason" required><option value="">اختر السبب</option><option>البنود خارج نشاطنا</option><option>المدة غير كافية</option><option>الكميات أكبر من قدرتنا الحالية</option><option>سبب آخر</option></select>
-      <textarea class="form-control" rows="2" placeholder="تفاصيل إضافية (اختياري)" aria-label="تفاصيل إضافية"></textarea>
+      <select class="form-select" id="rej-reason" required><option value="">اختر السبب</option><option>البنود خارج نشاطنا</option><option>المدة غير كافية</option><option>الكميات أكبر من قدرتنا الحالية</option><option>سبب آخر</option></select>
+      <textarea class="form-control tz-other-hide mt-2" rows="2" placeholder="تفاصيل إضافية (اختياري)" aria-label="تفاصيل إضافية"></textarea>
     </div>
     <footer><a class="tz-btn tz-btn-danger-solid" href="{{REJECTED}}">أرسل الاعتذار</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>

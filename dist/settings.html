@@ -31,7 +31,7 @@
       <div class="tz-nav-group">
         <span class="tz-nav-label">الفرص المسندة من المنصة</span>
         <a href="quotations.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
-        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">3</span></a>
       </div>
       <div class="tz-nav-group">
         <span class="tz-nav-label">الكتالوج والأداء</span>
@@ -100,7 +100,7 @@
     <main id="main" class="tz-content">
 <div class="tz-page-head">
         <div>
-          <h1 class="tz-h1">الإعدادات</h1>
+          <h1 class="tz-h1">الإعدادات</h1><a class="tz-guide-link" href="#guide-video" aria-label="شاهد فيديو يشرح صفحة الإعدادات"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>فيديو توضيحي</a>
           <p>بيانات منشأتك وفريقك وتفضيلات الإشعارات وأمان حسابك.</p>
         </div>
       </div>
@@ -302,18 +302,17 @@
 
         <div class="tz-rtabs-panel tz-p3">
           <section class="tz-form-section">
-            <div class="tz-sec-status is-warn" role="status">
-              <span class="tz-sec-shield" aria-hidden="true"><i class="bi bi-shield-exclamation"></i></span>
+            <div class="tz-sec-status is-ok" role="status">
+              <span class="tz-sec-shield" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
               <div>
-                <h2 class="tz-h2">حسابك محمي جزئيًا</h2>
-                <p>كلمة مرورك قوية، لكن المصادقة الثنائية غير مفعّلة. فعّلها حتى لا يدخل أحد إلى حسابك بكلمة المرور وحدها.</p>
+                <h2 class="tz-h2">حسابك محمي</h2>
+                <p>كلمة مرورك قوية، وبريدك وجوالك مؤكَّدان لاسترداد الحساب عند الحاجة.</p>
                 <ul class="tz-sec-checks">
                   <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>كلمة مرور قوية</li>
                   <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>البريد والجوال مؤكَّدان</li>
-                  <li class="is-todo"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>المصادقة الثنائية غير مفعّلة</li>
+                  <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>لا أجهزة غير معروفة</li>
                 </ul>
               </div>
-              <a class="tz-btn tz-btn-primary" href="#two-factor"><i class="bi bi-shield-check" aria-hidden="true"></i>فعّل المصادقة الثنائية</a>
             </div>
           </section>
 
@@ -325,12 +324,6 @@
                 <div class="tz-sec-what"><b>كلمة المرور</b><small>آخر تغيير في 12 يوليو 2026</small></div>
                 <span class="tz-chip tz-chip-ok">قوية</span>
                 <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#change-password">غيّر كلمة المرور</a>
-              </li>
-              <li>
-                <span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-phone"></i></span>
-                <div class="tz-sec-what"><b>المصادقة الثنائية</b><small>رمز من جوالك عند الدخول من جهاز جديد.</small></div>
-                <span class="tz-chip tz-chip-bad">غير مفعّلة</span>
-                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#two-factor">فعّل</a>
               </li>
               <li>
                 <span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-envelope"></i></span>
@@ -426,6 +419,14 @@
 </div>
 
 <!-- Help-center chat (floating). CSS only; see section 29 in taseer.css. -->
+<div class="tz-dialog" id="guide-video" role="dialog" aria-modal="true" aria-labelledby="guide-video-t"><div class="tz-dialog-box is-wide tz-guide">
+  <header><div><h2 class="tz-h2" id="guide-video-t">كيف تستخدم صفحة «الإعدادات»؟</h2><p class="tz-small tz-ink-2 mb-0">فيديو قصير يعرّفك بالصفحة ويريك خطوة بخطوة كيف تنجز مهامك فيها.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+    <!-- MARKETING/BACKEND: replace the placeholder below with the page video, e.g. a video element with controls, or an embed iframe -->
+    <div class="tz-guide-frame"><div class="tz-guide-empty"><i class="bi bi-play-circle" aria-hidden="true"></i><span>الفيديو قيد الإعداد</span></div></div>
+  </div>
+  <footer><a class="tz-btn tz-btn-secondary" href="user-guide.html"><i class="bi bi-book" aria-hidden="true"></i>دليل الاستخدام</a><a class="tz-btn tz-btn-primary" href="#">إغلاق</a></footer>
+</div></div>
 <div class="tz-help">
   <input type="checkbox" id="help-open" aria-label="فتح مركز المساعدة">
   <input type="radio" name="hs" id="hs-home" checked aria-label="الرئيسية">
@@ -610,16 +611,6 @@
   <header><h2 class="tz-h2" id="ci-t">إلغاء دعوة محمد علي؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
   <div class="tz-dialog-body">لن يعمل الرابط المرسل إلى <span dir="ltr">mohammed@company.com</span>. يمكنك دعوته من جديد في أي وقت.</div>
   <footer><a class="tz-btn tz-btn-danger-solid" href="#">ألغِ الدعوة</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>
-<div class="tz-dialog" id="two-factor" role="dialog" aria-modal="true" aria-labelledby="tf-t"><div class="tz-dialog-box">
-  <header><h2 class="tz-h2" id="tf-t">تفعيل المصادقة الثنائية</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-  <div class="tz-dialog-body">
-    <p>اختر طريقة استلام رمز التحقق عند الدخول من جهاز جديد:</p>
-    <fieldset class="tz-perms is-stack"><legend class="visually-hidden">طريقة التحقق</legend>
-      <label class="tz-perm" for="tf1"><input class="form-check-input" type="radio" name="tf" id="tf1" checked><span><b>رسالة نصية (SMS)</b><small>إلى الجوال المسجّل <span dir="ltr">+966 5X XXX XX12</span></small></span></label>
-      <label class="tz-perm" for="tf2"><input class="form-check-input" type="radio" name="tf" id="tf2"><span><b>تطبيق المصادقة</b><small>مثل Google Authenticator أو Microsoft Authenticator</small></span></label>
-    </fieldset>
-  </div>
-  <footer><a class="tz-btn tz-btn-primary" href="#">متابعة</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></div></div>
 <div class="tz-dialog" id="signout-one" role="dialog" aria-modal="true" aria-labelledby="so1-t"><div class="tz-dialog-box">
   <header><h2 class="tz-h2" id="so1-t">تسجيل الخروج من هذا الجهاز؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
   <div class="tz-dialog-body">سينتهي الدخول على جوال iPhone (Safari)، وسيُطلب إدخال كلمة المرور من جديد على ذلك الجهاز.</div>

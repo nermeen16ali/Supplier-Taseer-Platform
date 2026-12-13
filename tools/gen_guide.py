@@ -71,14 +71,13 @@ def page():
         ("commission", "bi-receipt", "دفع العمولة", "التصريح والفاتورة والدفع")])
 
     start = f"""            <div class="tz-gcheck">
-              <div class="tz-gcheck-head"><b>إعداد حسابك</b><span>3 من 5 مكتملة</span></div>
-              <div class="tz-bar-track" aria-label="اكتمال الإعداد 60٪"><div class="tz-bar-fill" style="width:60%"></div></div>
+              <div class="tz-gcheck-head"><b>إعداد حسابك</b><span>3 من 4 مكتملة</span></div>
+              <div class="tz-bar-track" aria-label="اكتمال الإعداد 75٪"><div class="tz-bar-fill" style="width:75%"></div></div>
               <ul>
                 <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>أكمل ملف المنشأة ووثّقه</span><a href="profile.html">عرض</a></li>
                 <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>أضف أول 10 منتجات</span><a href="products.html">عرض</a></li>
                 <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>حدّد مناطق التغطية</span><a href="settings.html">عرض</a></li>
                 <li><i class="bi bi-circle" aria-hidden="true"></i><span>ادعُ زملاءك إلى الفريق</span><a href="settings.html">ابدأ</a></li>
-                <li><i class="bi bi-circle" aria-hidden="true"></i><span>فعّل المصادقة الثنائية</span><a href="settings.html">ابدأ</a></li>
               </ul>
             </div>
             {tip("كلما اكتمل ملفك وزادت منتجاتك، ظهرت لعملاء أكثر ووصلتك طلبات تسعير خاصة ومناقصات من إدارة المنصة.")}"""
@@ -135,7 +134,7 @@ def page():
               <tbody><tr><td>{C("work","مدير")}</td><td>كل الصلاحيات، بما فيها دعوة الأعضاء وبيانات المنشأة والعمولة</td></tr>
               <tr><td>{C("new","محرر")}</td><td>المنتجات والطلبات والعروض حسب الصلاحيات الممنوحة</td></tr>
               <tr><td>{C("mute","مشاهد")}</td><td>الاطلاع والتقارير دون تعديل</td></tr></tbody></table></div>
-            {tip("لا تشارك كلمة المرور مع زملائك. ادعُ كل شخص بحسابه من «الإعدادات ← إدارة الفريق»، وفعّل المصادقة الثنائية.")}"""
+            {tip("لا تشارك كلمة المرور مع زملائك. ادعُ كل شخص بحسابه من «الإعدادات ← إدارة الفريق».")}"""
 
     gloss = '<dl class="tz-gloss">' + "".join(f"<div><dt>{t}</dt><dd>{d}</dd></div>" for t, d in [
         ("طلب تسعير", "طلب من عميل لمنتج في كتالوجك، ترد عليه بسعرك."),
@@ -187,7 +186,7 @@ def page():
           <section class="tz-guide-end">
             <i class="bi bi-life-preserver" aria-hidden="true"></i>
             <div><h2>ما زلت تحتاج مساعدة؟</h2><p>فريق الدعم متاح من الأحد إلى الخميس، 9ص – 5م، ويرد عادةً خلال ساعة.</p></div>
-            <div class="d-flex flex-wrap gap-2"><label class="tz-btn tz-btn-primary m-0" for="help-open"><i class="bi bi-chat-dots" aria-hidden="true"></i>تحدث مع الدعم</label><a class="tz-btn tz-btn-secondary" href="support-new.html">افتح طلب دعم</a></div>
+            <div class="d-flex flex-wrap gap-2"><label class="tz-btn tz-btn-primary m-0" for="help-open"><i class="bi bi-chat-dots" aria-hidden="true"></i>تحدث مع الدعم</label><a class="tz-btn tz-btn-secondary" href="support-new.html"><i class="bi bi-ticket-perforated" aria-hidden="true"></i>افتح طلب دعم</a></div>
           </section>
           <p class="tz-xs tz-muted mt-3">آخر تحديث للدليل: 5 ديسمبر 2026</p>
         </div>

@@ -250,9 +250,9 @@ def details_page(o, state):
     base_hist = [("أسندت إدارة المنصة الفرصة إليك", assigned, True)]
     if state == "awaiting":
         v.update(
-            ACTIONS=f'<a class="tz-btn tz-btn-danger" href="#reject">اعتذر</a><a class="tz-btn tz-btn-primary" href="#accept"><i class="bi bi-check2" aria-hidden="true"></i>اقبل {sing}</a>',
+            ACTIONS=f'<a class="tz-btn tz-btn-danger" href="#reject"><i class="bi bi-x-lg" aria-hidden="true"></i>اعتذر</a><a class="tz-btn tz-btn-primary" href="#accept"><i class="bi bi-check2" aria-hidden="true"></i>اقبل {sing}</a>',
             STEPS=steps(1),
-            NOTICE=f'<div class="tz-notice tz-notice-warn mb-4"><i class="bi bi-clock-history" aria-hidden="true"></i><p><strong>آخر موعد للقرار: {decide}.</strong> راجع الملخص والمرفقات، ثم اقبل لفتح جدول الكميات أو اعتذر.</p></div>',
+            NOTICE=f'<div class="tz-notice tz-notice-warn mb-4"><i class="bi bi-clock-history" aria-hidden="true"></i><p><strong>آخر موعد للقرار: {decide}.</strong> راجع الملخص والمرفقات، ثم اقبل لبدء تسعير جدول الكميات أو اعتذر.</p></div>',
             BOQ_BLOCK=BOQ_LOCKED,
             DECIDE_BY=decide,
             HISTORY=tl(list(reversed(base_hist))),
@@ -1462,23 +1462,53 @@ SQ_EXTRA = {
     "SQ-1013": dict(region="الجبيل - الصناعية", address="المدينة الصناعية الثانية", delivery="1 ديسمبر 2026", days="", req="توريد + تركيب", req_sub="", sent="6 نوفمبر 2026", edit_left="—", decide=None),
 }
 
+# BOQ items in the client's sheet format:
+# (القطاع, اسم المنتج, وصف المنتج — المنشأ والمواصفة, وحدة القياس, الكمية, سعر الوحدة, ملاحظات المورد)
 SQ_ITEMS = [
-    ("كابلات وأسلاك", "كابل نحاس 4×16 مم XLPE", "عزل XLPE، مطابق IEC 60502-1", 1200, "متر", 38.50, 1.50, 0),
-    ("كابلات وأسلاك", "كابل نحاس 4×25 مم XLPE", "نفس مواصفات البند 1", 400, "متر", 57.00, 2.00, 0),
-    ("كابلات وأسلاك", "كابل 3×2.5 مم", "لفة 100 م", 30, "لفة", 185.00, 5.00, 0),
-    ("لوحات توزيع", "لوحة توزيع رئيسية 24 خط", "IP65، ثلاثية الطور", 6, "قطعة", 2450.00, 50.00, 350.00),
-    ("لوحات توزيع", "لوحة توزيع فرعية 12 خط", "IP65", 18, "قطعة", 690.00, 20.00, 120.00),
-    ("قواطع", "قاطع تفاضلي 40 أمبير", "حساسية 30 ملي أمبير", 40, "قطعة", 145.00, 0, 25.00),
-    ("الإنارة", "كشاف LED صناعي 150 واط", "ضمان سنتان", 85, "قطعة", 310.00, 5.00, 45.00),
-    ("مفاتيح ومقابس", "مفتاح إنارة مزدوج 16 أمبير", "علبة 20 قطعة", 60, "علبة", 210.00, 0, 0),
-    ("مفاتيح ومقابس", "مقبس أرضي 13 أمبير", "علبة 10 قطع", 50, "علبة", 175.00, 0, 0),
-    ("مستلزمات التمديد", "أنبوب تمديدات PVC 25 مم", "طول 3 م", 900, "قطعة", 9.50, 0.50, 0),
-    ("مستلزمات التمديد", "علبة تجميع 10×10 سم", "—", 320, "قطعة", 6.75, 0, 0),
-    ("مستلزمات التمديد", "حامل كابلات مجلفن 300 مم", "مع ملحقات التثبيت", 240, "متر", 88.00, 3.00, 15.00),
+    ("كهرباء", "كابل نحاس 4×16 مم XLPE", "وطني · عزل XLPE، مطابق IEC 60502-1", "متر", 1200, 40.00, "يشمل التوصيل للموقع"),
+    ("كهرباء", "كابل نحاس 4×25 مم XLPE", "وطني · نفس مواصفات البند 1", "متر", 400, 59.00, ""),
+    ("كهرباء", "كابل 3×2.5 مم", "وطني · لفة 100 م", "لفة", 30, 190.00, ""),
+    ("كهرباء", "لوحة توزيع رئيسية 24 خط", "إيطالي · IP65، ثلاثية الطور", "قطعة", 6, 2850.00, "السعر شامل التركيب"),
+    ("كهرباء", "لوحة توزيع فرعية 12 خط", "إيطالي · IP65", "قطعة", 18, 830.00, "السعر شامل التركيب"),
+    ("كهرباء", "قاطع تفاضلي 40 أمبير", "صيني · حساسية 30 ملي أمبير", "قطعة", 40, 170.00, ""),
+    ("كهرباء", "كشاف LED صناعي 150 واط", "صيني · ضمان سنتان", "قطعة", 85, 360.00, "ضمان سنتان من الوكيل"),
+    ("كهرباء", "مفتاح إنارة مزدوج 16 أمبير", "وطني · علبة 20 قطعة", "علبة", 60, 210.00, ""),
+    ("كهرباء", "مقبس أرضي 13 أمبير", "وطني · علبة 10 قطع", "علبة", 50, 175.00, ""),
+    ("كهرباء", "أنبوب تمديدات PVC 25 مم", "وطني · طول 3 م", "حبة", 900, 10.00, ""),
+    ("كهرباء", "علبة تجميع 10×10 سم", "صيني", "حبة", 320, 6.75, ""),
+    ("كهرباء", "حامل كابلات مجلفن 300 مم", "وطني · مع ملحقات التثبيت", "متر", 240, 106.00, "متوفر خلال أسبوعين"),
 ]
 
 def _money(x):
     return f"{x:,.2f}"
+
+BOQ_HEAD = ('<th>#</th><th>القطاع</th><th>اسم المنتج</th><th>وصف المنتج</th><th>وحدة القياس</th><th class="is-num">الكمية</th>')
+BOQ_HEAD_PRICED = BOQ_HEAD + '<th class="is-num">سعر الوحدة</th><th class="is-num">الإجمالي (ر.س)</th><th>ملاحظات المورد</th>'
+FIN_TABLE_HEAD = '<thead><tr>' + BOQ_HEAD_PRICED.replace('<th class="is-num">سعر الوحدة</th>', '<th>سعر الوحدة<span class="tz-req">*</span></th>') + '</tr></thead>'
+
+def boq_items_table(priced):
+    """Read-only BOQ in the client's format. priced=False: items and quantities only (before pricing)."""
+    rows = []
+    for n, (sec, name, desc, unit, q, up, note) in enumerate(SQ_ITEMS, 1):
+        cells = (f'<td class="tz-num">{n}</td><td>{sec}</td><td class="fw-medium">{name}</td><td class="tz-boq-desc">{desc}</td>'
+                 f'<td>{unit}</td><td class="is-num">{q:,}</td>')
+        if priced:
+            cells += (f'<td class="is-num">{_money(up)}</td><td class="is-num fw-medium">{_money(q * up)}</td>'
+                      f'<td class="tz-boq-note">{note or "—"}</td>')
+        rows.append(f"<tr>{cells}</tr>")
+    foot = (f'<tfoot><tr><th colspan="7">الإجمالي قبل الضريبة (ر.س)</th><th class="is-num tz-num">{_money(SQ_TOTAL_ALL)}</th><th></th></tr></tfoot>'
+            if priced else "")
+    return (f'<div class="tz-table-wrap"><table class="tz-table tz-boq-ro"><thead><tr>{BOQ_HEAD_PRICED if priced else BOQ_HEAD}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody>{foot}</table></div>')
+
+def boq_view_dialog(did, title, sub, priced=True):
+    """Read-only BOQ in a dialog: with prices after submitting, without prices before/after a decision."""
+    return f"""<div class="tz-dialog" id="{did}" role="dialog" aria-modal="true" aria-labelledby="{did}-t"><div class="tz-dialog-box is-form is-wide tz-boq-view">
+  <header><div><h2 class="tz-h2" id="{did}-t">{title}</h2><p class="tz-small tz-ink-2 mb-0">{sub}</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">{boq_items_table(priced)}</div>
+  <footer><a class="tz-btn tz-btn-secondary" href="#"><i class="bi bi-download" aria-hidden="true"></i>تنزيل نسخة</a><a class="tz-btn tz-btn-primary" href="#">إغلاق</a></footer>
+</div></div>"""
+
 
 def _pin(n, label, val, invalid=False):
     v = f' value="{_money(val)}"' if val is not None else ' placeholder="0.00"'
@@ -1487,24 +1517,29 @@ def _pin(n, label, val, invalid=False):
             f'aria-label="{label} للبند {n}"{inv}></span>')
 
 def sq_rows(ready):
+    """Editable BOQ rows: platform fills the item columns, the supplier fills سعر الوحدة and ملاحظات المورد."""
     out = []
-    for n, (cat, name, desc, q, unit, up, dl, ins) in enumerate(SQ_ITEMS, 1):
+    for n, (sec, name, desc, unit, q, up, note) in enumerate(SQ_ITEMS, 1):
         missing = (not ready) and n > 9
-        total = "—" if missing else _money(q * (up + dl + ins))
+        total = "—" if missing else _money(q * up)
         err = '<div class="tz-error-text">السعر يجب أن يكون أكبر من صفر</div>' if missing and n == 12 else ""
+        nv = f' value="{note}"' if note and not missing else ""
         out.append(f"""                <tr{' class="is-missing"' if missing else ''}>
-                  <td class="tz-num">{n}</td><td>الكهرباء</td><td>{cat}</td>
-                  <td><span class="fw-medium">{name}</span><span class="tz-row-sub">{desc}</span></td>
-                  <td class="is-num">{q:,} <span class="tz-row-sub d-inline">{unit}</span></td>
+                  <td class="tz-num">{n}</td><td>{sec}</td><td class="fw-medium">{name}</td><td class="tz-boq-desc">{desc}</td>
+                  <td>{unit}</td><td class="is-num">{q:,}</td>
                   <td>{_pin(n, "سعر الوحدة", None if missing else up, missing and n == 12)}{err}</td>
-                  <td>{_pin(n, "سعر التوصيل", None if missing else dl)}</td>
-                  <td>{_pin(n, "سعر التركيب", None if missing else ins)}</td>
                   <td class="is-num{' tz-muted' if missing else ''}">{total}</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput"{nv} placeholder="اختياري" aria-label="ملاحظات المورد للبند {n}"></td>
                 </tr>""")
     return "\n".join(out)
 
-SQ_TOTAL_9 = sum(q * (u + d + i) for _, _, _, q, _, u, d, i in SQ_ITEMS[:9])
-SQ_TOTAL_ALL = sum(q * (u + d + i) for _, _, _, q, _, u, d, i in SQ_ITEMS)
+SQ_TOTAL_9 = sum(q * up for _, _, _, _, q, up, _ in SQ_ITEMS[:9])
+SQ_TOTAL_ALL = sum(q * up for _, _, _, _, q, up, _ in SQ_ITEMS)
+
+BOQ_EXCEL_ACTIONS = ('<div class="d-flex flex-wrap gap-2">'
+    '<a class="tz-btn tz-btn-secondary tz-btn-sm" href="#" download><i class="bi bi-download" aria-hidden="true"></i>تنزيل الجدول (Excel)</a>'
+    '<label class="tz-btn tz-btn-secondary tz-btn-sm mb-0" for="boq-upload"><i class="bi bi-upload" aria-hidden="true"></i>رفع الجدول المسعّر'
+    '<input class="visually-hidden" type="file" id="boq-upload" accept=".xlsx,.xls"></label></div>')
 
 def sq_info_boxes(oid):
     x = SQ_EXTRA[oid]
@@ -1531,6 +1566,8 @@ def sq_pricing_page(o, ready):
         v.update(NOTICE='<div class="tz-notice tz-notice-warn mb-4"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><p><strong>3 بنود بلا سعر.</strong> لا يمكن إرسال التسعير قبل تسعير جميع البنود. البنود الناقصة مظللة في الجدول.</p></div>',
                  TOTAL_LABEL="الإجمالي الحالي (9 من 12 بندًا)", TOTAL=_money(SQ_TOTAL_9), PCT="75",
                  SUBMIT_BTN='<span class="tz-btn is-disabled" aria-disabled="true" style="background:#fff;color:var(--tz-primary)" title="سعّر جميع البنود أولًا"><i class="bi bi-send" aria-hidden="true"></i>إرسال التسعير</span>')
+    v["BOQ_EXCEL"] = BOQ_EXCEL_ACTIONS
+    v["BOQ_THEAD"] = FIN_TABLE_HEAD
     return {"template": "_sq-pricing.html", "out": slug(oid, state), "vars": v}
 
 def _rq2(kind, oid, chip, meta, title, href, sub, ring, key, infos, dates, actions, stripe, progress=""):
@@ -1568,14 +1605,14 @@ def sq_card(o):
         label, cls = x["decide"]
         hours = int(label.split()[0])
         ring = (hours, "ساعة" if hours > 10 else "ساعات", max(4, round(hours / 72 * 100)), cls, f"متبقٍ {label} لاتخاذ القرار")
-        actions = (f'<a class="tz-btn tz-btn-secondary" href="{slug(oid, "awaiting")}">التفاصيل</a>'
+        actions = (f'<a class="tz-btn tz-btn-secondary" href="{slug(oid, "awaiting")}"><i class="bi bi-eye" aria-hidden="true"></i>التفاصيل</a>'
                    f'<a class="tz-btn tz-btn-primary" href="#accept-{oid.lower()}"><i class="bi bi-check2" aria-hidden="true"></i>قبول الطلب</a>'
                    f'<a class="tz-btn tz-btn-danger tz-btn-icon" href="#reject-{oid.lower()}" aria-label="رفض الطلب {oid}"><i class="bi bi-x-lg" aria-hidden="true"></i></a>')
         return _rq2("رقم الطلب", oid, _schip("new", "جديد"), ("أُرسل", x["sent"]), title, slug(oid, "awaiting"),
                     f'{x["req"]} · {x["req_sub"]}', ring, ("عدد المنتجات", "12 منتجًا"), infos,
                     [("موعد التسليم", x["delivery"]), ("آخر موعد للقرار", label)], actions, cls)
     ring = (18, "ساعة", 75, "work", "متبقٍ 18 ساعة لتعديل الأسعار")
-    actions = (f'<a class="tz-btn tz-btn-secondary" href="{slug(oid, "awaiting")}">التفاصيل</a>'
+    actions = (f'<a class="tz-btn tz-btn-secondary" href="{slug(oid, "awaiting")}"><i class="bi bi-eye" aria-hidden="true"></i>التفاصيل</a>'
                f'<a class="tz-btn tz-btn-primary" href="{slug(oid, "boq")}"><i class="bi bi-pencil-square" aria-hidden="true"></i>تابع التسعير</a>')
     progress = '\n                <div class="tz-bar-track" aria-label="اكتمال التسعير 75٪"><div class="tz-bar-fill" style="width:75%"></div></div>'
     return _rq2("رقم الطلب", oid, _schip("work", "قيد التسعير"), ("قبلته", "25 نوفمبر 2026"), title, slug(oid, "boq"),
@@ -1616,7 +1653,7 @@ def sq_dialogs(o):
     return f"""<div class="tz-dialog" id="accept-{k}" role="dialog" aria-modal="true" aria-labelledby="accept-{k}-t">
   <div class="tz-dialog-box">
     <header><h2 class="tz-h2" id="accept-{k}-t">قبول الطلب {oid}؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-    <div class="tz-dialog-body">«{title}». بعد القبول يُفتح جدول التسعير (12 بندًا)، ويمكنك تعديل الأسعار خلال 24 ساعة من القبول.</div>
+    <div class="tz-dialog-body">«{title}». بعد القبول تبدأ تسعير البنود (12 بندًا)، ويمكنك تعديل الأسعار خلال 24 ساعة من القبول.</div>
     <footer><a class="tz-btn tz-btn-primary" href="{slug(oid, 'boq')}">اقبل وابدأ التسعير</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
 </div>
@@ -1666,10 +1703,27 @@ for o in _sq:
 # info boxes on detail pages (quotations only) + consistent submitted total
 for v in VARIANTS:
     if v["template"] == "_opp-details.html":
+        v["vars"].setdefault("EXTRA_DIALOGS", "")
         oid = v["vars"]["OPP_ID"]
         if oid in SQ_EXTRA:
             v["vars"]["INFO_BOXES"] = '      <section class="tz-panel is-tint mb-4"><div class="tz-panel-body"><h2 class="tz-h2 mb-3">تفاصيل إضافية للطلب</h2>\n' + sq_info_boxes(oid) + "\n      </div></section>"
             v["vars"]["BOQ_BLOCK"] = v["vars"]["BOQ_BLOCK"].replace("187,000.00", _money(SQ_TOTAL_ALL)).replace("جدول الكميات", "جدول التسعير")
+            if v["out"].endswith("-awaiting.html"):
+                v["vars"]["BOQ_BLOCK"] = f"""          <section class="tz-panel">
+            <div class="tz-panel-head"><div><h2 class="tz-h2">جدول الكميات</h2><p>12 بندًا · راجع البنود والكميات قبل قرارك</p></div></div>
+            <div class="tz-panel-body">
+              <p class="tz-small tz-ink-2 mb-3"><i class="bi bi-info-circle" aria-hidden="true"></i> تُدخل الأسعار بعد قبولك للطلب.</p>
+              {boq_items_table(False)}
+            </div>
+          </section>"""
+            if v["out"].endswith("-rejected.html"):
+                v["vars"]["BOQ_BLOCK"] = v["vars"]["BOQ_BLOCK"].replace('<div class="tz-panel-body"><p class="mb-0">البنود خارج نشاطنا الحالي.</p></div>',
+                    '<div class="tz-panel-body"><p class="mb-3">البنود خارج نشاطنا الحالي.</p><a class="tz-btn tz-btn-secondary" href="#boq-view"><i class="bi bi-table" aria-hidden="true"></i>عرض بنود الطلب</a></div>', 1)
+                v["vars"]["EXTRA_DIALOGS"] = boq_view_dialog("boq-view", f"بنود الطلب — {oid}", "للاطلاع فقط · اعتذرت عن هذا الطلب", priced=False)
+            if v["out"].endswith("-submitted.html"):
+                v["vars"]["BOQ_BLOCK"] = v["vars"]["BOQ_BLOCK"].replace("</dl>\n            </div>",
+                    '</dl>\n              <a class="tz-btn tz-btn-secondary mt-3" href="#boq-view"><i class="bi bi-table" aria-hidden="true"></i>عرض جدول التسعير المقدَّم</a>\n            </div>', 1)
+                v["vars"]["EXTRA_DIALOGS"] = boq_view_dialog("boq-view", f"جدول التسعير المقدَّم — {oid}", "للاطلاع فقط · لا يمكن تعديل الأسعار بعد الإرسال")
         else:
             v["vars"]["INFO_BOXES"] = ""
 
@@ -1689,6 +1743,10 @@ TENDERS = [
          stage="awaiting", decide=("52 ساعة", "ok"), sent="30 نوفمبر 2026", inquiries="6 ديسمبر 2026", submission="12 ديسمبر 2026", opening="14 ديسمبر 2026",
          delivery="دفعة واحدة: فبراير 2027", req="توريد + تركيب", req_sub="ضمان 3 سنوات على الإنارة",
          summary="توريد وتركيب كشافات وإنارة داخلية ولوحات توزيع للمبنى الجديد في المستشفى."),
+    dict(id="TN-084", title="توريد مواسير ومحابس لشبكة مياه حي النرجس", entity="جهة حكومية", region="الرياض - النرجس", address="مستودع المشروع، حي النرجس، الرياض",
+         stage="awaiting", decide=("38 ساعة", "soon"), sent="1 ديسمبر 2026", inquiries="5 ديسمبر 2026", submission="10 ديسمبر 2026", opening="11 ديسمبر 2026",
+         delivery="دفعتان: يناير ومارس 2027", req="توريد فقط", req_sub="مطابقة لمواصفات الهيئة السعودية للمواصفات",
+         summary="توريد مواسير PVC وHDPE ومحابس وقطع توصيل لتمديد شبكة مياه في الحي."),
     dict(id="TN-071", title="تمديدات كهربائية لمجمع مدارس", entity="جهة تعليمية", region="الرياض - النرجس", address="مجمع مدارس النرجس، شارع أنس بن مالك",
          stage="preparing", sent="22 نوفمبر 2026", inquiries="1 ديسمبر 2026", submission="8 ديسمبر 2026", opening="10 ديسمبر 2026",
          delivery="يناير 2027", req="توريد + تركيب", req_sub="يشمل الضمان لمدة سنتين", accepted="23 نوفمبر 2026",
@@ -1712,8 +1770,8 @@ TENDERS = [
 ]
 
 TN_STATES = [("awaiting", "بانتظار القرار"), ("docs", "1. المستندات"), ("technical", "2. العرض الفني"), ("financial", "3. العرض المالي (ناقص)"),
-             ("financial-ready", "3. العرض المالي (مكتمل)"), ("review", "4. المراجعة"), ("submitted", "تم التقديم"),
-             ("awarded", "تمت الترسية"), ("lost", "لم تتم الترسية"), ("declined", "اعتذرت")]
+             ("financial-ready", "3. العرض المالي (مكتمل)"), ("review", "4. المراجعة"), ("sent", "تم التقديم — قبل فتح العروض"), ("submitted", "قيد التقييم"),
+             ("awarded", "تمت الترسية"), ("lost", "لم تتم الترسية"), ("declined", "اعتذرت"), ("withdrawn", "انسحبت")]
 
 def _tslug(t, st):
     return f'{t["id"].lower()}-{st}.html'
@@ -1767,6 +1825,22 @@ TN_DOCS = """              <ul class="tz-docs">
                 <li><span class="tz-docicon is-xls"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i></span><div><b>جدول الكميات</b><small>XLSX · 12 بندًا</small></div><span class="tz-docact"><a class="tz-act" href="#" aria-label="تنزيل جدول الكميات"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
                 <li><span class="tz-docicon is-img"><i class="bi bi-file-earmark-image" aria-hidden="true"></i></span><div><b>المخططات الكهربائية</b><small>PDF · 8.1 ميجابايت</small></div><span class="tz-docact"><a class="tz-act" href="#" aria-label="تنزيل المخططات"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
               </ul>"""
+
+TN_DOCS_PREVIEW = TN_DOCS.replace(
+    '<li><span class="tz-docicon is-xls"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i></span><div><b>جدول الكميات</b><small>XLSX · 12 بندًا</small></div>',
+    '<li class="is-locked"><span class="tz-docicon"><i class="bi bi-lock" aria-hidden="true"></i></span><div><b>جدول الكميات</b><small>12 بندًا · يُتاح بعد تأكيد المشاركة</small></div>', 1)
+TN_DOCS_PREVIEW = __import__("re").sub(r'(<li class="is-locked">.*?</div>)<span class="tz-docact">.*?</span></li>', r'\1</li>', TN_DOCS_PREVIEW, count=1, flags=__import__("re").S)
+
+TN_DOCS_VIEW = TN_DOCS.replace('<a class="tz-act" href="#" aria-label="تنزيل جدول الكميات"',
+    '<a class="tz-act" href="#boq-items" aria-label="عرض بنود جدول الكميات"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="#" aria-label="تنزيل جدول الكميات"', 1)
+
+def _tn_docs_side():
+    return f"""          <section class="tz-panel mb-4">
+            <div class="tz-panel-head"><div><h2 class="tz-h2">مستندات المناقصة</h2><p>كراسة الشروط وجدول الكميات والمخططات</p></div></div>
+            <div class="tz-panel-body">
+{TN_DOCS_VIEW}
+            </div>
+          </section>"""
 
 TN_REQS = [("سجل تجاري ساري", "ok"), ("شهادة ضريبة القيمة المضافة", "ok"), ("شهادة الزكاة والدخل", "warn"),
            ("شهادات مطابقة المنتجات", "miss"), ("خطاب تفويض لمقدّم العرض", "miss")]
@@ -1825,7 +1899,19 @@ def _side(t, now, qa_open=True):
 def _bar(text, buttons):
     return f'      <div class="tz-actionbar2"><p>{text}</p><div class="d-flex flex-wrap">{buttons}</div></div>'
 
-FIN_TABLE_HEAD = '<thead><tr><th>م</th><th>القطاع</th><th>فئة المنتج</th><th>اسم المنتج والوصف</th><th class="is-num">الكمية</th><th>سعر الوحدة</th><th>سعر التوصيل للوحدة</th><th>سعر التركيب للوحدة</th><th class="is-num">الإجمالي (ر.س)</th></tr></thead>'
+
+def _withdraw_dialog(t, after_submit):
+    what = "سحب عرضك من المناقصة" if after_submit else "الانسحاب من المناقصة"
+    lose = ("يُلغى عرضك المقدَّم ولا يدخل في التقييم، ولن تتمكن من إعادة تقديمه."
+            if after_submit else "تُحذف مسودة عرضك (المستندات والعرض الفني والمالي)، ولن تتمكن من العودة لهذه المناقصة.")
+    return f"""<div class="tz-dialog" id="withdraw" role="dialog" aria-modal="true" aria-labelledby="wd-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="wd-t">{what} {t["id"]}؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body"><p>{lose} تُبلَّغ إدارة المنصة بانسحابك.</p>
+  <label class="form-label" for="wd-r">سبب الانسحاب<span class="tz-req">*</span></label>
+  <select class="form-select" id="wd-r" required><option value="">اختر السبب</option><option>لم نعد قادرين على الالتزام بالكميات</option><option>تغيّرت أسعار التوريد</option><option>مدة التوريد غير كافية</option><option>سبب آخر</option></select></div>
+  <footer><a class="tz-btn tz-btn-danger-solid" href="{_tslug(t, 'withdrawn')}">{"اسحب العرض" if after_submit else "انسحب"}</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>"""
+
+WITHDRAW_BTN = '<a class="tz-btn tz-btn-danger" href="#withdraw"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>انسحب من المناقصة</a>'
 
 def tn_page(t, st):
     v = {"OUT": _tslug(t, st), "TN_ID": t["id"], "TITLE": t["title"], "ENTITY": t["entity"], "REGION": t["region"],
@@ -1839,7 +1925,7 @@ def tn_page(t, st):
         v["STATUS_CHIP"] = _c("wait", "بانتظار قرارك")
         v["COUNTDOWN"] = f'<div class="tz-countdown{" is-urgent" if cls == "urgent" else ""}"><i class="bi bi-alarm" aria-hidden="true"></i><div><small>آخر موعد لقرار المشاركة</small><strong>{label}</strong></div></div>'
         v["MAIN"] = "\n".join([_info_boxes(t), overview,
-            _panel("مستندات المناقصة", TN_DOCS, "اطّلع على كراسة الشروط قبل القرار."),
+            _panel("مستندات المناقصة", TN_DOCS_VIEW, "اطّلع على كراسة الشروط وجدول الكميات قبل قرارك."),
             _panel("متطلبات المشاركة", _req_list("preview"), "يحددها مسؤول المنصة لكل مناقصة. سنستخدم الملفات المحفوظة في ملف منشأتك متى توفرت.")])
         v["SIDE"] = _side(t, 1)
         v["ACTIONBAR"] = _bar("<strong>هل ستشارك في هذه المناقصة؟</strong> بعد المشاركة تُفتح خطوات إعداد العرض.",
@@ -1863,15 +1949,45 @@ def tn_page(t, st):
             v["MAIN"] = _panel("المستندات المطلوبة", _req_list("upload"), "استخدمنا الملفات السارية من ملف منشأتك تلقائيًا.")
             v["ACTIONBAR"] = _bar("المستندات: <strong>2 من 5 مكتملة</strong>", save + f'<a class="tz-btn tz-btn-primary" href="{_tslug(t, "technical")}">التالي: العرض الفني<i class="bi bi-arrow-left" aria-hidden="true"></i></a>')
         elif st == "technical":
-            comp_rows = "".join(f'<tr><td>{n}</td><td>{s}</td><td><select class="form-select form-select-sm" aria-label="المطابقة للبند {n}"><option selected>مطابق</option><option>بديل مكافئ</option><option>غير مطابق</option></select></td></tr>'
-                                for n, s in [("كابل نحاس 4×16 مم XLPE", "IEC 60502-1"), ("لوحة توزيع رئيسية 24 خط", "IP65، ثلاثية الطور"), ("قاطع تفاضلي 40 أمبير", "30 ملي أمبير"), ("كشاف LED صناعي 150 واط", "ضمان سنتان")])
+            def comp_row(i, n, spec, pick="ok", alt=None):
+                sel = lambda v: " selected" if v == pick else ""
+                a = alt or {}
+                return f'''<tr class="tz-comp-row"><td>{n}</td><td>{spec}</td><td><select class="form-select form-select-sm" id="cp-{i}" aria-label="المطابقة للبند {n}"><option value="ok"{sel("ok")}>مطابق</option><option value="eq"{sel("eq")}>بديل مكافئ</option><option value="no"{sel("no")}>غير مطابق</option></select></td></tr>
+<tr class="tz-comp-detail"><td colspan="3">
+  <div class="tz-comp-eq">
+    <p class="tz-comp-hint"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>صف البديل الذي ستورّده، ووضّح لماذا يكافئ المواصفة المطلوبة. يقيّم ذلك فريق الجهة.</p>
+    <div class="row g-2">
+      <div class="col-md-6"><label class="form-label" for="cp-{i}-brand">الشركة المصنّعة والموديل<span class="tz-req">*</span></label><input class="form-control" id="cp-{i}-brand" value="{a.get("brand", "")}" placeholder="مثال: Schneider Prisma G"></div>
+      <div class="col-md-6"><label class="form-label" for="cp-{i}-spec">مواصفة البديل<span class="tz-req">*</span></label><input class="form-control" id="cp-{i}-spec" value="{a.get("spec", "")}" placeholder="مثال: IP55، ثلاثية الطور"></div>
+      <div class="col-12"><label class="form-label" for="cp-{i}-why">وجه المكافأة<span class="tz-req">*</span></label><textarea class="form-control" id="cp-{i}-why" rows="2" placeholder="مثال: نفس السعة والتصنيف، ومعتمد من الهيئة السعودية للمواصفات">{a.get("why", "")}</textarea></div>
+      <div class="col-12"><label class="tz-comp-file" for="cp-{i}-file"><i class="bi bi-paperclip" aria-hidden="true"></i>{"<b>" + a["file"] + "</b>" if a.get("file") else "أرفق نشرة البيانات الفنية للبديل (PDF)"}<input class="visually-hidden" type="file" id="cp-{i}-file" accept=".pdf"></label></div>
+    </div>
+  </div>
+  <div class="tz-comp-no">
+    <p class="tz-comp-hint is-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>البنود غير المطابقة قد تُخفض تقييمك الفني أو تستبعد البند. وضّح الاختلاف بدقة.</p>
+    <div class="row g-2">
+      <div class="col-12"><label class="form-label" for="cp-{i}-gap">ما الذي لا يطابق المواصفة؟<span class="tz-req">*</span></label><textarea class="form-control" id="cp-{i}-gap" rows="2" placeholder="مثال: الضمان المتاح سنة واحدة بدل سنتين"></textarea></div>
+      <div class="col-md-6"><label class="form-label" for="cp-{i}-act">كيف ستتعامل مع البند؟<span class="tz-req">*</span></label><select class="form-select" id="cp-{i}-act"><option value="">اختر</option><option>أورّده بالمواصفة المتاحة كما هي</option><option>أستبعد البند من عرضي</option></select></div>
+      <div class="col-md-6"><label class="form-label" for="cp-{i}-note">ملاحظة للجهة<span class="tz-opt">اختياري</span></label><input class="form-control" id="cp-{i}-note" placeholder="مثال: يمكن تمديد الضمان بتكلفة إضافية"></div>
+    </div>
+  </div>
+</td></tr>'''
+            comp_rows = "".join([
+                comp_row(1, "كابل نحاس 4×16 مم XLPE", "IEC 60502-1"),
+                comp_row(2, "لوحة توزيع رئيسية 24 خط", "IP65، ثلاثية الطور", "eq",
+                         {"brand": "Schneider Electric Prisma G", "spec": "IP65، ثلاثية الطور، 24 خط، 400 أمبير",
+                          "why": "نفس السعة ودرجة الحماية المطلوبة، ومعتمدة من الهيئة السعودية للمواصفات والمقاييس.", "file": "Prisma-G-datasheet.pdf"}),
+                comp_row(3, "قاطع تفاضلي 40 أمبير", "30 ملي أمبير"),
+                comp_row(4, "كشاف LED صناعي 150 واط", "ضمان سنتان"),
+            ])
             body = f"""              <div class="row g-3">
                 <div class="col-12"><label class="form-label" for="tc-m">منهجية التنفيذ والتوريد<span class="tz-req">*</span></label>
                   <textarea class="form-control" id="tc-m" rows="4">نورّد جميع البنود من مستودعنا في الرياض على ثلاث دفعات حسب جدول المقاول، مع فحص كل دفعة قبل التسليم وتسليم شهادات المطابقة مع كل شحنة.</textarea></div>
                 <div class="col-md-6"><label class="form-label" for="tc-w">مدة الضمان<span class="tz-req">*</span></label><select class="form-select" id="tc-w"><option>سنة واحدة</option><option selected>سنتان</option><option>3 سنوات</option></select></div>
                 <div class="col-md-6"><label class="form-label" for="tc-d">مدة التوريد من تاريخ الترسية<span class="tz-req">*</span></label><div class="input-group tz-suffix"><input class="form-control tz-ltr" id="tc-d" type="number" value="21" dir="ltr"><span class="input-group-text">يومًا</span></div></div>
               </div>
-              <h3 class="tz-h3 mt-4 mb-2">مطابقة المواصفات</h3>
+              <h3 class="tz-h3 mt-4 mb-1">مطابقة المواصفات</h3>
+              <p class="tz-small tz-ink-2 mb-2">إن اخترت «بديل مكافئ» أو «غير مطابق» لبند، أكمل تفاصيله التي تظهر تحته.</p>
               <div class="tz-table-wrap tz-compliance"><table class="tz-table"><thead><tr><th>البند</th><th>المواصفة المطلوبة</th><th>المطابقة</th></tr></thead><tbody>{comp_rows}</tbody></table></div>
               <h3 class="tz-h3 mt-4 mb-2">المرفقات الفنية</h3>
               <ul class="tz-docs">
@@ -1892,8 +2008,8 @@ def tn_page(t, st):
                 <div class="col-md-6"><label class="form-label" for="fn-v">مدة صلاحية العرض<span class="tz-req">*</span></label><div class="input-group tz-suffix"><input class="form-control tz-ltr" id="fn-v" type="number" value="90" dir="ltr"><span class="input-group-text">يومًا</span></div></div>
                 <div class="col-md-6"><label class="form-label" for="fn-n">ملاحظات على العرض المالي<span class="tz-opt">اختياري</span></label><input class="form-control" id="fn-n" placeholder="مثال: الأسعار شاملة الضريبة"></div>
               </div>"""
-            v["MAIN"] = _panel("العرض المالي", table, "الأسعار بالريال السعودي. الإجمالي = الكمية × (سعر الوحدة + التوصيل + التركيب).",
-                               '<button class="tz-btn tz-btn-secondary tz-btn-sm" type="button"><i class="bi bi-download" aria-hidden="true"></i>تصدير Excel</button>')
+            v["MAIN"] = _panel("العرض المالي", table, "الأسعار بالريال السعودي. الإجمالي = الكمية × سعر الوحدة. أدرج أي تكلفة توصيل أو تركيب في سعر الوحدة.",
+                               BOQ_EXCEL_ACTIONS)
             total = _money(SQ_TOTAL_ALL if ready else SQ_TOTAL_9)
             nxt = (f'<a class="tz-btn tz-btn-primary" href="{_tslug(t, "review")}">التالي: المراجعة<i class="bi bi-arrow-left" aria-hidden="true"></i></a>' if ready else
                    '<span class="tz-btn tz-btn-primary is-disabled" aria-disabled="true">التالي: المراجعة<i class="bi bi-arrow-left" aria-hidden="true"></i></span>')
@@ -1904,7 +2020,7 @@ def tn_page(t, st):
                 return f'<li><span class="tz-docicon is-ok"><i class="bi {icon}" aria-hidden="true"></i></span><div><b>{title}</b><small>{detail}</small></div><span class="tz-docact">{_c("ok", "مكتمل")}<a class="tz-act" href="{href}" aria-label="تعديل {title}"><i class="bi bi-pencil" aria-hidden="true"></i></a></span></li>'
             body = f"""              <ul class="tz-docs">
                 {rrow("bi-folder-check", "المستندات المطلوبة", "5 من 5 مستندات سارية", _tslug(t, "docs"))}
-                {rrow("bi-clipboard-check", "العرض الفني", "ضمان سنتان · التوريد خلال 21 يومًا · 4 بنود مطابقة · مرفقان", _tslug(t, "technical"))}
+                {rrow("bi-clipboard-check", "العرض الفني", "ضمان سنتان · التوريد خلال 21 يومًا · 3 بنود مطابقة · بديل مكافئ لبند واحد · 3 مرفقات", _tslug(t, "technical"))}
                 {rrow("bi-cash-stack", "العرض المالي", f"12 من 12 بندًا · الإجمالي {_money(SQ_TOTAL_ALL)} ر.س · صالح 90 يومًا", _tslug(t, "financial-ready"))}
               </ul>
               <div class="form-check mt-4"><input class="form-check-input" type="checkbox" id="rv-ok" required><label class="form-check-label" for="rv-ok">أؤكد أنني اطلعت على كراسة الشروط، وأن البيانات والأسعار المقدّمة صحيحة.</label></div>"""
@@ -1915,21 +2031,32 @@ def tn_page(t, st):
             v["DIALOGS"] = f"""<div class="tz-dialog" id="submit" role="dialog" aria-modal="true" aria-labelledby="sb-t"><div class="tz-dialog-box">
   <header><h2 class="tz-h2" id="sb-t">تقديم العرض على المناقصة {t["id"]}؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
   <div class="tz-dialog-body"><dl class="tz-dl mb-3"><dt>إجمالي العرض</dt><dd class="tz-num">{_money(SQ_TOTAL_ALL)} ر.س</dd><dt>صلاحية العرض</dt><dd>90 يومًا</dd></dl><p class="mb-0">سيصلك رقم مرجعي للعرض، ويمكنك متابعة التقييم من صفحة المناقصة.</p></div>
-  <footer><a class="tz-btn tz-btn-primary" href="{_tslug(t, 'submitted')}"><i class="bi bi-send" aria-hidden="true"></i>قدّم العرض</a><a class="tz-btn tz-btn-secondary" href="#">عد للمراجعة</a></footer></div></div>"""
-        v["SIDE"] = _side(t, 2, qa_open=True)
-    elif st == "submitted":
+  <footer><a class="tz-btn tz-btn-primary" href="{_tslug(t, 'sent')}"><i class="bi bi-send" aria-hidden="true"></i>قدّم العرض</a><a class="tz-btn tz-btn-secondary" href="#">عد للمراجعة</a></footer></div></div>"""
+        v["ACTIONBAR"] = v["ACTIONBAR"].replace('<div class="d-flex flex-wrap">', '<div class="d-flex flex-wrap">' + WITHDRAW_BTN, 1)
+        v["DIALOGS"] = (v["DIALOGS"] + "\n" if v["DIALOGS"] else "") + _withdraw_dialog(t, False)
+        v["SIDE"] = _tn_docs_side() + "\n" + _side(t, 2, qa_open=True)
+    elif st in ("sent", "submitted"):
+        opened = st == "submitted"
         v["STATUS_CHIP"] = _c("done", "تم تقديم العرض")
         v["COUNTDOWN"] = '<div class="tz-countdown"><i class="bi bi-hash" aria-hidden="true"></i><div><small>الرقم المرجعي للعرض</small><strong class="tz-num">BID-' + t["id"][3:] + '-4471</strong></div></div>'
-        v["NOTICE"] = f'      <div class="tz-notice tz-notice-ok mb-4"><i class="bi bi-check2-circle" aria-hidden="true"></i><p><strong>وصل عرضك إلى المنصة.</strong> سنبلغك عند كل تحديث في التقييم.</p></div>'
-        evals = [("تقديم العرض", t.get("submitted_on", "اليوم")), ("فتح العروض", t["opening"]), ("التقييم الفني", "جارٍ الآن"), ("التقييم المالي", "بعد التقييم الفني"), ("إعلان النتيجة", "—")]
-        steps = "".join(f'<li class="{"is-done" if i < 3 else "is-current" if i == 3 else ""}"{" aria-current=\"step\"" if i == 3 else ""}><span>{n}</span></li>' for i, (n, _) in enumerate(evals, 1))
+        v["NOTICE"] = (f'      <div class="tz-notice tz-notice-ok mb-4"><i class="bi bi-check2-circle" aria-hidden="true"></i><p><strong>وصل عرضك إلى المنصة.</strong> يمكنك سحبه حتى آخر موعد للتقديم ({t["submission"]})، وبعد فتح العروض يصبح ملزمًا.</p></div>'
+                       if not opened else "")
+        v["NOTICE"] = v["NOTICE"] or f'      <div class="tz-notice tz-notice-ok mb-4"><i class="bi bi-check2-circle" aria-hidden="true"></i><p><strong>وصل عرضك إلى المنصة.</strong> سنبلغك عند كل تحديث في التقييم.</p></div>'
+        evals = [("تقديم العرض", t.get("submitted_on", "اليوم")), ("فتح العروض", t["opening"]), ("التقييم الفني", "جارٍ الآن" if opened else "بعد فتح العروض"), ("التقييم المالي", "بعد التقييم الفني"), ("إعلان النتيجة", "—")]
+        cur_i = 3 if opened else 2
+        steps = "".join(f'<li class="{"is-done" if i < cur_i else "is-current" if i == cur_i else ""}"{" aria-current=\"step\"" if i == cur_i else ""}><span>{n}</span></li>' for i, (n, _) in enumerate(evals, 1))
         body = f"""              <ol class="tz-steps mb-4">{steps}</ol>
               <ul class="tz-docs">
-                <li><span class="tz-docicon is-ok"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><div><b>إجمالي العرض</b><small class="tz-num">{_money(SQ_TOTAL_ALL)} ر.س · 12 بندًا · صالح 90 يومًا</small></div><span class="tz-docact"><a class="tz-act" href="#" aria-label="تنزيل نسخة من العرض"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
+                <li><span class="tz-docicon is-ok"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><div><b>إجمالي العرض</b><small class="tz-num">{_money(SQ_TOTAL_ALL)} ر.س · 12 بندًا · صالح 90 يومًا</small></div><span class="tz-docact"><a class="tz-act" href="#boq-view" aria-label="عرض جدول الكميات المسعّر"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="#" aria-label="تنزيل نسخة من العرض"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
                 <li><span class="tz-docicon is-ok"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span><div><b>العرض الفني والمستندات</b><small>5 مستندات · مرفقان فنيان</small></div></li>
               </ul>"""
         v["MAIN"] = "\n".join([_panel("حالة التقييم", body), _info_boxes(t)])
-        v["SIDE"] = _side(t, 4, qa_open=False)
+        v["SIDE"] = _side(t, 3 if not opened else 4, qa_open=False)
+        if opened:
+            v["MAIN"] = v["MAIN"].replace("</ul>", '</ul>\n              <p class="tz-small tz-ink-2 mt-3 mb-0"><i class="bi bi-lock" aria-hidden="true"></i> فُتحت العروض، فلا يمكن سحب عرضك الآن. لأي ظرف طارئ تواصل مع إدارة المنصة.</p>', 1)
+        else:
+            v["ACTIONBAR"] = _bar("<strong>هل تحتاج إلى سحب عرضك؟</strong> متاح حتى " + t["submission"] + ".", WITHDRAW_BTN.replace("انسحب من المناقصة", "اسحب العرض"))
+        v["DIALOGS"] = (_withdraw_dialog(t, True) + "\n" if not opened else "") + boq_view_dialog("boq-view", f"جدول الكميات المسعّر — {t['id']}", "عرضك المقدَّم · للاطلاع فقط")
     elif st in ("awarded", "lost"):
         win = st == "awarded"
         v["STATUS_CHIP"] = _c("ok", "تمت الترسية") if win else _c("mute", "لم تتم الترسية")
@@ -1940,20 +2067,36 @@ def tn_page(t, st):
                 <li class="is-key is-past">إعلان الترسية<time>تم</time></li>
                 <li class="is-now">تأكيد أمر الشراء مع إدارة المنصة<time>خلال 3 أيام عمل</time></li>
                 <li>جدولة دفعات التوريد<time>بعد التأكيد</time></li>
-              </ol>"""
+              </ol>
+              <p class="tz-small tz-ink-2 mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> بعد الترسية لا يمكن الانسحاب من المنصة مباشرة. لأي ظرف يمنعك من التنفيذ تواصل مع إدارة المنصة.</p>"""
             main2 = _panel("الخطوات التالية", nxt)
         else:
             banner = f'      <div class="tz-result is-lose"><i class="bi bi-flag" aria-hidden="true"></i><div><h2>لم تتم الترسية عليك هذه المرة</h2><p>ترتيب عرضك {t.get("rank", "—")} بين العروض المقدّمة. شكرًا لمشاركتك.</p></div></div>'
             main2 = _panel("ملاحظات التقييم", '              <p class="mb-0">كان عرضك مطابقًا فنيًا، وجاء العرض الفائز أقل سعرًا. راجع <a href="analytics.html">تحليلات الأسعار</a> لمعرفة موقعك بين الموردين.</p>')
         v["NOTICE"] = banner
-        v["MAIN"] = "\n".join([main2, _info_boxes(t)])
+        offer = _panel("عرضك المقدَّم", f"""              <ul class="tz-docs">
+                <li><span class="tz-docicon is-ok"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><div><b>جدول الكميات المسعّر</b><small class="tz-num">{_money(SQ_TOTAL_ALL)} ر.س · 12 بندًا</small></div><span class="tz-docact"><a class="tz-act" href="#boq-view" aria-label="عرض جدول الكميات المسعّر"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="#" aria-label="تنزيل نسخة من العرض"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
+              </ul>""")
+        v["MAIN"] = "\n".join([main2, offer, _info_boxes(t)])
+        v["DIALOGS"] = boq_view_dialog("boq-view", f"جدول الكميات المسعّر — {t['id']}", "عرضك المقدَّم · للاطلاع فقط")
         v["SIDE"] = _side(t, 5, qa_open=False)
     elif st == "declined":
         v["STATUS_CHIP"] = _c("bad", "اعتذرت")
         v["COUNTDOWN"] = f'<div class="tz-countdown"><i class="bi bi-x-circle" aria-hidden="true"></i><div><small>تاريخ الاعتذار</small><strong>{t.get("declined_on", "اليوم")}</strong></div></div>'
         v["NOTICE"] = '      <div class="tz-notice tz-notice-neutral mb-4"><i class="bi bi-info-circle" aria-hidden="true"></i><p><strong>اعتذرت عن هذه المناقصة.</strong> أُبلغت إدارة المنصة بالسبب: البنود خارج نشاطنا.</p></div>'
-        v["MAIN"] = "\n".join([_info_boxes(t), overview])
+        v["MAIN"] = "\n".join([_info_boxes(t), overview,
+            _panel("مستندات المناقصة", '              <a class="tz-btn tz-btn-secondary" href="#boq-items"><i class="bi bi-table" aria-hidden="true"></i>عرض بنود جدول الكميات</a>')])
         v["SIDE"] = _dates(t, 1)
+    if st == "withdrawn":
+        v["STATUS_CHIP"] = _c("bad", "انسحبت")
+        v["COUNTDOWN"] = '<div class="tz-countdown"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><div><small>تاريخ الانسحاب</small><strong>اليوم</strong></div></div>'
+        v["NOTICE"] = '      <div class="tz-notice tz-notice-neutral mb-4"><i class="bi bi-info-circle" aria-hidden="true"></i><p><strong>انسحبت من هذه المناقصة.</strong> أُلغي عرضك ولن يدخل في التقييم، وأُبلغت إدارة المنصة بالسبب.</p></div>'
+        v["MAIN"] = "\n".join([_info_boxes(t), overview,
+            _panel("مستندات المناقصة", '              <a class="tz-btn tz-btn-secondary" href="#boq-items"><i class="bi bi-table" aria-hidden="true"></i>عرض بنود جدول الكميات</a>')])
+        v["SIDE"] = _dates(t, 1)
+    if "#boq-items" in v["MAIN"] + v["SIDE"]:
+        sub = "البنود والكميات المطلوبة · للاطلاع فقط" + {"declined": " · اعتذرت عن هذه المناقصة", "withdrawn": " · انسحبت من هذه المناقصة"}.get(st, "")
+        v["DIALOGS"] = (v["DIALOGS"] + "\n" if v["DIALOGS"] else "") + boq_view_dialog("boq-items", f"جدول الكميات — {t['id']}", sub, priced=False)
     return {"template": "_tn-page.html", "out": _tslug(t, st), "vars": v}
 
 def tn_join_dialog(t):
@@ -1969,13 +2112,13 @@ def tn_card(t):
         label, cls = t["decide"]
         hrs = 21 if t["id"] == "TN-077" else int(label.split()[0])
         ring = (hrs, "ساعة", max(4, round(hrs / 72 * 100)), cls, f"متبقٍ {hrs} ساعة لقرار المشاركة")
-        actions = (f'<a class="tz-btn tz-btn-secondary" href="{_tslug(t, "awaiting")}">التفاصيل</a>'
+        actions = (f'<a class="tz-btn tz-btn-secondary" href="{_tslug(t, "awaiting")}"><i class="bi bi-eye" aria-hidden="true"></i>التفاصيل</a>'
                    f'<a class="tz-btn tz-btn-primary" href="#join-{t['id']}">شارك في المناقصة<i class="bi bi-arrow-left" aria-hidden="true"></i></a>')
         return _rq2("رقم المناقصة", t["id"], _c("new", "جديدة"), ("أُسندت", t["sent"]), t["title"], _tslug(t, "awaiting"),
                     t["req"], ring, ("عدد البنود", "12 بندًا"), infos,
                     [("آخر موعد للتقديم", t["submission"]), ("فتح العروض", t["opening"])], actions, cls)
     ring = (7, "أيام", 70, "work", "متبقٍ 7 أيام على موعد التقديم، والعرض مكتمل 70٪")
-    actions = (f'<a class="tz-btn tz-btn-secondary" href="{_tslug(t, "awaiting")}">التفاصيل</a>'
+    actions = (f'<a class="tz-btn tz-btn-secondary" href="{_tslug(t, "awaiting")}"><i class="bi bi-eye" aria-hidden="true"></i>التفاصيل</a>'
                f'<a class="tz-btn tz-btn-primary" href="{_tslug(t, "financial")}"><i class="bi bi-pencil-square" aria-hidden="true"></i>تابع إعداد العرض</a>')
     progress = '\n                <div class="tz-bar-track" aria-label="اكتمال العرض 70٪"><div class="tz-bar-fill" style="width:70%"></div></div>'
     return _rq2("رقم المناقصة", t["id"], _c("work", "قيد الإعداد"), ("شاركت", t["accepted"]), t["title"], _tslug(t, "financial"),
@@ -2034,7 +2177,7 @@ _tn_arch = [t for t in TENDERS if t["stage"] in ("awarded", "lost", "declined")]
 VARIANTS[:] = [v for v in VARIANTS if not (v["out"] == "tenders.html" or v["out"].startswith("tn-"))]
 VARIANTS.append({"template": "_tn-list.html", "out": "tenders.html", "vars": {
     "C_NEW": str(len(_tn_new)), "C_PREP": str(len(_tn_prep)), "C_SUB": str(len(_tn_sub)), "C_ARCH": str(len(_tn_arch)),
-    "NEW_CARDS": "\n".join(tn_row(t) for t in _tn_new), "PREP_CARDS": "\n".join(tn_row(t) for t in _tn_prep),
+    "NEW_CARDS": "\n".join(tn_card(t) for t in _tn_new), "PREP_CARDS": "\n".join(tn_card(t) for t in _tn_prep),
     "SUB_ROWS": "\n".join(tn_row_sub(t) for t in _tn_sub), "ARCH_ROWS": "\n".join(tn_row_arch(t) for t in _tn_arch), "DIALOGS": "\n".join(tn_join_dialog(t) for t in _tn_new)}})
 for t in TENDERS:
     for st, _ in TN_STATES:

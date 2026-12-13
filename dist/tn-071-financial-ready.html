@@ -31,7 +31,7 @@
       <div class="tz-nav-group">
         <span class="tz-nav-label">الفرص المسندة من المنصة</span>
         <a href="quotations.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
-        <a href="tenders.html" class="is-active" aria-current="page"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="tenders.html" class="is-active" aria-current="page"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">3</span></a>
       </div>
       <div class="tz-nav-group">
         <span class="tz-nav-label">الكتالوج والأداء</span>
@@ -99,7 +99,7 @@
 
     <main id="main" class="tz-content">
       <a class="tz-btn tz-btn-secondary tz-back" href="tenders.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>العودة إلى المناقصات</a>
-<nav class="tz-demo-bar" aria-label="حالات النموذج"><strong><i class="bi bi-diagram-3" aria-hidden="true"></i> حالات هذه المناقصة في النموذج:</strong><a href="tn-071-awaiting.html">بانتظار القرار</a><a href="tn-071-docs.html">1. المستندات</a><a href="tn-071-technical.html">2. العرض الفني</a><a href="tn-071-financial.html">3. العرض المالي (ناقص)</a><a href="tn-071-financial-ready.html" class="is-on" aria-current="page">3. العرض المالي (مكتمل)</a><a href="tn-071-review.html">4. المراجعة</a><a href="tn-071-submitted.html">تم التقديم</a><a href="tn-071-awarded.html">تمت الترسية</a><a href="tn-071-lost.html">لم تتم الترسية</a><a href="tn-071-declined.html">اعتذرت</a></nav>
+<nav class="tz-demo-bar" aria-label="حالات النموذج"><strong><i class="bi bi-diagram-3" aria-hidden="true"></i> حالات هذه المناقصة في النموذج:</strong><a href="tn-071-awaiting.html">بانتظار القرار</a><a href="tn-071-docs.html">1. المستندات</a><a href="tn-071-technical.html">2. العرض الفني</a><a href="tn-071-financial.html">3. العرض المالي (ناقص)</a><a href="tn-071-financial-ready.html" class="is-on" aria-current="page">3. العرض المالي (مكتمل)</a><a href="tn-071-review.html">4. المراجعة</a><a href="tn-071-sent.html">تم التقديم — قبل فتح العروض</a><a href="tn-071-submitted.html">قيد التقييم</a><a href="tn-071-awarded.html">تمت الترسية</a><a href="tn-071-lost.html">لم تتم الترسية</a><a href="tn-071-declined.html">اعتذرت</a><a href="tn-071-withdrawn.html">انسحبت</a></nav>
 
       <div class="tz-tn-head">
         <div>
@@ -117,116 +117,92 @@
       <div class="row g-4">
         <div class="col-12">
           <section class="tz-panel mb-4">
-            <div class="tz-panel-head"><div><h2 class="tz-h2">العرض المالي</h2><p>الأسعار بالريال السعودي. الإجمالي = الكمية × (سعر الوحدة + التوصيل + التركيب).</p></div><button class="tz-btn tz-btn-secondary tz-btn-sm" type="button"><i class="bi bi-download" aria-hidden="true"></i>تصدير Excel</button></div>
+            <div class="tz-panel-head"><div><h2 class="tz-h2">العرض المالي</h2><p>الأسعار بالريال السعودي. الإجمالي = الكمية × سعر الوحدة. أدرج أي تكلفة توصيل أو تركيب في سعر الوحدة.</p></div><div class="d-flex flex-wrap gap-2"><a class="tz-btn tz-btn-secondary tz-btn-sm" href="#" download><i class="bi bi-download" aria-hidden="true"></i>تنزيل الجدول (Excel)</a><label class="tz-btn tz-btn-secondary tz-btn-sm mb-0" for="boq-upload"><i class="bi bi-upload" aria-hidden="true"></i>رفع الجدول المسعّر<input class="visually-hidden" type="file" id="boq-upload" accept=".xlsx,.xls"></label></div></div>
             <div class="tz-panel-body">
-              <div class="tz-table-wrap" style="margin:-1.25rem -1.25rem 0"><table class="tz-table tz-boq tz-sq-table"><thead><tr><th>م</th><th>القطاع</th><th>فئة المنتج</th><th>اسم المنتج والوصف</th><th class="is-num">الكمية</th><th>سعر الوحدة</th><th>سعر التوصيل للوحدة</th><th>سعر التركيب للوحدة</th><th class="is-num">الإجمالي (ر.س)</th></tr></thead><tbody>
+              <div class="tz-table-wrap" style="margin:-1.25rem -1.25rem 0"><table class="tz-table tz-boq tz-sq-table"><thead><tr><th>#</th><th>القطاع</th><th>اسم المنتج</th><th>وصف المنتج</th><th>وحدة القياس</th><th class="is-num">الكمية</th><th>سعر الوحدة<span class="tz-req">*</span></th><th class="is-num">الإجمالي (ر.س)</th><th>ملاحظات المورد</th></tr></thead><tbody>
                 <tr>
-                  <td class="tz-num">1</td><td>الكهرباء</td><td>كابلات وأسلاك</td>
-                  <td><span class="fw-medium">كابل نحاس 4×16 مم XLPE</span><span class="tz-row-sub">عزل XLPE، مطابق IEC 60502-1</span></td>
-                  <td class="is-num">1,200 <span class="tz-row-sub d-inline">متر</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="38.50" inputmode="decimal" aria-label="سعر الوحدة للبند 1"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="1.50" inputmode="decimal" aria-label="سعر التوصيل للبند 1"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التركيب للبند 1"></span></td>
+                  <td class="tz-num">1</td><td>كهرباء</td><td class="fw-medium">كابل نحاس 4×16 مم XLPE</td><td class="tz-boq-desc">وطني · عزل XLPE، مطابق IEC 60502-1</td>
+                  <td>متر</td><td class="is-num">1,200</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="40.00" inputmode="decimal" aria-label="سعر الوحدة للبند 1"></span></td>
                   <td class="is-num">48,000.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" value="يشمل التوصيل للموقع" placeholder="اختياري" aria-label="ملاحظات المورد للبند 1"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">2</td><td>الكهرباء</td><td>كابلات وأسلاك</td>
-                  <td><span class="fw-medium">كابل نحاس 4×25 مم XLPE</span><span class="tz-row-sub">نفس مواصفات البند 1</span></td>
-                  <td class="is-num">400 <span class="tz-row-sub d-inline">متر</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="57.00" inputmode="decimal" aria-label="سعر الوحدة للبند 2"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="2.00" inputmode="decimal" aria-label="سعر التوصيل للبند 2"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التركيب للبند 2"></span></td>
+                  <td class="tz-num">2</td><td>كهرباء</td><td class="fw-medium">كابل نحاس 4×25 مم XLPE</td><td class="tz-boq-desc">وطني · نفس مواصفات البند 1</td>
+                  <td>متر</td><td class="is-num">400</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="59.00" inputmode="decimal" aria-label="سعر الوحدة للبند 2"></span></td>
                   <td class="is-num">23,600.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" placeholder="اختياري" aria-label="ملاحظات المورد للبند 2"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">3</td><td>الكهرباء</td><td>كابلات وأسلاك</td>
-                  <td><span class="fw-medium">كابل 3×2.5 مم</span><span class="tz-row-sub">لفة 100 م</span></td>
-                  <td class="is-num">30 <span class="tz-row-sub d-inline">لفة</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="185.00" inputmode="decimal" aria-label="سعر الوحدة للبند 3"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="5.00" inputmode="decimal" aria-label="سعر التوصيل للبند 3"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التركيب للبند 3"></span></td>
+                  <td class="tz-num">3</td><td>كهرباء</td><td class="fw-medium">كابل 3×2.5 مم</td><td class="tz-boq-desc">وطني · لفة 100 م</td>
+                  <td>لفة</td><td class="is-num">30</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="190.00" inputmode="decimal" aria-label="سعر الوحدة للبند 3"></span></td>
                   <td class="is-num">5,700.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" placeholder="اختياري" aria-label="ملاحظات المورد للبند 3"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">4</td><td>الكهرباء</td><td>لوحات توزيع</td>
-                  <td><span class="fw-medium">لوحة توزيع رئيسية 24 خط</span><span class="tz-row-sub">IP65، ثلاثية الطور</span></td>
-                  <td class="is-num">6 <span class="tz-row-sub d-inline">قطعة</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="2,450.00" inputmode="decimal" aria-label="سعر الوحدة للبند 4"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="50.00" inputmode="decimal" aria-label="سعر التوصيل للبند 4"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="350.00" inputmode="decimal" aria-label="سعر التركيب للبند 4"></span></td>
+                  <td class="tz-num">4</td><td>كهرباء</td><td class="fw-medium">لوحة توزيع رئيسية 24 خط</td><td class="tz-boq-desc">إيطالي · IP65، ثلاثية الطور</td>
+                  <td>قطعة</td><td class="is-num">6</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="2,850.00" inputmode="decimal" aria-label="سعر الوحدة للبند 4"></span></td>
                   <td class="is-num">17,100.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" value="السعر شامل التركيب" placeholder="اختياري" aria-label="ملاحظات المورد للبند 4"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">5</td><td>الكهرباء</td><td>لوحات توزيع</td>
-                  <td><span class="fw-medium">لوحة توزيع فرعية 12 خط</span><span class="tz-row-sub">IP65</span></td>
-                  <td class="is-num">18 <span class="tz-row-sub d-inline">قطعة</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="690.00" inputmode="decimal" aria-label="سعر الوحدة للبند 5"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="20.00" inputmode="decimal" aria-label="سعر التوصيل للبند 5"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="120.00" inputmode="decimal" aria-label="سعر التركيب للبند 5"></span></td>
+                  <td class="tz-num">5</td><td>كهرباء</td><td class="fw-medium">لوحة توزيع فرعية 12 خط</td><td class="tz-boq-desc">إيطالي · IP65</td>
+                  <td>قطعة</td><td class="is-num">18</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="830.00" inputmode="decimal" aria-label="سعر الوحدة للبند 5"></span></td>
                   <td class="is-num">14,940.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" value="السعر شامل التركيب" placeholder="اختياري" aria-label="ملاحظات المورد للبند 5"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">6</td><td>الكهرباء</td><td>قواطع</td>
-                  <td><span class="fw-medium">قاطع تفاضلي 40 أمبير</span><span class="tz-row-sub">حساسية 30 ملي أمبير</span></td>
-                  <td class="is-num">40 <span class="tz-row-sub d-inline">قطعة</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="145.00" inputmode="decimal" aria-label="سعر الوحدة للبند 6"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التوصيل للبند 6"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="25.00" inputmode="decimal" aria-label="سعر التركيب للبند 6"></span></td>
+                  <td class="tz-num">6</td><td>كهرباء</td><td class="fw-medium">قاطع تفاضلي 40 أمبير</td><td class="tz-boq-desc">صيني · حساسية 30 ملي أمبير</td>
+                  <td>قطعة</td><td class="is-num">40</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="170.00" inputmode="decimal" aria-label="سعر الوحدة للبند 6"></span></td>
                   <td class="is-num">6,800.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" placeholder="اختياري" aria-label="ملاحظات المورد للبند 6"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">7</td><td>الكهرباء</td><td>الإنارة</td>
-                  <td><span class="fw-medium">كشاف LED صناعي 150 واط</span><span class="tz-row-sub">ضمان سنتان</span></td>
-                  <td class="is-num">85 <span class="tz-row-sub d-inline">قطعة</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="310.00" inputmode="decimal" aria-label="سعر الوحدة للبند 7"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="5.00" inputmode="decimal" aria-label="سعر التوصيل للبند 7"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="45.00" inputmode="decimal" aria-label="سعر التركيب للبند 7"></span></td>
+                  <td class="tz-num">7</td><td>كهرباء</td><td class="fw-medium">كشاف LED صناعي 150 واط</td><td class="tz-boq-desc">صيني · ضمان سنتان</td>
+                  <td>قطعة</td><td class="is-num">85</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="360.00" inputmode="decimal" aria-label="سعر الوحدة للبند 7"></span></td>
                   <td class="is-num">30,600.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" value="ضمان سنتان من الوكيل" placeholder="اختياري" aria-label="ملاحظات المورد للبند 7"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">8</td><td>الكهرباء</td><td>مفاتيح ومقابس</td>
-                  <td><span class="fw-medium">مفتاح إنارة مزدوج 16 أمبير</span><span class="tz-row-sub">علبة 20 قطعة</span></td>
-                  <td class="is-num">60 <span class="tz-row-sub d-inline">علبة</span></td>
+                  <td class="tz-num">8</td><td>كهرباء</td><td class="fw-medium">مفتاح إنارة مزدوج 16 أمبير</td><td class="tz-boq-desc">وطني · علبة 20 قطعة</td>
+                  <td>علبة</td><td class="is-num">60</td>
                   <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="210.00" inputmode="decimal" aria-label="سعر الوحدة للبند 8"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التوصيل للبند 8"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التركيب للبند 8"></span></td>
                   <td class="is-num">12,600.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" placeholder="اختياري" aria-label="ملاحظات المورد للبند 8"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">9</td><td>الكهرباء</td><td>مفاتيح ومقابس</td>
-                  <td><span class="fw-medium">مقبس أرضي 13 أمبير</span><span class="tz-row-sub">علبة 10 قطع</span></td>
-                  <td class="is-num">50 <span class="tz-row-sub d-inline">علبة</span></td>
+                  <td class="tz-num">9</td><td>كهرباء</td><td class="fw-medium">مقبس أرضي 13 أمبير</td><td class="tz-boq-desc">وطني · علبة 10 قطع</td>
+                  <td>علبة</td><td class="is-num">50</td>
                   <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="175.00" inputmode="decimal" aria-label="سعر الوحدة للبند 9"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التوصيل للبند 9"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التركيب للبند 9"></span></td>
                   <td class="is-num">8,750.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" placeholder="اختياري" aria-label="ملاحظات المورد للبند 9"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">10</td><td>الكهرباء</td><td>مستلزمات التمديد</td>
-                  <td><span class="fw-medium">أنبوب تمديدات PVC 25 مم</span><span class="tz-row-sub">طول 3 م</span></td>
-                  <td class="is-num">900 <span class="tz-row-sub d-inline">قطعة</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="9.50" inputmode="decimal" aria-label="سعر الوحدة للبند 10"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.50" inputmode="decimal" aria-label="سعر التوصيل للبند 10"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التركيب للبند 10"></span></td>
+                  <td class="tz-num">10</td><td>كهرباء</td><td class="fw-medium">أنبوب تمديدات PVC 25 مم</td><td class="tz-boq-desc">وطني · طول 3 م</td>
+                  <td>حبة</td><td class="is-num">900</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="10.00" inputmode="decimal" aria-label="سعر الوحدة للبند 10"></span></td>
                   <td class="is-num">9,000.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" placeholder="اختياري" aria-label="ملاحظات المورد للبند 10"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">11</td><td>الكهرباء</td><td>مستلزمات التمديد</td>
-                  <td><span class="fw-medium">علبة تجميع 10×10 سم</span><span class="tz-row-sub">—</span></td>
-                  <td class="is-num">320 <span class="tz-row-sub d-inline">قطعة</span></td>
+                  <td class="tz-num">11</td><td>كهرباء</td><td class="fw-medium">علبة تجميع 10×10 سم</td><td class="tz-boq-desc">صيني</td>
+                  <td>حبة</td><td class="is-num">320</td>
                   <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="6.75" inputmode="decimal" aria-label="سعر الوحدة للبند 11"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التوصيل للبند 11"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="0.00" inputmode="decimal" aria-label="سعر التركيب للبند 11"></span></td>
                   <td class="is-num">2,160.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" placeholder="اختياري" aria-label="ملاحظات المورد للبند 11"></td>
                 </tr>
                 <tr>
-                  <td class="tz-num">12</td><td>الكهرباء</td><td>مستلزمات التمديد</td>
-                  <td><span class="fw-medium">حامل كابلات مجلفن 300 مم</span><span class="tz-row-sub">مع ملحقات التثبيت</span></td>
-                  <td class="is-num">240 <span class="tz-row-sub d-inline">متر</span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="88.00" inputmode="decimal" aria-label="سعر الوحدة للبند 12"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="3.00" inputmode="decimal" aria-label="سعر التوصيل للبند 12"></span></td>
-                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="15.00" inputmode="decimal" aria-label="سعر التركيب للبند 12"></span></td>
+                  <td class="tz-num">12</td><td>كهرباء</td><td class="fw-medium">حامل كابلات مجلفن 300 مم</td><td class="tz-boq-desc">وطني · مع ملحقات التثبيت</td>
+                  <td>متر</td><td class="is-num">240</td>
+                  <td><span class="tz-price-wrap"><input class="form-control form-control-sm tz-price" value="106.00" inputmode="decimal" aria-label="سعر الوحدة للبند 12"></span></td>
                   <td class="is-num">25,440.00</td>
+                  <td><input class="form-control form-control-sm tz-boq-noteinput" value="متوفر خلال أسبوعين" placeholder="اختياري" aria-label="ملاحظات المورد للبند 12"></td>
                 </tr>
               </tbody></table></div>
               <div class="row g-3 mt-2">
@@ -237,6 +213,16 @@
           </section>
         </div>
         <aside class="col-12 tz-side-row" aria-label="معلومات جانبية">
+          <section class="tz-panel mb-4">
+            <div class="tz-panel-head"><div><h2 class="tz-h2">مستندات المناقصة</h2><p>كراسة الشروط وجدول الكميات والمخططات</p></div></div>
+            <div class="tz-panel-body">
+              <ul class="tz-docs">
+                <li><span class="tz-docicon"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></span><div><b>كراسة الشروط والمواصفات</b><small>PDF · 2.4 ميجابايت</small></div><span class="tz-docact"><a class="tz-act" href="#" aria-label="تنزيل كراسة الشروط"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
+                <li><span class="tz-docicon is-xls"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i></span><div><b>جدول الكميات</b><small>XLSX · 12 بندًا</small></div><span class="tz-docact"><a class="tz-act" href="#boq-items" aria-label="عرض بنود جدول الكميات"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="#" aria-label="تنزيل جدول الكميات"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
+                <li><span class="tz-docicon is-img"><i class="bi bi-file-earmark-image" aria-hidden="true"></i></span><div><b>المخططات الكهربائية</b><small>PDF · 8.1 ميجابايت</small></div><span class="tz-docact"><a class="tz-act" href="#" aria-label="تنزيل المخططات"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
+              </ul>
+            </div>
+          </section>
           <section class="tz-panel mb-4">
             <div class="tz-panel-head"><h2 class="tz-h2">المواعيد الرئيسية</h2></div>
             <div class="tz-panel-body"><ol class="tz-timeline"><li class="is-key is-past">أُسندت إليك<time>22 نوفمبر 2026</time></li><li class="is-key is-past">آخر موعد للاستفسارات<time>1 ديسمبر 2026</time></li><li class="is-now">آخر موعد لتقديم العروض<time>8 ديسمبر 2026</time></li><li>فتح العروض والتقييم<time>10 ديسمبر 2026</time></li><li>إعلان النتيجة<time>بعد التقييم</time></li></ol></div>
@@ -257,7 +243,7 @@
         </aside>
       </div>
 
-      <div class="tz-actionbar2"><p>الإجمالي الكلي: <strong class="tz-num" style="font-size:1.15rem">204,690.00 ر.س</strong> <span class="tz-muted tz-small">(12 من 12 بندًا)</span></p><div class="d-flex flex-wrap"><a class="tz-btn tz-btn-secondary" href="tenders.html"><i class="bi bi-save" aria-hidden="true"></i>حفظ والعودة لاحقًا</a><a class="tz-btn tz-btn-secondary" href="tn-071-technical.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>السابق</a><a class="tz-btn tz-btn-primary" href="tn-071-review.html">التالي: المراجعة<i class="bi bi-arrow-left" aria-hidden="true"></i></a></div></div>
+      <div class="tz-actionbar2"><p>الإجمالي الكلي: <strong class="tz-num" style="font-size:1.15rem">204,690.00 ر.س</strong> <span class="tz-muted tz-small">(12 من 12 بندًا)</span></p><div class="d-flex flex-wrap"><a class="tz-btn tz-btn-danger" href="#withdraw"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>انسحب من المناقصة</a><a class="tz-btn tz-btn-secondary" href="tenders.html"><i class="bi bi-save" aria-hidden="true"></i>حفظ والعودة لاحقًا</a><a class="tz-btn tz-btn-secondary" href="tn-071-technical.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>السابق</a><a class="tz-btn tz-btn-primary" href="tn-071-review.html">التالي: المراجعة<i class="bi bi-arrow-left" aria-hidden="true"></i></a></div></div>
     </main>
     <footer class="tz-footer">© 2026 تسعير. جميع البيانات المعروضة في هذا النموذج بيانات توضيحية.</footer>
   </div>
@@ -365,6 +351,16 @@
   <label class="tz-help-fab" for="help-open" aria-hidden="true"><i class="bi bi-chat-dots-fill i-open"></i><i class="bi bi-x-lg i-close"></i><span class="tz-badge">1</span></label>
   <span class="tz-help-tip" aria-hidden="true">تحتاج مساعدة؟ تحدث معنا</span>
 </div>
-
+<div class="tz-dialog" id="withdraw" role="dialog" aria-modal="true" aria-labelledby="wd-t"><div class="tz-dialog-box">
+  <header><h2 class="tz-h2" id="wd-t">الانسحاب من المناقصة TN-071؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body"><p>تُحذف مسودة عرضك (المستندات والعرض الفني والمالي)، ولن تتمكن من العودة لهذه المناقصة. تُبلَّغ إدارة المنصة بانسحابك.</p>
+  <label class="form-label" for="wd-r">سبب الانسحاب<span class="tz-req">*</span></label>
+  <select class="form-select" id="wd-r" required><option value="">اختر السبب</option><option>لم نعد قادرين على الالتزام بالكميات</option><option>تغيّرت أسعار التوريد</option><option>مدة التوريد غير كافية</option><option value="other">سبب آخر</option></select><div class="tz-other-reason"><label class="form-label" for="wd-r-other">اكتب السبب<span class="tz-req">*</span></label><textarea class="form-control" id="wd-r-other" rows="2" placeholder="وضّح السبب باختصار" required></textarea></div></div>
+  <footer><a class="tz-btn tz-btn-danger-solid" href="tn-071-withdrawn.html">انسحب</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>
+<div class="tz-dialog" id="boq-items" role="dialog" aria-modal="true" aria-labelledby="boq-items-t"><div class="tz-dialog-box is-form is-wide tz-boq-view">
+  <header><div><h2 class="tz-h2" id="boq-items-t">جدول الكميات — TN-071</h2><p class="tz-small tz-ink-2 mb-0">البنود والكميات المطلوبة · للاطلاع فقط</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body"><div class="tz-table-wrap"><table class="tz-table tz-boq-ro"><thead><tr><th>#</th><th>القطاع</th><th>اسم المنتج</th><th>وصف المنتج</th><th>وحدة القياس</th><th class="is-num">الكمية</th></tr></thead><tbody><tr><td class="tz-num">1</td><td>كهرباء</td><td class="fw-medium">كابل نحاس 4×16 مم XLPE</td><td class="tz-boq-desc">وطني · عزل XLPE، مطابق IEC 60502-1</td><td>متر</td><td class="is-num">1,200</td></tr><tr><td class="tz-num">2</td><td>كهرباء</td><td class="fw-medium">كابل نحاس 4×25 مم XLPE</td><td class="tz-boq-desc">وطني · نفس مواصفات البند 1</td><td>متر</td><td class="is-num">400</td></tr><tr><td class="tz-num">3</td><td>كهرباء</td><td class="fw-medium">كابل 3×2.5 مم</td><td class="tz-boq-desc">وطني · لفة 100 م</td><td>لفة</td><td class="is-num">30</td></tr><tr><td class="tz-num">4</td><td>كهرباء</td><td class="fw-medium">لوحة توزيع رئيسية 24 خط</td><td class="tz-boq-desc">إيطالي · IP65، ثلاثية الطور</td><td>قطعة</td><td class="is-num">6</td></tr><tr><td class="tz-num">5</td><td>كهرباء</td><td class="fw-medium">لوحة توزيع فرعية 12 خط</td><td class="tz-boq-desc">إيطالي · IP65</td><td>قطعة</td><td class="is-num">18</td></tr><tr><td class="tz-num">6</td><td>كهرباء</td><td class="fw-medium">قاطع تفاضلي 40 أمبير</td><td class="tz-boq-desc">صيني · حساسية 30 ملي أمبير</td><td>قطعة</td><td class="is-num">40</td></tr><tr><td class="tz-num">7</td><td>كهرباء</td><td class="fw-medium">كشاف LED صناعي 150 واط</td><td class="tz-boq-desc">صيني · ضمان سنتان</td><td>قطعة</td><td class="is-num">85</td></tr><tr><td class="tz-num">8</td><td>كهرباء</td><td class="fw-medium">مفتاح إنارة مزدوج 16 أمبير</td><td class="tz-boq-desc">وطني · علبة 20 قطعة</td><td>علبة</td><td class="is-num">60</td></tr><tr><td class="tz-num">9</td><td>كهرباء</td><td class="fw-medium">مقبس أرضي 13 أمبير</td><td class="tz-boq-desc">وطني · علبة 10 قطع</td><td>علبة</td><td class="is-num">50</td></tr><tr><td class="tz-num">10</td><td>كهرباء</td><td class="fw-medium">أنبوب تمديدات PVC 25 مم</td><td class="tz-boq-desc">وطني · طول 3 م</td><td>حبة</td><td class="is-num">900</td></tr><tr><td class="tz-num">11</td><td>كهرباء</td><td class="fw-medium">علبة تجميع 10×10 سم</td><td class="tz-boq-desc">صيني</td><td>حبة</td><td class="is-num">320</td></tr><tr><td class="tz-num">12</td><td>كهرباء</td><td class="fw-medium">حامل كابلات مجلفن 300 مم</td><td class="tz-boq-desc">وطني · مع ملحقات التثبيت</td><td>متر</td><td class="is-num">240</td></tr></tbody></table></div></div>
+  <footer><a class="tz-btn tz-btn-secondary" href="#"><i class="bi bi-download" aria-hidden="true"></i>تنزيل نسخة</a><a class="tz-btn tz-btn-primary" href="#">إغلاق</a></footer>
+</div></div>
 </body>
 </html>

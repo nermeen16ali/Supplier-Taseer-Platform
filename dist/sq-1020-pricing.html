@@ -31,7 +31,7 @@
       <div class="tz-nav-group">
         <span class="tz-nav-label">الفرص المسندة من المنصة</span>
         <a href="quotations.html" class="is-active" aria-current="page"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
-        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">3</span></a>
       </div>
       <div class="tz-nav-group">
         <span class="tz-nav-label">الكتالوج والأداء</span>
@@ -293,7 +293,7 @@
 <div class="tz-dialog" id="accept" role="dialog" aria-modal="true" aria-labelledby="acc-title">
   <div class="tz-dialog-box">
     <header><h2 class="tz-h2" id="acc-title">قبول الطلب SQ-1020؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-    <div class="tz-dialog-body">بعد القبول يُفتح جدول الكميات (12 بندًا) لتسعّره قبل 20 نوفمبر. يمكنك حفظ التسعير والعودة إليه قبل الإرسال.</div>
+    <div class="tz-dialog-body">بعد القبول تبدأ تسعير جدول الكميات (12 بندًا) قبل 20 نوفمبر. يمكنك حفظ التسعير والعودة إليه قبل الإرسال.</div>
     <footer><a class="tz-btn tz-btn-primary" href="sq-1020-boq.html">اقبل وابدأ التسعير</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
 </div>
@@ -303,8 +303,8 @@
     <div class="tz-dialog-body">
       <p>لن تتمكن من تسعير هذه الفرصة بعد الاعتذار. يساعد ذكر السبب إدارة المنصة على إرسال فرص أنسب لك.</p>
       <label class="form-label" for="rej-reason">سبب الاعتذار<span class="tz-req">*</span></label>
-      <select class="form-select mb-2" id="rej-reason" required><option value="">اختر السبب</option><option>البنود خارج نشاطنا</option><option>المدة غير كافية</option><option>الكميات أكبر من قدرتنا الحالية</option><option>سبب آخر</option></select>
-      <textarea class="form-control" rows="2" placeholder="تفاصيل إضافية (اختياري)" aria-label="تفاصيل إضافية"></textarea>
+      <select class="form-select" id="rej-reason" required><option value="">اختر السبب</option><option>البنود خارج نشاطنا</option><option>المدة غير كافية</option><option>الكميات أكبر من قدرتنا الحالية</option><option value="other">سبب آخر</option></select><div class="tz-other-reason"><label class="form-label" for="rej-reason-other">اكتب السبب<span class="tz-req">*</span></label><textarea class="form-control" id="rej-reason-other" rows="2" placeholder="وضّح السبب باختصار" required></textarea></div>
+      <textarea class="form-control tz-other-hide mt-2" rows="2" placeholder="تفاصيل إضافية (اختياري)" aria-label="تفاصيل إضافية"></textarea>
     </div>
     <footer><a class="tz-btn tz-btn-danger-solid" href="sq-1020-rejected.html">أرسل الاعتذار</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>

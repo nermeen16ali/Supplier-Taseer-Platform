@@ -18,11 +18,11 @@
       <!-- BACKEND: line total = quantity × (unit price + delivery per unit + installation per unit). Totals are calculated server-side. -->
       <form action="#" method="post">
         <section class="tz-panel">
-          <div class="tz-panel-head"><div><h2 class="tz-h2">جدول التسعير</h2><p>الأسعار بالريال السعودي. التوصيل والتركيب لكل وحدة؛ اكتب 0 إذا لم يكن مطلوبًا.</p></div>
-            <button class="tz-btn tz-btn-secondary tz-btn-sm" type="button"><i class="bi bi-download" aria-hidden="true"></i>تصدير Excel</button></div>
+          <div class="tz-panel-head"><div><h2 class="tz-h2">جدول التسعير</h2><p>الأسعار بالريال السعودي. الإجمالي = الكمية × سعر الوحدة. أدرج أي تكلفة توصيل أو تركيب في سعر الوحدة.</p></div>
+            {{BOQ_EXCEL}}</div>
           <div class="tz-table-wrap">
             <table class="tz-table tz-boq tz-sq-table">
-              <thead><tr><th>م</th><th>القطاع</th><th>فئة المنتج</th><th>اسم المنتج والوصف</th><th class="is-num">الكمية</th><th>سعر الوحدة</th><th>سعر التوصيل للوحدة</th><th>سعر التركيب للوحدة</th><th class="is-num">الإجمالي (ر.س)</th></tr></thead>
+              {{BOQ_THEAD}}
               <tbody>
 {{ROWS}}
               </tbody>

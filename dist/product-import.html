@@ -31,7 +31,7 @@
       <div class="tz-nav-group">
         <span class="tz-nav-label">الفرص المسندة من المنصة</span>
         <a href="quotations.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
-        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">3</span></a>
       </div>
       <div class="tz-nav-group">
         <span class="tz-nav-label">الكتالوج والأداء</span>
@@ -100,7 +100,7 @@
     <main id="main" class="tz-content">
 <div class="tz-page-head">
         <div>
-          <h1 class="tz-h1">استيراد المنتجات من Excel</h1>
+          <h1 class="tz-h1">استيراد المنتجات من Excel</h1><a class="tz-guide-link" href="#guide-video" aria-label="شاهد فيديو يشرح صفحة استيراد المنتجات"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>فيديو توضيحي</a>
           <p>لن يُضاف أي منتج قبل أن تراجع الصفوف وتؤكد. الصفوف التي فيها أخطاء لا تُضاف حتى تصححها.</p>
         </div>
         <div class="tz-page-actions"><a class="tz-btn tz-btn-secondary" href="#" download><i class="bi bi-download" aria-hidden="true"></i>نزّل القالب (xlsx)</a></div>
@@ -153,25 +153,16 @@
             </div>
             <div class="tz-table-wrap tz-fbody">
               <table class="tz-table">
-                <thead><tr><th>الصف</th><th>اسم المنتج</th><th>القطاع</th><th>الوحدة</th><th>النتيجة</th></tr></thead>
+                <thead><tr><th>الصف</th><th>القطاع</th><th>اسم المنتج</th><th>وصف المنتج</th><th>وحدة القياس</th><th class="is-num">سعر الوحدة</th><th>النتيجة</th></tr></thead>
                 <tbody>
-                  <tr data-f="2"><td class="tz-num">2</td><td>مقبس أرضي 13 أمبير</td><td>الكهرباء</td><td>علبة 10</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
-                  <tr data-f="2"><td class="tz-num">3</td><td>كابل 3×2.5 مم</td><td>الكهرباء</td><td>لفة 100 م</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
-                  <tr style="background:var(--tz-danger-bg)" data-f="1">
-                    <td class="tz-num">4</td><td>محوّل جهد 500 ك.ف.أ</td><td>الكهرباء</td><td class="text-danger">—</td>
-                    <td><span class="tz-chip tz-chip-bad">وحدة القياس فارغة</span></td>
-                  </tr>
-                  <tr data-f="2"><td class="tz-num">5</td><td>كوع PVC 90° 4 إنش</td><td>السباكة</td><td>قطعة</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
-                  <tr style="background:var(--tz-danger-bg)" data-f="1">
-                    <td class="tz-num">6</td><td>بلوك أسمنتي 20 سم</td><td class="text-danger">بناء</td><td>قطعة</td>
-                    <td><span class="tz-chip tz-chip-bad">قطاع غير معروف</span><span class="tz-row-sub mt-1">استخدم أحد القطاعات في ورقة «القوائم» داخل القالب</span></td>
-                  </tr>
-                  <tr data-f="3"><td class="tz-num">7</td><td>أنبوب PVC 4 إنش</td><td>السباكة</td><td>قطعة 6 م</td><td><span class="tz-chip tz-chip-wait">موجود في كتالوجك</span><span class="tz-row-sub mt-1">سيُتجاهل لتجنب التكرار</span></td></tr>
-                  <tr style="background:var(--tz-danger-bg)" data-f="1">
-                    <td class="tz-num">8</td><td class="text-danger">—</td><td>الإنارة</td><td>قطعة</td>
-                    <td><span class="tz-chip tz-chip-bad">اسم المنتج مطلوب</span></td>
-                  </tr>
-                  <tr data-f="2"><td class="tz-num">9</td><td>كشاف LED 50 واط</td><td>الإنارة</td><td>قطعة</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
+                  <tr data-f="2"><td class="tz-num">13</td><td>سباكة</td><td>كوع زاوية 3/4 ضغط 80</td><td class="tz-boq-desc">بحريني</td><td>حبة</td><td class="is-num">5.00</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
+                  <tr data-f="2"><td class="tz-num">14</td><td>سباكة</td><td>ماسورة 3/4 نيرو ضغط 80</td><td class="tz-boq-desc">وطني</td><td>حبة</td><td class="is-num">53.00</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
+                  <tr style="background:var(--tz-danger-bg)" data-f="1"><td class="tz-num">15</td><td>كهرباء</td><td>محوّل جهد 500 ك.ف.أ</td><td class="tz-boq-desc">وطني</td><td class="text-danger">—</td><td class="is-num">18,500.00</td><td><span class="tz-chip tz-chip-bad">وحدة القياس فارغة</span></td></tr>
+                  <tr data-f="2"><td class="tz-num">16</td><td>سباكة</td><td>سخان مياه رأسي 50 لتر</td><td class="tz-boq-desc">إيطالي</td><td>حبة</td><td class="is-num">480.00</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
+                  <tr style="background:var(--tz-danger-bg)" data-f="1"><td class="tz-num">17</td><td class="text-danger">بناء</td><td>بلوك أسمنتي 20 سم</td><td class="tz-boq-desc">وطني</td><td>حبة</td><td class="is-num">3.50</td><td><span class="tz-chip tz-chip-bad">قطاع غير معروف</span><span class="tz-row-sub mt-1">استخدم أحد القطاعات في ورقة «القوائم» داخل القالب</span></td></tr>
+                  <tr data-f="3"><td class="tz-num">18</td><td>كهرباء</td><td>علبة قاطع سعودي P3</td><td class="tz-boq-desc">وطني</td><td>حبة</td><td class="is-num">35.00</td><td><span class="tz-chip tz-chip-wait">موجود في كتالوجك</span><span class="tz-row-sub mt-1">سيُحدَّث سعره فقط</span></td></tr>
+                  <tr style="background:var(--tz-danger-bg)" data-f="1"><td class="tz-num">19</td><td>كهرباء</td><td>لمبة ليد 7 وات</td><td class="tz-boq-desc">صيني</td><td>حبة</td><td class="is-num text-danger">—</td><td><span class="tz-chip tz-chip-bad">سعر الوحدة مطلوب</span></td></tr>
+                  <tr data-f="2"><td class="tz-num">20</td><td>كهرباء</td><td>لمبة صوديوم 250 W E27</td><td class="tz-boq-desc">صيني</td><td>حبة</td><td class="is-num">85.00</td><td><span class="tz-chip tz-chip-ok">جاهز</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -205,7 +196,7 @@
               </label>
               <div class="tz-notice tz-notice-neutral mt-3 tz-small">
                 <i class="bi bi-info-circle" aria-hidden="true"></i>
-                <p>استخدم قالب المنصة دون تغيير أسماء الأعمدة، حتى نتعرف على البيانات بشكل صحيح.</p>
+                <p>استخدم قالب المنصة دون تغيير أسماء الأعمدة. بيانات منشأتك أعلى القالب تُعبّأ تلقائيًا من ملفك، ثم املأ لكل منتج: <b>القطاع، اسم المنتج، وصف المنتج (المنشأ)، وحدة القياس، سعر الوحدة</b>، و«ملاحظات المورد» اختيارية.</p>
               </div>
             </div>
           </section>
@@ -218,6 +209,14 @@
 </div>
 
 <!-- Help-center chat (floating). CSS only; see section 29 in taseer.css. -->
+<div class="tz-dialog" id="guide-video" role="dialog" aria-modal="true" aria-labelledby="guide-video-t"><div class="tz-dialog-box is-wide tz-guide">
+  <header><div><h2 class="tz-h2" id="guide-video-t">كيف تستخدم صفحة «استيراد المنتجات»؟</h2><p class="tz-small tz-ink-2 mb-0">فيديو قصير يعرّفك بالصفحة ويريك خطوة بخطوة كيف تنجز مهامك فيها.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+    <!-- MARKETING/BACKEND: replace the placeholder below with the page video, e.g. a video element with controls, or an embed iframe -->
+    <div class="tz-guide-frame"><div class="tz-guide-empty"><i class="bi bi-play-circle" aria-hidden="true"></i><span>الفيديو قيد الإعداد</span></div></div>
+  </div>
+  <footer><a class="tz-btn tz-btn-secondary" href="user-guide.html"><i class="bi bi-book" aria-hidden="true"></i>دليل الاستخدام</a><a class="tz-btn tz-btn-primary" href="#">إغلاق</a></footer>
+</div></div>
 <div class="tz-help">
   <input type="checkbox" id="help-open" aria-label="فتح مركز المساعدة">
   <input type="radio" name="hs" id="hs-home" checked aria-label="الرئيسية">

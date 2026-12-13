@@ -35,7 +35,7 @@ def stepper(n):
     return "\n".join(out)
 
 def foot(n):
-    prev = f'<a class="tz-btn tz-btn-secondary" href="{STEPS[n-2][1]}"><i class="bi bi-arrow-right" aria-hidden="true"></i>السابق</a>' if n > 1 else '<a class="tz-btn tz-btn-secondary" href="products.html">إلغاء</a>'
+    prev = f'<a class="tz-btn tz-btn-secondary" href="{STEPS[n-2][1]}"><i class="bi bi-arrow-right" aria-hidden="true"></i>السابق</a>' if n > 1 else '<a class="tz-btn tz-btn-secondary" href="products.html"><i class="bi bi-x-lg" aria-hidden="true"></i>إلغاء</a>'
     if n < len(STEPS):
         nxt = f'<button class="tz-btn tz-btn-primary" type="submit">التالي: {STEPS[n][0]}<i class="bi bi-arrow-left" aria-hidden="true"></i></button>'
     else:
@@ -76,8 +76,35 @@ def page(n, body):
 
 tech_desc = tech.replace('<h2 class="tz-h2">المعلومات الفنية</h2>', '<h2 class="tz-h2">المعلومات الفنية <span class="tz-opt">اختياري</span></h2>')
 
+# «منتج وطني؟» — three options. National product number + manufacturer are required only for «نعم» (CSS :has show/hide).
+# BACKEND: validate p-nat-no / p-nat-fac only when nat=yes; a verified number makes it «منتج وطني موثّق».
+NATIONAL = """        <section class="tz-form-section tz-nat">
+          <header><h2 class="tz-h2">المنتج الوطني</h2><p>يساعد العملاء والمقاولين على تمييز المنتجات الوطنية، خصوصًا في المشاريع الحكومية.</p></header>
+          <fieldset class="mb-3">
+            <legend class="form-label">منتج وطني؟<span class="tz-req">*</span></legend>
+            <div class="tz-choice3">
+              <label class="tz-perm" for="nat-yes"><input class="form-check-input" type="radio" name="nat" id="nat-yes" value="yes" checked required><span><b><i class="bi bi-patch-check" aria-hidden="true"></i> نعم</b><small>مصنوع في السعودية وله رقم منتج وطني</small></span></label>
+              <label class="tz-perm" for="nat-no"><input class="form-check-input" type="radio" name="nat" id="nat-no" value="no" required><span><b><i class="bi bi-globe2" aria-hidden="true"></i> لا (مستورد)</b><small>مصنوع خارج السعودية</small></span></label>
+              <label class="tz-perm" for="nat-unk"><input class="form-check-input" type="radio" name="nat" id="nat-unk" value="unknown" required><span><b><i class="bi bi-question-circle" aria-hidden="true"></i> غير محدد</b><small>يمكنك تحديثه لاحقًا</small></span></label>
+            </div>
+          </fieldset>
+          <div class="tz-nat-fields row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="p-nat-no">رقم المنتج الوطني<span class="tz-req">*</span></label>
+              <input class="form-control tz-ltr" id="p-nat-no" name="national_no" dir="ltr" value="NP-0071-4416" placeholder="مثال: NP-0071-4416" aria-describedby="p-nat-no-h">
+              <div class="form-text" id="p-nat-no-h">كما يظهر في منصة المحتوى المحلي. نتحقق منه قبل أن يظهر المنتج «منتجًا وطنيًا موثّقًا».</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="p-nat-fac">المصنع المنتج<span class="tz-req">*</span></label>
+              <select class="form-select" id="p-nat-fac" name="national_factory"><option value="">اختر المصنع</option><option>مصنع الرياض للكابلات</option><option>مصنع الشرق للوحات الكهربائية</option><option>الخليج للصناعات الكهربائية</option><option>مصنع آخر…</option></select>
+              <div class="form-text">للموزع أو الوكيل: المصانع التي تمثّلها من «ملف المنشأة».</div>
+            </div>
+          </div>
+        </section>"""
+NATIONAL = NATIONAL.replace("<option>مصنع الرياض للكابلات</option>", "<option selected>مصنع الرياض للكابلات</option>", 1)
+
 pages = {
-    1: basic + "\n\n" + tech_desc,
+    1: basic + "\n\n" + NATIONAL + "\n\n" + tech_desc,
     2: images + "\n\n" + desc,
     3: price + "\n\n" + cover,
 }
@@ -91,6 +118,7 @@ REVIEW = '''        <section class="tz-form-section">
               <dt>اسم المنتج</dt><dd>كابل نحاس 4×16 مم² XLPE<br><span class="tz-muted" dir="ltr">Copper cable 4×16 mm² XLPE</span></dd>
               <dt>القطاع والفئة</dt><dd>الكهرباء · كابلات وأسلاك</dd>
               <dt>العلامة والمنشأ</dt><dd>الفنار · السعودية</dd>
+              <dt>منتج وطني</dt><dd><span class="tz-chip tz-chip-ok">نعم</span> رقم المنتج الوطني <span dir="ltr">NP-0071-4416</span> · مصنع الرياض للكابلات<br><span class="tz-muted tz-small">يظهر «منتجًا وطنيًا موثّقًا» بعد التحقق من الرقم.</span></dd>
               <dt>المواصفة القياسية</dt><dd><span dir="ltr">IEC 60502-1</span></dd>
               <dt>رمز المنتج لديك</dt><dd class="tz-muted">لم يُضف</dd>
             </dl>

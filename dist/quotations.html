@@ -31,7 +31,7 @@
       <div class="tz-nav-group">
         <span class="tz-nav-label">الفرص المسندة من المنصة</span>
         <a href="quotations.html" class="is-active" aria-current="page"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
-        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">3</span></a>
       </div>
       <div class="tz-nav-group">
         <span class="tz-nav-label">الكتالوج والأداء</span>
@@ -100,8 +100,8 @@
     <main id="main" class="tz-content">
 <div class="tz-page-head">
         <div>
-          <h1 class="tz-h1">طلبات تسعير خاصة</h1>
-          <p>طلبات تنشئها إدارة منصة تسعير وترسلها إليك مباشرة. اقبل الطلب ليُفتح جدول التسعير، أو ارفضه مع ذكر السبب.</p>
+          <h1 class="tz-h1">طلبات تسعير خاصة</h1><a class="tz-guide-link" href="#guide-video" aria-label="شاهد فيديو يشرح صفحة طلبات تسعير خاصة"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>فيديو توضيحي</a>
+          <p>طلبات تنشئها إدارة منصة تسعير وترسلها إليك مباشرة. اقبل الطلب لتبدأ تسعيره، أو ارفضه مع ذكر السبب.</p>
         </div>
       </div>
       <nav class="tz-demo-bar tz-state-bar" aria-label="حالات الواجهة"><strong><i class="bi bi-layers" aria-hidden="true"></i> حالات هذه الصفحة في النموذج:</strong><a href="#">الوضع الطبيعي</a><a href="#st-loading">جارٍ التحميل</a><a href="#st-empty">لا توجد طلبات</a><a href="#st-error">تعذّر الاتصال</a></nav>
@@ -210,6 +210,14 @@
 </div>
 
 <!-- Help-center chat (floating). CSS only; see section 29 in taseer.css. -->
+<div class="tz-dialog" id="guide-video" role="dialog" aria-modal="true" aria-labelledby="guide-video-t"><div class="tz-dialog-box is-wide tz-guide">
+  <header><div><h2 class="tz-h2" id="guide-video-t">كيف تستخدم صفحة «طلبات تسعير خاصة»؟</h2><p class="tz-small tz-ink-2 mb-0">فيديو قصير يعرّفك بالصفحة ويريك خطوة بخطوة كيف تنجز مهامك فيها.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+    <!-- MARKETING/BACKEND: replace the placeholder below with the page video, e.g. a video element with controls, or an embed iframe -->
+    <div class="tz-guide-frame"><div class="tz-guide-empty"><i class="bi bi-play-circle" aria-hidden="true"></i><span>الفيديو قيد الإعداد</span></div></div>
+  </div>
+  <footer><a class="tz-btn tz-btn-secondary" href="user-guide.html"><i class="bi bi-book" aria-hidden="true"></i>دليل الاستخدام</a><a class="tz-btn tz-btn-primary" href="#">إغلاق</a></footer>
+</div></div>
 <div class="tz-help">
   <input type="checkbox" id="help-open" aria-label="فتح مركز المساعدة">
   <input type="radio" name="hs" id="hs-home" checked aria-label="الرئيسية">
@@ -314,7 +322,7 @@
 <div class="tz-dialog" id="accept-sq-1051" role="dialog" aria-modal="true" aria-labelledby="accept-sq-1051-t">
   <div class="tz-dialog-box">
     <header><h2 class="tz-h2" id="accept-sq-1051-t">قبول الطلب SQ-1051؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-    <div class="tz-dialog-body">«إنارة خارجية لمواقف مستشفى». بعد القبول يُفتح جدول التسعير (12 بندًا)، ويمكنك تعديل الأسعار خلال 24 ساعة من القبول.</div>
+    <div class="tz-dialog-body">«إنارة خارجية لمواقف مستشفى». بعد القبول تبدأ تسعير البنود (12 بندًا)، ويمكنك تعديل الأسعار خلال 24 ساعة من القبول.</div>
     <footer><a class="tz-btn tz-btn-primary" href="sq-1051-boq.html">اقبل وابدأ التسعير</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
 </div>
@@ -324,7 +332,7 @@
     <div class="tz-dialog-body">
       <p>لن تتمكن من تسعير هذا الطلب بعد الرفض. يساعد ذكر السبب إدارة المنصة على إرسال طلبات أنسب لك.</p>
       <label class="form-label" for="rr-sq-1051">سبب الرفض<span class="tz-req">*</span></label>
-      <select class="form-select" id="rr-sq-1051" required><option value="">اختر السبب</option><option>المنتجات خارج نشاطنا</option><option>منطقة التوريد خارج تغطيتنا</option><option>موعد التسليم غير مناسب</option><option>سبب آخر</option></select>
+      <select class="form-select" id="rr-sq-1051" required><option value="">اختر السبب</option><option>المنتجات خارج نشاطنا</option><option>منطقة التوريد خارج تغطيتنا</option><option>موعد التسليم غير مناسب</option><option value="other">سبب آخر</option></select><div class="tz-other-reason"><label class="form-label" for="rr-sq-1051-other">اكتب السبب<span class="tz-req">*</span></label><textarea class="form-control" id="rr-sq-1051-other" rows="2" placeholder="وضّح السبب باختصار" required></textarea></div>
     </div>
     <footer><a class="tz-btn tz-btn-danger-solid" href="sq-1051-rejected.html">أرسل الرفض</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
@@ -332,7 +340,7 @@
 <div class="tz-dialog" id="accept-sq-1049" role="dialog" aria-modal="true" aria-labelledby="accept-sq-1049-t">
   <div class="tz-dialog-box">
     <header><h2 class="tz-h2" id="accept-sq-1049-t">قبول الطلب SQ-1049؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-    <div class="tz-dialog-body">«أنابيب ومحابس لمحطة ضخ». بعد القبول يُفتح جدول التسعير (12 بندًا)، ويمكنك تعديل الأسعار خلال 24 ساعة من القبول.</div>
+    <div class="tz-dialog-body">«أنابيب ومحابس لمحطة ضخ». بعد القبول تبدأ تسعير البنود (12 بندًا)، ويمكنك تعديل الأسعار خلال 24 ساعة من القبول.</div>
     <footer><a class="tz-btn tz-btn-primary" href="sq-1049-boq.html">اقبل وابدأ التسعير</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
 </div>
@@ -342,7 +350,7 @@
     <div class="tz-dialog-body">
       <p>لن تتمكن من تسعير هذا الطلب بعد الرفض. يساعد ذكر السبب إدارة المنصة على إرسال طلبات أنسب لك.</p>
       <label class="form-label" for="rr-sq-1049">سبب الرفض<span class="tz-req">*</span></label>
-      <select class="form-select" id="rr-sq-1049" required><option value="">اختر السبب</option><option>المنتجات خارج نشاطنا</option><option>منطقة التوريد خارج تغطيتنا</option><option>موعد التسليم غير مناسب</option><option>سبب آخر</option></select>
+      <select class="form-select" id="rr-sq-1049" required><option value="">اختر السبب</option><option>المنتجات خارج نشاطنا</option><option>منطقة التوريد خارج تغطيتنا</option><option>موعد التسليم غير مناسب</option><option value="other">سبب آخر</option></select><div class="tz-other-reason"><label class="form-label" for="rr-sq-1049-other">اكتب السبب<span class="tz-req">*</span></label><textarea class="form-control" id="rr-sq-1049-other" rows="2" placeholder="وضّح السبب باختصار" required></textarea></div>
     </div>
     <footer><a class="tz-btn tz-btn-danger-solid" href="sq-1049-rejected.html">أرسل الرفض</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
@@ -350,7 +358,7 @@
 <div class="tz-dialog" id="accept-sq-1055" role="dialog" aria-modal="true" aria-labelledby="accept-sq-1055-t">
   <div class="tz-dialog-box">
     <header><h2 class="tz-h2" id="accept-sq-1055-t">قبول الطلب SQ-1055؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-    <div class="tz-dialog-body">«مستلزمات كهربائية لمبنى إداري». بعد القبول يُفتح جدول التسعير (12 بندًا)، ويمكنك تعديل الأسعار خلال 24 ساعة من القبول.</div>
+    <div class="tz-dialog-body">«مستلزمات كهربائية لمبنى إداري». بعد القبول تبدأ تسعير البنود (12 بندًا)، ويمكنك تعديل الأسعار خلال 24 ساعة من القبول.</div>
     <footer><a class="tz-btn tz-btn-primary" href="sq-1055-boq.html">اقبل وابدأ التسعير</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
 </div>
@@ -360,7 +368,7 @@
     <div class="tz-dialog-body">
       <p>لن تتمكن من تسعير هذا الطلب بعد الرفض. يساعد ذكر السبب إدارة المنصة على إرسال طلبات أنسب لك.</p>
       <label class="form-label" for="rr-sq-1055">سبب الرفض<span class="tz-req">*</span></label>
-      <select class="form-select" id="rr-sq-1055" required><option value="">اختر السبب</option><option>المنتجات خارج نشاطنا</option><option>منطقة التوريد خارج تغطيتنا</option><option>موعد التسليم غير مناسب</option><option>سبب آخر</option></select>
+      <select class="form-select" id="rr-sq-1055" required><option value="">اختر السبب</option><option>المنتجات خارج نشاطنا</option><option>منطقة التوريد خارج تغطيتنا</option><option>موعد التسليم غير مناسب</option><option value="other">سبب آخر</option></select><div class="tz-other-reason"><label class="form-label" for="rr-sq-1055-other">اكتب السبب<span class="tz-req">*</span></label><textarea class="form-control" id="rr-sq-1055-other" rows="2" placeholder="وضّح السبب باختصار" required></textarea></div>
     </div>
     <footer><a class="tz-btn tz-btn-danger-solid" href="sq-1055-rejected.html">أرسل الرفض</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>

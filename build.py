@@ -42,7 +42,7 @@ NAV = [
                 "طلبات تسعير خاصة",
                 ("3", True),
             ),
-            ("tenders", "tenders.html", "bi-briefcase", "المناقصات", ("2", True)),
+            ("tenders", "tenders.html", "bi-briefcase", "المناقصات", ("3", True)),
         ],
     ),
     (
@@ -348,6 +348,54 @@ def help_widget(kind):
 </div>"""
 
 
+# Page guide videos: a «شاهد الشرح» link beside each main page's title opens a video dialog.
+# MARKETING/BACKEND: put the page's video in .tz-guide-frame (a <video> or an embed iframe) and remove .tz-guide-empty.
+GUIDE_PAGES = {
+    "index.html": "الرئيسية", "products.html": "منتجاتي", "product-add.html": "إضافة منتج",
+    "product-catalog.html": "كتالوج المنصة", "product-import.html": "استيراد المنتجات",
+    "requests.html": "الطلبات الواردة", "quotations.html": "طلبات تسعير خاصة", "tenders.html": "المناقصات",
+    "conversations.html": "المحادثات", "analytics.html": "التحليلات", "commission.html": "عمولة تسعير",
+    "profile.html": "ملف المنشأة", "settings.html": "الإعدادات", "support.html": "طلبات الدعم",
+}
+
+def add_guide(out_name, html):
+    page = GUIDE_PAGES.get(out_name)
+    if not page:
+        return html
+    btn = ('<a class="tz-guide-link" href="#guide-video" aria-label="شاهد فيديو يشرح صفحة {0}">'
+           '<i class="bi bi-play-circle-fill" aria-hidden="true"></i>فيديو توضيحي</a>').format(page)
+    dlg = f"""<div class="tz-dialog" id="guide-video" role="dialog" aria-modal="true" aria-labelledby="guide-video-t"><div class="tz-dialog-box is-wide tz-guide">
+  <header><div><h2 class="tz-h2" id="guide-video-t">كيف تستخدم صفحة «{page}»؟</h2><p class="tz-small tz-ink-2 mb-0">فيديو قصير يعرّفك بالصفحة ويريك خطوة بخطوة كيف تنجز مهامك فيها.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+    <!-- MARKETING/BACKEND: replace the placeholder below with the page video, e.g. a video element with controls, or an embed iframe -->
+    <div class="tz-guide-frame"><div class="tz-guide-empty"><i class="bi bi-play-circle" aria-hidden="true"></i><span>الفيديو قيد الإعداد</span></div></div>
+  </div>
+  <footer><a class="tz-btn tz-btn-secondary" href="user-guide.html"><i class="bi bi-book" aria-hidden="true"></i>دليل الاستخدام</a><a class="tz-btn tz-btn-primary" href="#">إغلاق</a></footer>
+</div></div>
+"""
+    m = html.find("<main")
+    h = html.find("</h1>", m)
+    if m != -1 and h != -1:
+        html = html[:h + 5] + btn + html[h + 5:]
+    return html.replace('<div class="tz-help">', dlg + '<div class="tz-help">', 1)
+
+OTHER_RE = __import__("re").compile(r'(<select\b[^>]*\bid="([^"]+)"[^>]*>)(.*?)</select>', __import__("re").S)
+
+def other_reason(html):
+    """Any reason list with «سبب آخر» gets a text field that shows when that option is chosen (CSS :has)."""
+    def sub(m):
+        open_tag, sid, opts = m.group(1), m.group(2), m.group(3)
+        if "<option>سبب آخر</option>" not in opts:
+            return m.group(0)
+        req = " required" if " required" in open_tag else ""
+        star = '<span class="tz-req">*</span>' if req else ""
+        opts = opts.replace("<option>سبب آخر</option>", '<option value="other">سبب آخر</option>')
+        field = (f'<div class="tz-other-reason"><label class="form-label" for="{sid}-other">اكتب السبب{star}</label>'
+                 f'<textarea class="form-control" id="{sid}-other" rows="2" placeholder="وضّح السبب باختصار"{req}></textarea></div>')
+        return f"{open_tag}{opts}</select>{field}"
+    return OTHER_RE.sub(sub, html)
+
+
 def render_nav(active):
     out = []
     for label, items in NAV:
@@ -445,7 +493,7 @@ def write_page(out_name, meta, body, dialogs, vars_=None):
             dialogs=fill(dialogs, vars_).strip(),
             help=help_widget("auth"),
         )
-        (DIST / out_name).write_text(html, encoding="utf-8")
+        (DIST / out_name).write_text(add_guide(out_name, other_reason(html)), encoding="utf-8")
         return
     body = states.apply(out_name, body)
     dialogs = states.actions(out_name, dialogs)
@@ -464,7 +512,7 @@ def write_page(out_name, meta, body, dialogs, vars_=None):
     )
     if "tz-odo" in html and "odometer.js" not in html:
         html = html.replace("</body>", '<script src="assets/js/odometer.js" defer></script>\n</body>', 1)
-    (DIST / out_name).write_text(html, encoding="utf-8")
+    (DIST / out_name).write_text(add_guide(out_name, other_reason(html)), encoding="utf-8")
 
 
 def main():

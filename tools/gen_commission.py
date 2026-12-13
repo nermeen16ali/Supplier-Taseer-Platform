@@ -182,7 +182,7 @@ def declare():
               <p class="tz-xs tz-muted mt-3">تُضاف إلى فاتورة ديسمبر، وإجماليها بعد هذا التصريح: <strong class="tz-num">{m((CUR_SALES+total)*RATE)} ر.س</strong>. لا تدفع الآن.</p>
               <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="decl-ok" required><label class="form-check-label tz-small" for="decl-ok">أقرّ بأن هذه المبيعات صحيحة وكاملة. قد تطابقها المنصة مع سجلات المحادثات.</label></div>
               <a class="tz-btn tz-btn-primary w-100" href="#decl-confirm"><i class="bi bi-send" aria-hidden="true"></i>أرسل التصريح</a>
-              <a class="tz-btn tz-btn-secondary w-100 mt-2" href="commission.html">إلغاء</a>
+              <a class="tz-btn tz-btn-secondary w-100 mt-2" href="commission.html"><i class="bi bi-x-lg" aria-hidden="true"></i>إلغاء</a>
             </div>
           </section>
         </aside>
@@ -246,7 +246,7 @@ def paid():
         </dl>
         <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
           <a class="tz-btn tz-btn-secondary" href="#"><i class="bi bi-download" aria-hidden="true"></i>تنزيل الإيصال</a>
-          <a class="tz-btn tz-btn-primary" href="commission.html">العودة إلى عمولة تسعير</a>
+          <a class="tz-btn tz-btn-primary" href="commission.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>العودة إلى عمولة تسعير</a>
         </div>
       </section>
 """

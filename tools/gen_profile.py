@@ -1,5 +1,7 @@
 """Generates the static profile pages into src/pages/ (run before build.py)."""
 from pathlib import Path
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from supplier_type import block as stype_block
 import sys as _sys; _sys.path.insert(0, str(Path(__file__).parent)); from stats import ledger
 OUT = Path(__file__).resolve().parent.parent / "src" / "pages"
 
@@ -116,6 +118,7 @@ def page_complete():
       <div class="row g-4">
         <div class="col-xl-8">
 {card("معلومات المنشأة", "bi-building", '                <dl class="tz-pdl">' + chr(10) + dl([("اسم المنشأة", "مؤسسة الرواد للتوريد"), ("النشاط الرئيسي", "مواد البناء والكهرباء"), ("رقم السجل التجاري", '<span dir="ltr">1010458721</span>'), ("المنطقة / المدينة", "منطقة الرياض · الرياض"), ("العنوان", "حي السلي، طريق الخرج، مبنى 12")]) + chr(10) + "                </dl>", "profile-step-1.html")}
+{card("نوع المورد والمحتوى المحلي", "bi-patch-check", '                <dl class="tz-pdl">' + chr(10) + dl([("نوع المورد", "موزع أو وكيل"), ("منتجات وطنية بشهادة محتوى محلي", "نعم"), ("المصانع التي تمثّلها", '<span class="tz-chip tz-chip-ok">مصنع الشرق للوحات الكهربائية</span> <span class="tz-chip tz-chip-ok">الخليج للصناعات الكهربائية</span>'), ("خطاب الوكالة أو التفويض", '<span class="tz-muted">لم يُرفق بعد · اختياري</span>')]) + chr(10) + "                </dl>", "profile-step-1.html")}
 {card("نبذة عن المنشأة", "bi-card-text", '                <p class="mb-0 tz-prose">نورّد الكابلات ولوحات التوزيع والإنارة ومستلزمات التمديدات الكهربائية للمشاريع السكنية والتجارية في الرياض والمنطقة الوسطى منذ 2018، مع توصيل للموقع وتركيب عند الطلب. نعمل مع أكثر من 40 مقاولًا ومطورًا عقاريًا.</p>', "profile-step-1.html")}
 {card("معلومات التواصل", "bi-telephone", '                <dl class="tz-pdl">' + chr(10) + dl([("المسؤول", "نرمين علي · مديرة المبيعات"), ("الجوال", '<span dir="ltr">+966 55 214 8830</span> ' + C("ok", "موثّق")), ("البريد الإلكتروني", '<span dir="ltr">sales@alrowad.sa</span> ' + C("ok", "موثّق")), ("الموقع الإلكتروني", '<span dir="ltr">alrowad.sa</span>'), ("وسيلة التواصل المفضلة", "واتساب"), ("ساعات العمل", "الأحد – الخميس · 8:00ص – 5:00م")]) + chr(10) + "                </dl>", "profile-step-2.html",
      '<i class="bi bi-eye-slash" aria-hidden="true"></i> لا تظهر للعملاء إلا في المرحلة الثالثة من المحادثة «إتاحة معلومات التواصل».')}
@@ -274,7 +277,10 @@ def step1():
         f(lbl("c-det", "العنوان التفصيلي"), '<input class="form-control" id="c-det" value="حي السلي، طريق الخرج، مبنى 12" required>', "col-12"),
         f(lbl("c-desc", "وصف نشاط المنشأة"), '<textarea class="form-control" id="c-desc" rows="4" maxlength="500" required>نورّد الكابلات ولوحات التوزيع والإنارة ومستلزمات التمديدات الكهربائية للمشاريع السكنية والتجارية في الرياض والمنطقة الوسطى منذ 2018، مع توصيل للموقع وتركيب عند الطلب.</textarea>', "col-12",
           hint='<span class="d-flex justify-content-between"><span>اذكر ما تورّده، ولمن، وأين. يظهر للعملاء في ملفك.</span><span class="tz-num">168 / 500</span></span>'),
-    ]) + "\n              </div>"
+    ]) + "\n              </div>" + """
+              <h3 class="tz-h3 mt-4 mb-1">نوع المورد والمحتوى المحلي</h3>
+              <p class="tz-small tz-muted mb-3">بيانات الشهادة اختيارية ولا تؤخر توثيق حسابك، ويمكنك تحديثها في أي وقت.</p>
+""" + stype_block("c-", "dist", "yes", ("مصنع الشرق للوحات الكهربائية", "الخليج للصناعات الكهربائية"))
     side = tip("لماذا نطلب هذه البيانات؟", '<p class="tz-small tz-ink-2 mb-0">نطابق الاسم ورقم السجل مع وزارة التجارة عند التوثيق. تأكد أن الاسم مطابق للسجل تمامًا لتجنّب رفض الطلب.</p>', "bi-info-circle") + "\n" + HELP
     return wizard(1, "معلومات المنشأة", "البيانات الأساسية التي تعرّف العملاء بمنشأتك.", "bi-building", form,
                   bar(1, "التالي: معلومات التواصل", "profile-step-2.html", "الحقول المطلوبة: <strong>9 من 9 مكتملة</strong>"), side)

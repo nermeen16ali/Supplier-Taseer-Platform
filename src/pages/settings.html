@@ -202,18 +202,17 @@
 
         <div class="tz-rtabs-panel tz-p3">
           <section class="tz-form-section">
-            <div class="tz-sec-status is-warn" role="status">
-              <span class="tz-sec-shield" aria-hidden="true"><i class="bi bi-shield-exclamation"></i></span>
+            <div class="tz-sec-status is-ok" role="status">
+              <span class="tz-sec-shield" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
               <div>
-                <h2 class="tz-h2">حسابك محمي جزئيًا</h2>
-                <p>كلمة مرورك قوية، لكن المصادقة الثنائية غير مفعّلة. فعّلها حتى لا يدخل أحد إلى حسابك بكلمة المرور وحدها.</p>
+                <h2 class="tz-h2">حسابك محمي</h2>
+                <p>كلمة مرورك قوية، وبريدك وجوالك مؤكَّدان لاسترداد الحساب عند الحاجة.</p>
                 <ul class="tz-sec-checks">
                   <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>كلمة مرور قوية</li>
                   <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>البريد والجوال مؤكَّدان</li>
-                  <li class="is-todo"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>المصادقة الثنائية غير مفعّلة</li>
+                  <li class="is-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>لا أجهزة غير معروفة</li>
                 </ul>
               </div>
-              <a class="tz-btn tz-btn-primary" href="#two-factor"><i class="bi bi-shield-check" aria-hidden="true"></i>فعّل المصادقة الثنائية</a>
             </div>
           </section>
 
@@ -225,12 +224,6 @@
                 <div class="tz-sec-what"><b>كلمة المرور</b><small>آخر تغيير في 12 يوليو 2026</small></div>
                 <span class="tz-chip tz-chip-ok">قوية</span>
                 <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#change-password">غيّر كلمة المرور</a>
-              </li>
-              <li>
-                <span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-phone"></i></span>
-                <div class="tz-sec-what"><b>المصادقة الثنائية</b><small>رمز من جوالك عند الدخول من جهاز جديد.</small></div>
-                <span class="tz-chip tz-chip-bad">غير مفعّلة</span>
-                <a class="tz-btn tz-btn-secondary tz-btn-sm" href="#two-factor">فعّل</a>
               </li>
               <li>
                 <span class="tz-dev-ic" aria-hidden="true"><i class="bi bi-envelope"></i></span>
@@ -402,16 +395,6 @@
   <header><h2 class="tz-h2" id="ci-t">إلغاء دعوة محمد علي؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
   <div class="tz-dialog-body">لن يعمل الرابط المرسل إلى <span dir="ltr">mohammed@company.com</span>. يمكنك دعوته من جديد في أي وقت.</div>
   <footer><a class="tz-btn tz-btn-danger-solid" href="#">ألغِ الدعوة</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>
-<div class="tz-dialog" id="two-factor" role="dialog" aria-modal="true" aria-labelledby="tf-t"><div class="tz-dialog-box">
-  <header><h2 class="tz-h2" id="tf-t">تفعيل المصادقة الثنائية</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
-  <div class="tz-dialog-body">
-    <p>اختر طريقة استلام رمز التحقق عند الدخول من جهاز جديد:</p>
-    <fieldset class="tz-perms is-stack"><legend class="visually-hidden">طريقة التحقق</legend>
-      <label class="tz-perm" for="tf1"><input class="form-check-input" type="radio" name="tf" id="tf1" checked><span><b>رسالة نصية (SMS)</b><small>إلى الجوال المسجّل <span dir="ltr">+966 5X XXX XX12</span></small></span></label>
-      <label class="tz-perm" for="tf2"><input class="form-check-input" type="radio" name="tf" id="tf2"><span><b>تطبيق المصادقة</b><small>مثل Google Authenticator أو Microsoft Authenticator</small></span></label>
-    </fieldset>
-  </div>
-  <footer><a class="tz-btn tz-btn-primary" href="#">متابعة</a><a class="tz-btn tz-btn-secondary" href="#">إلغاء</a></footer></div></div>
 <div class="tz-dialog" id="signout-one" role="dialog" aria-modal="true" aria-labelledby="so1-t"><div class="tz-dialog-box">
   <header><h2 class="tz-h2" id="so1-t">تسجيل الخروج من هذا الجهاز؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
   <div class="tz-dialog-body">سينتهي الدخول على جوال iPhone (Safari)، وسيُطلب إدخال كلمة المرور من جديد على ذلك الجهاز.</div>

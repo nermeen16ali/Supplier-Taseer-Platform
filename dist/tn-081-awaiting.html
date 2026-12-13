@@ -31,7 +31,7 @@
       <div class="tz-nav-group">
         <span class="tz-nav-label">الفرص المسندة من المنصة</span>
         <a href="quotations.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
-        <a href="tenders.html" class="is-active" aria-current="page"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="tenders.html" class="is-active" aria-current="page"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">3</span></a>
       </div>
       <div class="tz-nav-group">
         <span class="tz-nav-label">الكتالوج والأداء</span>
@@ -99,7 +99,7 @@
 
     <main id="main" class="tz-content">
       <a class="tz-btn tz-btn-secondary tz-back" href="tenders.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>العودة إلى المناقصات</a>
-<nav class="tz-demo-bar" aria-label="حالات النموذج"><strong><i class="bi bi-diagram-3" aria-hidden="true"></i> حالات هذه المناقصة في النموذج:</strong><a href="tn-081-awaiting.html" class="is-on" aria-current="page">بانتظار القرار</a><a href="tn-081-docs.html">1. المستندات</a><a href="tn-081-technical.html">2. العرض الفني</a><a href="tn-081-financial.html">3. العرض المالي (ناقص)</a><a href="tn-081-financial-ready.html">3. العرض المالي (مكتمل)</a><a href="tn-081-review.html">4. المراجعة</a><a href="tn-081-submitted.html">تم التقديم</a><a href="tn-081-awarded.html">تمت الترسية</a><a href="tn-081-lost.html">لم تتم الترسية</a><a href="tn-081-declined.html">اعتذرت</a></nav>
+<nav class="tz-demo-bar" aria-label="حالات النموذج"><strong><i class="bi bi-diagram-3" aria-hidden="true"></i> حالات هذه المناقصة في النموذج:</strong><a href="tn-081-awaiting.html" class="is-on" aria-current="page">بانتظار القرار</a><a href="tn-081-docs.html">1. المستندات</a><a href="tn-081-technical.html">2. العرض الفني</a><a href="tn-081-financial.html">3. العرض المالي (ناقص)</a><a href="tn-081-financial-ready.html">3. العرض المالي (مكتمل)</a><a href="tn-081-review.html">4. المراجعة</a><a href="tn-081-sent.html">تم التقديم — قبل فتح العروض</a><a href="tn-081-submitted.html">قيد التقييم</a><a href="tn-081-awarded.html">تمت الترسية</a><a href="tn-081-lost.html">لم تتم الترسية</a><a href="tn-081-declined.html">اعتذرت</a><a href="tn-081-withdrawn.html">انسحبت</a></nav>
 
       <div class="tz-tn-head">
         <div>
@@ -128,11 +128,11 @@
             </div>
           </section>
           <section class="tz-panel mb-4">
-            <div class="tz-panel-head"><div><h2 class="tz-h2">مستندات المناقصة</h2><p>اطّلع على كراسة الشروط قبل القرار.</p></div></div>
+            <div class="tz-panel-head"><div><h2 class="tz-h2">مستندات المناقصة</h2><p>اطّلع على كراسة الشروط وجدول الكميات قبل قرارك.</p></div></div>
             <div class="tz-panel-body">
               <ul class="tz-docs">
                 <li><span class="tz-docicon"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></span><div><b>كراسة الشروط والمواصفات</b><small>PDF · 2.4 ميجابايت</small></div><span class="tz-docact"><a class="tz-act" href="#" aria-label="تنزيل كراسة الشروط"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
-                <li><span class="tz-docicon is-xls"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i></span><div><b>جدول الكميات</b><small>XLSX · 12 بندًا</small></div><span class="tz-docact"><a class="tz-act" href="#" aria-label="تنزيل جدول الكميات"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
+                <li><span class="tz-docicon is-xls"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i></span><div><b>جدول الكميات</b><small>XLSX · 12 بندًا</small></div><span class="tz-docact"><a class="tz-act" href="#boq-items" aria-label="عرض بنود جدول الكميات"><i class="bi bi-eye" aria-hidden="true"></i></a><a class="tz-act" href="#" aria-label="تنزيل جدول الكميات"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
                 <li><span class="tz-docicon is-img"><i class="bi bi-file-earmark-image" aria-hidden="true"></i></span><div><b>المخططات الكهربائية</b><small>PDF · 8.1 ميجابايت</small></div><span class="tz-docact"><a class="tz-act" href="#" aria-label="تنزيل المخططات"><i class="bi bi-download" aria-hidden="true"></i></a></span></li>
               </ul>
             </div>
@@ -286,7 +286,12 @@
 <div class="tz-dialog" id="decline" role="dialog" aria-modal="true" aria-labelledby="decline-t"><div class="tz-dialog-box">
   <header><h2 class="tz-h2" id="decline-t">الاعتذار عن المناقصة TN-081؟</h2><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
   <div class="tz-dialog-body"><p>لن تتمكن من تقديم عرض بعد الاعتذار.</p><label class="form-label" for="dc-r">سبب الاعتذار<span class="tz-req">*</span></label>
-  <select class="form-select" id="dc-r" required><option value="">اختر السبب</option><option>البنود خارج نشاطنا</option><option>المدة غير كافية</option><option>الكميات أكبر من قدرتنا الحالية</option><option>منطقة التوريد خارج تغطيتنا</option><option>سبب آخر</option></select></div>
+  <select class="form-select" id="dc-r" required><option value="">اختر السبب</option><option>البنود خارج نشاطنا</option><option>المدة غير كافية</option><option>الكميات أكبر من قدرتنا الحالية</option><option>منطقة التوريد خارج تغطيتنا</option><option value="other">سبب آخر</option></select><div class="tz-other-reason"><label class="form-label" for="dc-r-other">اكتب السبب<span class="tz-req">*</span></label><textarea class="form-control" id="dc-r-other" rows="2" placeholder="وضّح السبب باختصار" required></textarea></div></div>
   <footer><a class="tz-btn tz-btn-danger-solid" href="tn-081-declined.html">أرسل الاعتذار</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer></div></div>
+<div class="tz-dialog" id="boq-items" role="dialog" aria-modal="true" aria-labelledby="boq-items-t"><div class="tz-dialog-box is-form is-wide tz-boq-view">
+  <header><div><h2 class="tz-h2" id="boq-items-t">جدول الكميات — TN-081</h2><p class="tz-small tz-ink-2 mb-0">البنود والكميات المطلوبة · للاطلاع فقط</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body"><div class="tz-table-wrap"><table class="tz-table tz-boq-ro"><thead><tr><th>#</th><th>القطاع</th><th>اسم المنتج</th><th>وصف المنتج</th><th>وحدة القياس</th><th class="is-num">الكمية</th></tr></thead><tbody><tr><td class="tz-num">1</td><td>كهرباء</td><td class="fw-medium">كابل نحاس 4×16 مم XLPE</td><td class="tz-boq-desc">وطني · عزل XLPE، مطابق IEC 60502-1</td><td>متر</td><td class="is-num">1,200</td></tr><tr><td class="tz-num">2</td><td>كهرباء</td><td class="fw-medium">كابل نحاس 4×25 مم XLPE</td><td class="tz-boq-desc">وطني · نفس مواصفات البند 1</td><td>متر</td><td class="is-num">400</td></tr><tr><td class="tz-num">3</td><td>كهرباء</td><td class="fw-medium">كابل 3×2.5 مم</td><td class="tz-boq-desc">وطني · لفة 100 م</td><td>لفة</td><td class="is-num">30</td></tr><tr><td class="tz-num">4</td><td>كهرباء</td><td class="fw-medium">لوحة توزيع رئيسية 24 خط</td><td class="tz-boq-desc">إيطالي · IP65، ثلاثية الطور</td><td>قطعة</td><td class="is-num">6</td></tr><tr><td class="tz-num">5</td><td>كهرباء</td><td class="fw-medium">لوحة توزيع فرعية 12 خط</td><td class="tz-boq-desc">إيطالي · IP65</td><td>قطعة</td><td class="is-num">18</td></tr><tr><td class="tz-num">6</td><td>كهرباء</td><td class="fw-medium">قاطع تفاضلي 40 أمبير</td><td class="tz-boq-desc">صيني · حساسية 30 ملي أمبير</td><td>قطعة</td><td class="is-num">40</td></tr><tr><td class="tz-num">7</td><td>كهرباء</td><td class="fw-medium">كشاف LED صناعي 150 واط</td><td class="tz-boq-desc">صيني · ضمان سنتان</td><td>قطعة</td><td class="is-num">85</td></tr><tr><td class="tz-num">8</td><td>كهرباء</td><td class="fw-medium">مفتاح إنارة مزدوج 16 أمبير</td><td class="tz-boq-desc">وطني · علبة 20 قطعة</td><td>علبة</td><td class="is-num">60</td></tr><tr><td class="tz-num">9</td><td>كهرباء</td><td class="fw-medium">مقبس أرضي 13 أمبير</td><td class="tz-boq-desc">وطني · علبة 10 قطع</td><td>علبة</td><td class="is-num">50</td></tr><tr><td class="tz-num">10</td><td>كهرباء</td><td class="fw-medium">أنبوب تمديدات PVC 25 مم</td><td class="tz-boq-desc">وطني · طول 3 م</td><td>حبة</td><td class="is-num">900</td></tr><tr><td class="tz-num">11</td><td>كهرباء</td><td class="fw-medium">علبة تجميع 10×10 سم</td><td class="tz-boq-desc">صيني</td><td>حبة</td><td class="is-num">320</td></tr><tr><td class="tz-num">12</td><td>كهرباء</td><td class="fw-medium">حامل كابلات مجلفن 300 مم</td><td class="tz-boq-desc">وطني · مع ملحقات التثبيت</td><td>متر</td><td class="is-num">240</td></tr></tbody></table></div></div>
+  <footer><a class="tz-btn tz-btn-secondary" href="#"><i class="bi bi-download" aria-hidden="true"></i>تنزيل نسخة</a><a class="tz-btn tz-btn-primary" href="#">إغلاق</a></footer>
+</div></div>
 </body>
 </html>

@@ -69,6 +69,42 @@
           <label class="form-label" for="cr">رقم السجل التجاري</label>
           <div class="tz-ifield"><i class="bi bi-patch-check-fill" aria-hidden="true"></i><input class="form-control" id="cr" name="cr" type="text" placeholder="رقم السجل التجاري" autocomplete="off" inputmode="numeric" maxlength="10" required></div>
         </div>
+        <!-- Supplier type + local content (tools/supplier_type.py). Certificate fields are optional and never block activation. -->
+        <div class="tz-auth-sep"><span>معلومات المورد</span></div>
+        <div class="tz-stype">
+  <fieldset class="mb-3">
+    <legend class="form-label">نوع المورد<span class="tz-req">*</span></legend>
+    <div class="tz-choice2">
+      <label class="tz-perm" for="r-st-fac"><input class="form-check-input" type="radio" name="r-type" id="r-st-fac" required><span><b><i class="bi bi-building-gear" aria-hidden="true"></i> مصنع</b><small>تصنّع المنتجات التي تبيعها</small></span></label>
+      <label class="tz-perm" for="r-st-dist"><input class="form-check-input" type="radio" name="r-type" id="r-st-dist" required><span><b><i class="bi bi-truck" aria-hidden="true"></i> موزع أو وكيل</b><small>تورّد منتجات مصانع أخرى</small></span></label>
+    </div>
+  </fieldset>
+  <fieldset class="mb-3">
+    <legend class="form-label">هل عندك منتجات وطنية بشهادة محتوى محلي؟<span class="tz-req">*</span></legend>
+    <div class="tz-choice2 is-inline">
+      <label class="tz-perm" for="r-lc-yes"><input class="form-check-input" type="radio" name="r-lc" id="r-lc-yes" required><span><b><i class="bi bi-patch-check" aria-hidden="true"></i> نعم</b></span></label>
+      <label class="tz-perm" for="r-lc-no"><input class="form-check-input" type="radio" name="r-lc" id="r-lc-no" required><span><b><i class="bi bi-dash-circle" aria-hidden="true"></i> لا</b></span></label>
+    </div>
+  </fieldset>
+  <div class="tz-lc-box">
+    <p class="tz-lc-note"><i class="bi bi-clock-history" aria-hidden="true"></i><span><b>اختياري الآن.</b> عبّئها الآن أو لاحقًا من «ملف المنشأة»، ولا تؤخر تفعيل حسابك.</span></p>
+    <p class="tz-lc-pick"><i class="bi bi-arrow-up" aria-hidden="true"></i>اختر نوع المورد أولًا لنعرض لك الحقول المناسبة.</p>
+    <div class="tz-lc-fac">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="r-lc-num">رقم شهادة المحتوى المحلي<span class="tz-opt">اختياري</span></label><input class="form-control tz-ltr" id="r-lc-num" dir="ltr" placeholder="مثال: LC-2026-01458"></div>
+        <div class="col-md-6"><label class="form-label" for="r-lc-exp">تاريخ انتهاء الشهادة<span class="tz-opt">اختياري</span></label><input class="form-control tz-ltr" id="r-lc-exp" type="text" inputmode="numeric" dir="ltr" placeholder="مثال: 31/12/2027"></div>
+        <div class="col-md-6"><label class="form-label" for="r-lc-pct">نسبة المحتوى المحلي<span class="tz-opt">اختياري</span></label><div class="input-group tz-suffix"><input class="form-control tz-ltr" id="r-lc-pct" type="number" min="0" max="100" dir="ltr" placeholder="0"><span class="input-group-text">٪</span></div></div>
+        <div class="col-md-6"><span class="form-label d-block">ملف الشهادة (PDF)<span class="tz-opt">اختياري</span></span><label class="tz-comp-file" for="r-lc-file"><i class="bi bi-paperclip" aria-hidden="true"></i>أرفق الشهادة<input class="visually-hidden" type="file" id="r-lc-file" accept=".pdf"></label></div>
+      </div>
+    </div>
+    <div class="tz-lc-dist">
+      <label class="form-label" for="r-lc-fac">المصانع التي تمثّلها<span class="tz-opt">اختياري</span></label>
+      <div class="tz-fac-add"><select class="form-select" id="r-lc-fac"><option value="">ابحث عن مصنع وطني مسجّل في منصة المحتوى المحلي</option><option>مصنع الشرق للوحات الكهربائية</option><option>الخليج للصناعات الكهربائية</option><option>مصنع الرياض للكابلات</option><option>الوطنية لأنظمة الإنارة</option></select><button class="tz-btn tz-btn-secondary" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i>أضف</button></div>
+      
+      <div class="mt-3"><span class="form-label d-block">خطاب الوكالة أو التفويض (PDF)<span class="tz-opt">اختياري</span></span><label class="tz-comp-file" for="r-lc-auth"><i class="bi bi-paperclip" aria-hidden="true"></i>أرفق الخطاب<input class="visually-hidden" type="file" id="r-lc-auth" accept=".pdf"></label></div>
+    </div>
+  </div>
+</div>
         <div class="form-check mb-2 tz-small"><input class="form-check-input" type="checkbox" id="terms" name="terms" checked required><label class="form-check-label" for="terms">أوافق على <a class="tz-auth-link" href="#">سياسة الخصوصية</a> و<a class="tz-auth-link" href="#">الشروط والأحكام</a></label></div>
         <div class="form-check mb-4 tz-small"><input class="form-check-input" type="checkbox" id="news" name="newsletter" checked><label class="form-check-label" for="news">أريد استلام العروض والتحديثات عبر البريد الإلكتروني</label></div>
         <button class="tz-btn tz-btn-primary tz-auth-submit" type="submit"><i class="bi bi-person-plus" aria-hidden="true"></i>إنشاء حساب</button>

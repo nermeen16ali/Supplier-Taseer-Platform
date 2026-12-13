@@ -2550,3 +2550,317 @@ main:has(#pay-pending:target) .tz-pay-note.is-pending, main:has(#pay-failed:targ
 
 /* declare-sale card inside the conversation aside: spaced off the panel edges */
 .tz-chat-aside section.tz-declare-card { margin: .9rem !important; align-self: start; border: 1px solid var(--tz-primary-100); border-radius: 12px; }
+
+/* 57. Opportunity card grid (tenders: بانتظار قرارك / قيد إعداد العرض) */
+.tz-rq2-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; padding: 1.25rem; }
+.tz-list-note:has(+ .tz-rq2-grid) { border-bottom: 0; padding-bottom: 0; }
+.tz-list-note + .tz-rq2-grid { padding-top: .85rem; }
+@media (max-width: 575.98px) { .tz-rq2-grid { padding: 1rem; } }
+@media (max-width: 1199.98px) { .tz-rq2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767.98px)  { .tz-rq2-grid { grid-template-columns: 1fr; } }
+
+/* 58. «سبب آخر»: free-text reason shown only while that option is selected */
+.tz-other-reason { display: none; margin-top: .75rem; }
+:has(> select option[value="other"]:checked) > .tz-other-reason { display: block; }
+:has(> select option[value="other"]:checked) > .tz-other-hide { display: none; }
+
+/* 59. Spec compliance: details for «بديل مكافئ» / «غير مطابق» open under the item */
+.tz-compliance .tz-comp-detail { display: none; }
+.tz-compliance .tz-comp-row:has(option[value="eq"]:checked) + .tz-comp-detail,
+.tz-compliance .tz-comp-row:has(option[value="no"]:checked) + .tz-comp-detail { display: table-row; }
+.tz-compliance .tz-comp-row:has(option[value="eq"]:checked) > td,
+.tz-compliance .tz-comp-row:has(option[value="no"]:checked) > td { border-bottom: 0; }
+.tz-compliance .tz-comp-detail > td { padding: 0 1rem 1rem; background: transparent; }
+.tz-compliance .tz-comp-detail > td > div { padding: .9rem 1rem 1rem; border-radius: 10px; background: var(--tz-primary-50); border: 1px solid var(--tz-primary-100); }
+.tz-compliance .tz-comp-eq, .tz-compliance .tz-comp-no { display: none; }
+.tz-compliance .tz-comp-row:has(option[value="eq"]:checked) + .tz-comp-detail .tz-comp-eq { display: block; }
+.tz-compliance .tz-comp-row:has(option[value="no"]:checked) + .tz-comp-detail .tz-comp-no { display: block; background: var(--tz-warning-soft); border-color: var(--tz-warning-line); }
+.tz-comp-hint { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .75rem; font-size: .84rem; color: var(--tz-ink-2, var(--tz-muted)); line-height: 1.6; }
+.tz-comp-hint .bi { color: var(--tz-primary); margin-top: .2rem; flex: 0 0 auto; }
+.tz-comp-hint.is-warn .bi { color: var(--tz-warning-fg); }
+.tz-comp-file { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; border: 1px dashed var(--tz-primary-100); border-radius: 8px; background: #fff; cursor: pointer; font-size: .85rem; color: var(--tz-muted); margin: 0; }
+.tz-comp-file:hover { border-color: var(--tz-primary); color: var(--tz-primary); }
+.tz-comp-file b { color: var(--tz-ink); font-weight: 600; }
+.tz-comp-file .bi { color: var(--tz-primary); }
+.tz-compliance .tz-comp-detail .form-label { font-size: .82rem; }
+@media (max-width: 767.98px) {
+  .tz-compliance { overflow: visible; }
+  .tz-compliance table, .tz-compliance tbody, .tz-compliance tr, .tz-compliance td { display: block; width: 100%; }
+  .tz-compliance thead { display: none; }
+  .tz-compliance .tz-comp-row { padding: .85rem 1rem .9rem; border-bottom: 1px solid var(--tz-line); }
+  .tz-compliance .tz-comp-row > td { border: 0 !important; padding: 0; }
+  .tz-compliance .tz-comp-row > td:first-child { font-weight: 600; color: var(--tz-ink); }
+  .tz-compliance .tz-comp-row > td:nth-child(2) { font-size: .82rem; color: var(--tz-muted); margin: .15rem 0 .6rem; }
+  .tz-compliance .tz-comp-row > td:nth-child(2)::before { content: "المواصفة المطلوبة: "; }
+  .tz-compliance select { min-width: 0; width: 100%; }
+  .tz-compliance .tz-comp-row:has(option[value="eq"]:checked), .tz-compliance .tz-comp-row:has(option[value="no"]:checked) { border-bottom: 0; }
+  .tz-compliance .tz-comp-row:has(option[value="eq"]:checked) + .tz-comp-detail,
+  .tz-compliance .tz-comp-row:has(option[value="no"]:checked) + .tz-comp-detail { display: block; border-bottom: 1px solid var(--tz-line); }
+  .tz-compliance .tz-comp-detail > td { padding: 0 1rem 1rem; }
+}
+
+/* 60. BOQ availability: locked file before acceptance, read-only priced BOQ after submitting */
+.tz-docs li.is-locked { opacity: .85; }
+.tz-docs li.is-locked .tz-docicon { background: var(--tz-surface-2, #eef2f1); color: var(--tz-muted); }
+.tz-boq-view .tz-table th, .tz-boq-view .tz-table td { white-space: nowrap; }
+.tz-boq-view .tz-table td:nth-child(2) { white-space: normal; min-width: 220px; }
+.tz-boq-view tfoot th { background: var(--tz-primary-50); color: var(--tz-ink); font-weight: 600; }
+.tz-boq-view tfoot .tz-num { color: var(--tz-primary); font-weight: 700; }
+.tz-boq-view header p { margin-top: .15rem; }
+
+/* 61. Analytics › أداء المنتجات: demand + rank summary instead of rank squares */
+.tz-pp-strong { display: block; font-weight: 600; color: var(--tz-ink); }
+.tz-pp-rank { display: inline-block; min-width: 2.6rem; padding: .1rem .55rem; border-radius: 8px; font-weight: 700; font-size: 1rem; text-align: center; font-variant-numeric: tabular-nums; }
+.tz-pp-rank.is-good { background: var(--tz-success-soft); color: var(--tz-success-fg); }
+.tz-pp-rank.is-mid  { background: var(--tz-primary-50); color: var(--tz-primary); }
+.tz-pp-rank.is-low  { background: var(--tz-warning-soft); color: var(--tz-warning-fg); }
+.tz-pp-rank + .tz-row-sub { margin-top: .25rem; }
+.tz-pp-top { display: flex; align-items: center; gap: .6rem; min-width: 150px; }
+.tz-pp-top .tz-bar-track { flex: 1; height: 6px; }
+.tz-pp-top-v { font-size: .84rem; color: var(--tz-ink-2, var(--tz-muted)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tz-chip .bi { margin-inline-end: .25rem; font-size: .8em; }
+.tz-chip.is-trend::before { display: none; }
+/* 61b. simplified: rank + inline trend, demand under the product name */
+.tz-pp-trend { display: inline-flex; align-items: center; gap: .1rem; margin-inline-start: .5rem; font-size: .8rem; font-weight: 500; }
+.tz-pp-trend .bi { font-size: 1.15em; line-height: 1; }
+.tz-pp-trend.is-up { color: var(--tz-success-fg); }
+.tz-pp-trend.is-down { color: var(--tz-danger-fg); }
+.tz-pp-trend.is-flat { color: var(--tz-muted); }
+.tz-pp-top { max-width: 260px; }
+.tz-pp-rankcell { display: inline-flex; align-items: center; }
+@media (max-width: 767.98px) {
+  .tz-pp-table td.tz-td-acts { display: none; }
+  .tz-pp-table .tz-pp-top { min-width: 0; width: 55%; }
+}
+
+/* 62. Analytics › أداء المنتجات as cards */
+.tz-ppc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.tz-ppc { display: flex; flex-direction: column; gap: .6rem; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--tz-line); border-radius: 12px; background: #fff; color: var(--tz-ink); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.tz-ppc:hover, .tz-ppc:focus-visible { text-decoration: none; color: var(--tz-ink); border-color: var(--tz-primary-100); background: var(--tz-primary-50); box-shadow: 0 2px 10px rgba(10,74,79,.07); }
+.tz-ppc:focus-visible { outline: 2px solid var(--tz-primary); outline-offset: 2px; }
+.tz-ppc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.tz-ppc-head h3 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.tz-ppc-head > .bi { color: var(--tz-muted); margin-top: .25rem; transition: transform .15s ease, color .15s ease; }
+.tz-ppc:hover .tz-ppc-head > .bi { color: var(--tz-primary); transform: translateX(-3px); }
+.tz-ppc-demand { display: flex; align-items: center; gap: .4rem; margin: 0; font-size: .82rem; color: var(--tz-muted); }
+.tz-ppc-stats { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; margin-top: .35rem; padding-top: .85rem; border-top: 1px solid var(--tz-line); }
+.tz-ppc-stats small { display: block; font-size: .75rem; color: var(--tz-muted); margin-bottom: .35rem; }
+.tz-ppc-rank { display: flex; align-items: center; gap: .1rem; }
+.tz-ppc-rank .tz-pp-rank { font-size: 1.15rem; }
+.tz-ppc-meter { display: flex; align-items: center; gap: .6rem; height: 32px; }
+.tz-ppc-meter > span { display: flex; gap: 3px; flex: 1; }
+.tz-ppc-meter > span i { flex: 1; height: 10px; border-radius: 3px; background: var(--tz-primary-100); opacity: .55; }
+.tz-ppc-meter > span i.on { background: var(--tz-primary); opacity: 1; }
+.tz-ppc-meter > b { font-size: 1rem; font-weight: 700; color: var(--tz-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tz-ppc-meter > b em { font-style: normal; font-weight: 500; font-size: .8rem; color: var(--tz-muted); }
+
+/* 63. Analytics › أداء المنتجات: scalable list (filter by price strength, search, sort, pages) */
+.tz-pl-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1rem; flex-wrap: wrap; padding: .9rem 1.25rem; border-bottom: 1px solid var(--tz-line-soft, var(--tz-line)); }
+.tz-pl-filter { display: flex; gap: .4rem; flex-wrap: wrap; }
+.tz-pl-filter input { position: absolute; opacity: 0; pointer-events: none; }
+.tz-pl-filter label { display: inline-flex; align-items: center; gap: .4rem; margin: 0; padding: .35rem .8rem; border: 1px solid var(--tz-line); border-radius: 999px; font-size: .84rem; color: var(--tz-ink-2, var(--tz-ink)); cursor: pointer; background: #fff; transition: background-color .15s, border-color .15s, color .15s; }
+.tz-pl-filter label:hover { border-color: var(--tz-primary-100); background: var(--tz-primary-50); }
+.tz-pl-filter label span { font-size: .75rem; color: var(--tz-muted); font-variant-numeric: tabular-nums; }
+.tz-pl-filter input:checked + label { background: var(--tz-primary); border-color: var(--tz-primary); color: #fff; }
+.tz-pl-filter input:checked + label span { color: rgba(255,255,255,.8); }
+.tz-pl-filter input:focus-visible + label { outline: 2px solid var(--tz-primary); outline-offset: 2px; }
+.tz-pl-filter i.d, .tz-pl-level::before { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+.tz-pl-filter i.d.is-good, .tz-pl-level.is-good::before { background: var(--tz-success-fg); }
+.tz-pl-filter i.d.is-mid, .tz-pl-level.is-mid::before { background: var(--tz-primary); }
+.tz-pl-filter i.d.is-low, .tz-pl-level.is-low::before { background: var(--tz-warning-fg); }
+.tz-pl-filter input:checked + label i.d { box-shadow: 0 0 0 2px #fff; }
+.tz-pl-tools { display: flex; gap: .5rem; align-items: center; }
+.tz-pl-tools .form-select { width: auto; min-width: 150px; }
+.tz-pl-search { position: relative; }
+.tz-pl-search .bi { position: absolute; inset-inline-start: .7rem; top: 50%; transform: translateY(-50%); color: var(--tz-muted); font-size: .85rem; }
+.tz-pl-search input { height: 34px; width: 200px; padding: 0 2rem 0 .75rem; padding-inline-start: 2rem; border: 1px solid var(--tz-line); border-radius: var(--tz-r-control, 8px); background: var(--tz-paper, #f3f5f5); font-size: .85rem; }
+.tz-pl-search input:focus { outline: 0; border-color: var(--tz-primary); box-shadow: 0 0 0 3px rgba(10,74,79,.12); background: #fff; }
+
+.tz-pl-head, .tz-pl-row { display: grid; grid-template-columns: minmax(0, 2.2fr) 110px 150px minmax(170px, 1.3fr) 24px; align-items: center; gap: 1rem; padding-inline: 1.25rem; }
+.tz-pl-head { padding-block: .6rem; font-size: .78rem; color: var(--tz-muted); background: var(--tz-paper, #f6f8f8); border-bottom: 1px solid var(--tz-line-soft, var(--tz-line)); }
+.tz-pl-row { padding-block: .75rem; border-bottom: 1px solid var(--tz-line-soft, var(--tz-line)); color: var(--tz-ink); text-decoration: none; transition: background-color .12s; }
+.tz-pl-row:hover, .tz-pl-row:focus-visible { background: var(--tz-primary-50); color: var(--tz-ink); text-decoration: none; }
+.tz-pl-row:focus-visible { outline: 2px solid var(--tz-primary); outline-offset: -2px; }
+.tz-pl-name { display: flex; flex-direction: column; min-width: 0; }
+.tz-pl-name b { font-weight: 600; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tz-pl-name small { font-size: .78rem; color: var(--tz-muted); margin-top: .1rem; }
+.tz-pl-level { display: inline-flex; align-items: center; gap: .4rem; font-size: .84rem; font-weight: 500; }
+.tz-pl-level.is-good { color: var(--tz-success-fg); } .tz-pl-level.is-mid { color: var(--tz-primary); } .tz-pl-level.is-low { color: var(--tz-warning-fg); }
+.tz-pl-level::before { content: ""; }
+.tz-pl-rank { display: inline-flex; align-items: baseline; gap: .15rem; }
+.tz-pl-rank > b { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2rem; }
+.tz-pl-top { display: flex; align-items: center; gap: .6rem; }
+.tz-pl-top .tz-bar-track { flex: 1; height: 6px; }
+.tz-pl-top small { font-size: .8rem; color: var(--tz-ink-2, var(--tz-muted)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tz-pl-go { color: var(--tz-muted); transition: transform .15s, color .15s; }
+.tz-pl-row:hover .tz-pl-go { color: var(--tz-primary); transform: translateX(-3px); }
+.tz-pl-empty { display: none; padding: 2rem 1rem; text-align: center; color: var(--tz-muted); font-size: .9rem; }
+.tz-pl-empty .bi { margin-inline-end: .4rem; }
+.tz-pl-legend { margin: 0; padding: .7rem 1.25rem 1rem; font-size: .78rem; color: var(--tz-muted); }
+.tz-pl-legend b { color: var(--tz-ink-2, var(--tz-ink)); font-weight: 600; }
+.tz-pl .tz-pager { border-top: 0; }
+
+/* CSS-only filter */
+.tz-pl:has(#pl-good:checked) .tz-pl-row:not(.is-good),
+.tz-pl:has(#pl-mid:checked) .tz-pl-row:not(.is-mid),
+.tz-pl:has(#pl-low:checked) .tz-pl-row:not(.is-low) { display: none; }
+.tz-pl:has(#pl-good:checked) .tz-pl-list:not(:has(.is-good)) + .tz-pl-empty,
+.tz-pl:has(#pl-mid:checked) .tz-pl-list:not(:has(.is-mid)) + .tz-pl-empty,
+.tz-pl:has(#pl-low:checked) .tz-pl-list:not(:has(.is-low)) + .tz-pl-empty { display: block; }
+
+@media (max-width: 991.98px) {
+  .tz-pl-head { display: none; }
+  .tz-pl-row { grid-template-columns: 1fr auto; grid-template-areas: "name go" "meta meta"; gap: .5rem; }
+  .tz-pl-name { grid-area: name; } .tz-pl-go { grid-area: go; }
+  .tz-pl-row > .tz-pl-level, .tz-pl-row > .tz-pl-rank, .tz-pl-row > .tz-pl-top { grid-row: 2; }
+  .tz-pl-row { grid-template-columns: auto auto 1fr auto; grid-template-areas: "name name name go" "lv rk tp tp"; }
+  .tz-pl-level { grid-area: lv; } .tz-pl-rank { grid-area: rk; } .tz-pl-top { grid-area: tp; }
+  .tz-pl-tools { width: 100%; } .tz-pl-search { flex: 1; } .tz-pl-search input { width: 100%; }
+}
+.tz-sec-list:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1199.98px) { .tz-sec-list:has(> li:nth-child(3):last-child) { grid-template-columns: 1fr; } }
+/* 63b. sort without JS: each row carries its position per sort; the chosen option sets flex order */
+.tz-pl-list { display: flex; flex-direction: column; }
+.tz-pl:has(.tz-pl-sort option[value="best"]:checked) .tz-pl-row { order: var(--o-best); }
+.tz-pl:has(.tz-pl-sort option[value="worst"]:checked) .tz-pl-row { order: var(--o-worst); }
+.tz-pl:has(.tz-pl-sort option[value="decl"]:checked) .tz-pl-row { order: var(--o-decl); }
+/* search and sort share one height */
+.tz-pl-tools .tz-pl-search input, .tz-pl-tools .tz-pl-sort { height: 38px; font-size: .86rem; }
+.tz-pl-tools .tz-pl-sort { padding-block: 0; min-width: 160px; width: auto; }
+.tz-pl-search input { width: 220px; }
+.tz-pl-tools .tz-pl-search input, .tz-pl-tools .tz-pl-sort { box-sizing: border-box; height: 40px !important; min-height: 40px !important; line-height: 1.2; }
+
+/* 64. Page guide video: top-bar button + dialog (video added later by marketing) */
+.tz-guide-btn { display: inline-flex; align-items: center; gap: .4rem; height: 40px; padding: 0 .9rem; border: 1px solid var(--tz-line); border-radius: var(--tz-r-control, 10px); background: #fff; color: var(--tz-ink); font-size: .86rem; font-weight: 500; white-space: nowrap; text-decoration: none; flex: 0 0 auto; transition: border-color .15s, background-color .15s, color .15s; }
+.tz-guide-btn .bi { color: var(--tz-primary); font-size: 1.1rem; line-height: 1; }
+.tz-guide-btn:hover, .tz-guide-btn:focus-visible { text-decoration: none; color: var(--tz-primary); border-color: var(--tz-primary-100); background: var(--tz-primary-50); }
+@media (max-width: 767.98px) { .tz-guide-btn { width: 40px; padding: 0; justify-content: center; } .tz-guide-btn span { display: none; } }
+.tz-guide .tz-dialog-body { padding-top: .25rem; }
+.tz-guide-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--tz-primary-50); border: 1px solid var(--tz-primary-100); }
+.tz-guide-frame > video, .tz-guide-frame > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.tz-guide-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; color: var(--tz-primary); text-align: center; }
+.tz-guide-empty .bi { font-size: 3.2rem; line-height: 1; opacity: .85; }
+.tz-guide-empty span { font-size: .9rem; color: var(--tz-ink-2, var(--tz-muted)); }
+/* 64b. guide link sits beside the page title (quiet, not competing with page actions) */
+:is(h1, .tz-h1):has(+ .tz-guide-link) { display: inline-block; margin-inline-end: .75rem; vertical-align: middle; }
+.tz-guide-link { display: inline-flex; align-items: center; gap: .35rem; vertical-align: middle; padding: .25rem .7rem .25rem .6rem; border-radius: 999px; background: var(--tz-primary-50); border: 1px solid var(--tz-primary-100); color: var(--tz-primary); font-size: .82rem; font-weight: 500; line-height: 1.4; white-space: nowrap; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; }
+.tz-guide-link .bi { font-size: 1rem; line-height: 1; }
+.tz-guide-link:hover, .tz-guide-link:focus-visible { text-decoration: none; background: var(--tz-primary); border-color: var(--tz-primary); color: #fff; }
+.tz-guide-link:focus-visible { outline: 2px solid var(--tz-primary); outline-offset: 2px; }
+:is(h1, .tz-h1) + .tz-guide-link + p { margin-top: .35rem; }
+/* 57b. three cards per row on laptops: tighter card so titles and dates don't over-wrap */
+@media (min-width: 1200px) and (max-width: 1499.98px) {
+  .tz-rq2-grid { gap: .75rem; }
+  .tz-rq2-body { padding: .85rem; }
+  .tz-rq2 h3 { font-size: .98rem; }
+  .tz-rq2 .tz-ring { width: 68px; height: 68px; }
+  .tz-rq2 .tz-ring::before { inset: 6px; }
+  .tz-rq2 .tz-ring b, .tz-rq2 .tz-ring strong { font-size: 1.05rem; }
+  .tz-rq2-row { gap: .5rem; }
+  .tz-rq2-ic { width: 30px; height: 30px; font-size: .85rem; }
+  .tz-rq2-info { gap: .45rem; }
+  .tz-rq2-info b { font-size: .8rem; }
+  .tz-rq2-info small { font-size: .7rem; }
+  .tz-rq2-actions .tz-btn { font-size: .84rem; padding-inline: .6rem; min-height: 40px; }
+}
+
+/* 65. BOQ in the client's format: # · القطاع · اسم المنتج · وصف المنتج · وحدة القياس · الكمية · سعر الوحدة · الإجمالي · ملاحظات المورد */
+.tz-boq-desc { color: var(--tz-ink-2, var(--tz-muted)); font-size: .84rem; min-width: 170px; }
+.tz-boq-note { color: var(--tz-ink-2, var(--tz-muted)); font-size: .82rem; min-width: 140px; }
+.tz-boq-noteinput { min-width: 150px; font-size: .82rem; }
+.tz-sq-table th, .tz-boq-ro th { white-space: nowrap; }
+.tz-sq-table td.fw-medium, .tz-boq-ro td.fw-medium { min-width: 170px; }
+.tz-dialog-box.is-form.is-wide.tz-boq-view { width: min(1180px, 96vw); max-width: min(1180px, 96vw); }
+.tz-boq-view .tz-table { font-size: .84rem; }
+.tz-boq-view .tz-table th, .tz-boq-view .tz-table td { padding-inline: .6rem; }
+.tz-boq-view .tz-boq-desc { min-width: 150px; }
+.tz-boq-view td.fw-medium { min-width: 150px; white-space: normal; }
+.tz-boq-view .tz-boq-note { min-width: 120px; white-space: normal; }
+.tz-fbody td:nth-child(3) { min-width: 190px; }
+.tz-fbody .tz-boq-desc { min-width: 0; }
+.tz-fbody td:nth-child(3) { min-width: 140px; }
+.tz-fbody th, .tz-fbody td { padding-inline: .55rem; }
+@media (max-width: 1399.98px) { .tz-fbody td:nth-child(3) { min-width: 120px; } .tz-fbody .tz-row-sub { font-size: .72rem; } }
+
+/* 66. A row that holds only buttons sits at the end of the row (RTL: left), platform-wide.
+   Centered success screens keep their own centering (.justify-content-center wins). */
+.tz-panel-foot:not(.justify-content-center):not(:has(> :not(.tz-btn))),
+.tz-panel-body:not(:has(> :not(.tz-btn))):has(> .tz-btn) {
+  display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; align-items: center;
+}
+
+/* 67. Supplier type + local content (registration, profile). Show/hide with :has, no JS. */
+.tz-choice2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.tz-choice2.is-inline { grid-template-columns: repeat(2, minmax(0, 160px)); }
+.tz-choice2 .tz-perm b .bi { color: var(--tz-primary); margin-inline-end: .2rem; }
+.tz-stype fieldset legend { float: none; width: auto; margin-bottom: .45rem; }
+.tz-lc-box { display: none; padding: 1rem; border-radius: 12px; background: var(--tz-primary-50); border: 1px solid var(--tz-primary-100); margin-bottom: 1rem; }
+.tz-stype:has(input[id$="lc-yes"]:checked) .tz-lc-box { display: block; }
+.tz-lc-note { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .85rem; font-size: .84rem; color: var(--tz-ink-2, var(--tz-ink)); line-height: 1.6; }
+.tz-lc-note .bi { color: var(--tz-primary); margin-top: .2rem; }
+.tz-lc-pick { margin: 0; font-size: .84rem; color: var(--tz-muted); display: flex; gap: .4rem; align-items: center; }
+.tz-lc-fac, .tz-lc-dist { display: none; }
+.tz-stype:has(input[id$="st-fac"]:checked) .tz-lc-fac,
+.tz-stype:has(input[id$="st-dist"]:checked) .tz-lc-dist { display: block; }
+.tz-stype:has(input[id$="st-fac"]:checked) .tz-lc-pick,
+.tz-stype:has(input[id$="st-dist"]:checked) .tz-lc-pick { display: none; }
+.tz-lc-box .tz-comp-file { background: #fff; }
+.tz-fac-add { display: flex; gap: .5rem; }
+.tz-fac-add .form-select { flex: 1; min-width: 0; }
+.tz-fac-chips { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.tz-fac-chips li { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .4rem .3rem .75rem; border-radius: 999px; background: #fff; border: 1px solid var(--tz-primary-100); font-size: .84rem; }
+.tz-fac-chips button { border: 0; background: transparent; padding: 0; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--tz-muted); }
+.tz-fac-chips button:hover { background: var(--tz-danger-soft); color: var(--tz-danger-fg); }
+@media (max-width: 575.98px) { .tz-choice2, .tz-choice2.is-inline { grid-template-columns: 1fr 1fr; } }
+/* 68. Add product › «منتج وطني؟» (3 options); number + factory only for «نعم» */
+.tz-choice3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.tz-choice3 .tz-perm b .bi { color: var(--tz-primary); margin-inline-end: .2rem; }
+.tz-nat fieldset legend { float: none; width: auto; margin-bottom: .45rem; }
+.tz-nat-fields { display: none; }
+.tz-nat:has(#nat-yes:checked) .tz-nat-fields { display: flex; }
+@media (max-width: 767.98px) { .tz-choice3 { grid-template-columns: 1fr; } }
+
+/* 69. Auth pages match the public design: pill switch with equal halves, larger mark,
+       and the registration's supplier fields styled like the other inputs. */
+.tz-auth2 .tz-seg { display: grid; grid-template-columns: 1fr 1fr; width: min(380px, 100%); margin: 0 auto 1.75rem; padding: 5px; border: 0; border-radius: 999px; background: #EEF2F2; }
+.tz-auth2 .tz-seg a { text-align: center; padding: .6rem 1rem; border-radius: 999px; color: var(--tz-ink-2); font-size: 1rem; }
+.tz-auth2 .tz-seg a.is-active { background: #fff; color: var(--tz-ink); font-weight: 700; box-shadow: 0 1px 4px rgba(6,44,47,.12); }
+.tz-auth2 .tz-auth-logo { width: 150px; margin-bottom: 1.5rem; }
+.tz-auth2 h1 { font-size: 1.6rem; }
+/* supplier type + local content inside registration */
+.tz-auth-sep { display: flex; align-items: center; gap: .75rem; margin: 1.5rem 0 1rem; color: var(--tz-ink); font-weight: 700; font-size: .95rem; }
+.tz-auth-sep::after { content: ""; flex: 1; height: 1px; background: var(--tz-line); }
+.tz-auth2 .tz-stype legend { font-size: .95rem; font-weight: 500; color: var(--tz-ink); }
+.tz-auth2 .tz-choice2, .tz-auth2 .tz-choice2.is-inline { grid-template-columns: 1fr 1fr; gap: .75rem; }
+.tz-auth2 .tz-perm { min-height: 56px; align-items: center; padding: .65rem .85rem; border-color: #D9E0DF; border-radius: var(--tz-r-control, 8px); }
+.tz-auth2 .tz-perm .form-check-input { margin-top: 0; }
+.tz-auth2 .tz-perm b .bi { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: #EEF2F2; color: var(--tz-primary); margin-inline-end: .35rem; font-size: .85rem; vertical-align: middle; line-height: 1; }
+.tz-auth2 .tz-perm:has(input:checked) b .bi { background: #fff; }
+.tz-auth2 .tz-perm small { margin-top: .1rem; }
+.tz-auth2 .tz-lc-box { border-radius: var(--tz-r-control, 8px); }
+.tz-auth2 .tz-lc-box .form-control, .tz-auth2 .tz-lc-box .form-select { background-color: #fff; }
+
+/* 70. Auth on desktop: the page fits the screen; only the form side (right) scrolls,
+       the teal panel (left) stays fixed beside it. Phones/tablets keep normal page scrolling. */
+@media (min-width: 992px) {
+  body:has(.tz-auth2) { height: 100vh; overflow: hidden; }
+  .tz-auth2 { height: calc(100vh - 78px); min-height: 0; }
+  .tz-auth2-form { height: 100%; overflow-y: auto; overscroll-behavior: contain; align-items: flex-start; }
+  .tz-auth2-form > .tz-auth2-inner { margin-block: auto; padding-block: 2rem; }
+  .tz-auth2-panel { height: 100%; overflow: hidden; }
+}
+@media (min-width: 992px) {
+  .tz-auth2-panel { overflow-y: auto; scrollbar-width: none; }
+  .tz-auth2-panel .tz-pub-foot { margin-top: auto; }
+}
+@media (min-width: 992px) and (max-height: 920px) {
+  .tz-auth2-panel { padding-top: 2.25rem; padding-bottom: 1.5rem; gap: .75rem; }
+  .tz-auth2-panel .tz-feature { padding-block: 1.1rem; }
+  .tz-auth2-panel .tz-feature h2 { font-size: 1.15rem; margin-block: .45rem .2rem; }
+  .tz-auth2-panel .tz-pub-foot { padding-top: .75rem; }
+}
+@media (min-width: 992px) and (max-height: 840px) {
+  .tz-auth2-panel .tz-feature { padding-block: .85rem; }
+  .tz-auth2-panel .tz-feature > .bi { display: none; }
+  .tz-auth2-panel .tz-pub-foot-cols form p { display: none; }
+}

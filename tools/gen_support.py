@@ -90,7 +90,7 @@ def new():
                   <label class="tz-dropzone d-block" for="n-files" style="padding:1.1rem"><i class="bi bi-paperclip" aria-hidden="true"></i><p><strong>أرفق لقطة شاشة أو ملفًا</strong> · PNG أو JPG أو PDF حتى 10 ميجابايت، 5 ملفات كحد أقصى</p><input class="visually-hidden" type="file" id="n-files" multiple accept=".png,.jpg,.jpeg,.pdf"></label></div>
               </div>
             </div>
-            <div class="tz-panel-foot d-flex gap-2"><a class="tz-btn tz-btn-primary" href="#sent"><i class="bi bi-send" aria-hidden="true"></i>أرسل الطلب</a><a class="tz-btn tz-btn-secondary" href="support.html">إلغاء</a></div>
+            <div class="tz-panel-foot d-flex gap-2"><a class="tz-btn tz-btn-primary" href="#sent"><i class="bi bi-send" aria-hidden="true"></i>أرسل الطلب</a><a class="tz-btn tz-btn-secondary" href="support.html"><i class="bi bi-x-lg" aria-hidden="true"></i>إلغاء</a></div>
           </form>
         </div>
         <aside class="col-xl-4">
@@ -175,7 +175,7 @@ def thread(tid):
         bottom = """            <div class="tz-th-reply tz-th-state">
               <i class="bi bi-check2-circle text-success" aria-hidden="true"></i>
               <div><b>حدّد فريق الدعم الطلب كمحلول</b><p>إن كانت مشكلتك قد حُلّت أغلق الطلب وقيّم الخدمة، وإلا أعد فتحه وأخبرنا بما تبقى.</p></div>
-              <div class="d-flex flex-wrap gap-2"><a class="tz-btn tz-btn-primary tz-btn-sm" href="#close-ticket"><i class="bi bi-check2" aria-hidden="true"></i>نعم، أغلق الطلب</a><a class="tz-btn tz-btn-secondary tz-btn-sm" href="#reopen">لم تُحل بعد</a></div>
+              <div class="d-flex flex-wrap gap-2"><a class="tz-btn tz-btn-primary tz-btn-sm" href="#close-ticket"><i class="bi bi-check2" aria-hidden="true"></i>نعم، أغلق الطلب</a><a class="tz-btn tz-btn-secondary tz-btn-sm" href="#reopen"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>لم تُحل بعد</a></div>
               <p class="tz-xs tz-muted w-100 mb-0">يُغلق تلقائيًا بعد 7 أيام من الحل إن لم تقم بأي إجراء.</p>
             </div>"""
     else:

@@ -31,7 +31,7 @@
       <div class="tz-nav-group">
         <span class="tz-nav-label">الفرص المسندة من المنصة</span>
         <a href="quotations.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
-        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">3</span></a>
       </div>
       <div class="tz-nav-group">
         <span class="tz-nav-label">الكتالوج والأداء</span>
@@ -100,7 +100,7 @@
     <main id="main" class="tz-content">
 <div class="tz-page-head">
         <div>
-          <h1 class="tz-h1">إضافة منتج</h1>
+          <h1 class="tz-h1">إضافة منتج</h1><a class="tz-guide-link" href="#guide-video" aria-label="شاهد فيديو يشرح صفحة إضافة منتج"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>فيديو توضيحي</a>
           <p>اختر طريقة الإضافة الأنسب لك. إن كان المنتج موجودًا في كتالوج المنصة فاختره بدل إنشائه من جديد.</p>
         </div>
 
@@ -154,6 +154,30 @@
           </div>
         </section>
 
+        <section class="tz-form-section tz-nat">
+          <header><h2 class="tz-h2">المنتج الوطني</h2><p>يساعد العملاء والمقاولين على تمييز المنتجات الوطنية، خصوصًا في المشاريع الحكومية.</p></header>
+          <fieldset class="mb-3">
+            <legend class="form-label">منتج وطني؟<span class="tz-req">*</span></legend>
+            <div class="tz-choice3">
+              <label class="tz-perm" for="nat-yes"><input class="form-check-input" type="radio" name="nat" id="nat-yes" value="yes" checked required><span><b><i class="bi bi-patch-check" aria-hidden="true"></i> نعم</b><small>مصنوع في السعودية وله رقم منتج وطني</small></span></label>
+              <label class="tz-perm" for="nat-no"><input class="form-check-input" type="radio" name="nat" id="nat-no" value="no" required><span><b><i class="bi bi-globe2" aria-hidden="true"></i> لا (مستورد)</b><small>مصنوع خارج السعودية</small></span></label>
+              <label class="tz-perm" for="nat-unk"><input class="form-check-input" type="radio" name="nat" id="nat-unk" value="unknown" required><span><b><i class="bi bi-question-circle" aria-hidden="true"></i> غير محدد</b><small>يمكنك تحديثه لاحقًا</small></span></label>
+            </div>
+          </fieldset>
+          <div class="tz-nat-fields row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="p-nat-no">رقم المنتج الوطني<span class="tz-req">*</span></label>
+              <input class="form-control tz-ltr" id="p-nat-no" name="national_no" dir="ltr" value="NP-0071-4416" placeholder="مثال: NP-0071-4416" aria-describedby="p-nat-no-h">
+              <div class="form-text" id="p-nat-no-h">كما يظهر في منصة المحتوى المحلي. نتحقق منه قبل أن يظهر المنتج «منتجًا وطنيًا موثّقًا».</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="p-nat-fac">المصنع المنتج<span class="tz-req">*</span></label>
+              <select class="form-select" id="p-nat-fac" name="national_factory"><option value="">اختر المصنع</option><option selected>مصنع الرياض للكابلات</option><option>مصنع الشرق للوحات الكهربائية</option><option>الخليج للصناعات الكهربائية</option><option>مصنع آخر…</option></select>
+              <div class="form-text">للموزع أو الوكيل: المصانع التي تمثّلها من «ملف المنشأة».</div>
+            </div>
+          </div>
+        </section>
+
         <section class="tz-form-section">
           <header><h2 class="tz-h2">المعلومات الفنية <span class="tz-opt">اختياري</span></h2><p>أضف ما يتوفر لديك. كلما كانت المواصفات أدق، قلّت أسئلة العملاء في المحادثة.</p></header>
           <div class="row g-3">
@@ -166,7 +190,7 @@
         </section>
         <div class="tz-panel-foot tz-wiz-foot">
           <button class="tz-btn tz-btn-primary" type="submit">التالي: الصور والوصف<i class="bi bi-arrow-left" aria-hidden="true"></i></button>
-          <a class="tz-btn tz-btn-secondary" href="products.html">إلغاء</a>
+          <a class="tz-btn tz-btn-secondary" href="products.html"><i class="bi bi-x-lg" aria-hidden="true"></i>إلغاء</a>
           <button class="tz-btn tz-btn-ghost tz-wiz-draft" type="submit" name="save_draft" value="1" formnovalidate><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i>احفظ كمسودة</button>
         </div>
       </form>
@@ -176,6 +200,14 @@
 </div>
 
 <!-- Help-center chat (floating). CSS only; see section 29 in taseer.css. -->
+<div class="tz-dialog" id="guide-video" role="dialog" aria-modal="true" aria-labelledby="guide-video-t"><div class="tz-dialog-box is-wide tz-guide">
+  <header><div><h2 class="tz-h2" id="guide-video-t">كيف تستخدم صفحة «إضافة منتج»؟</h2><p class="tz-small tz-ink-2 mb-0">فيديو قصير يعرّفك بالصفحة ويريك خطوة بخطوة كيف تنجز مهامك فيها.</p></div><a class="tz-dialog-close" href="#" aria-label="إغلاق">×</a></header>
+  <div class="tz-dialog-body">
+    <!-- MARKETING/BACKEND: replace the placeholder below with the page video, e.g. a video element with controls, or an embed iframe -->
+    <div class="tz-guide-frame"><div class="tz-guide-empty"><i class="bi bi-play-circle" aria-hidden="true"></i><span>الفيديو قيد الإعداد</span></div></div>
+  </div>
+  <footer><a class="tz-btn tz-btn-secondary" href="user-guide.html"><i class="bi bi-book" aria-hidden="true"></i>دليل الاستخدام</a><a class="tz-btn tz-btn-primary" href="#">إغلاق</a></footer>
+</div></div>
 <div class="tz-help">
   <input type="checkbox" id="help-open" aria-label="فتح مركز المساعدة">
   <input type="radio" name="hs" id="hs-home" checked aria-label="الرئيسية">

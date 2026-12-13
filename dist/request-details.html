@@ -31,7 +31,7 @@
       <div class="tz-nav-group">
         <span class="tz-nav-label">الفرص المسندة من المنصة</span>
         <a href="quotations.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>طلبات تسعير خاصة</span><span class="tz-nav-count is-attention">3</span></a>
-        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">2</span></a>
+        <a href="tenders.html"><i class="bi bi-briefcase" aria-hidden="true"></i><span>المناقصات</span><span class="tz-nav-count is-attention">3</span></a>
       </div>
       <div class="tz-nav-group">
         <span class="tz-nav-label">الكتالوج والأداء</span>
@@ -104,7 +104,7 @@
           <p>طلب TR-24081 · وصل 26 نوفمبر 2026 · آخر تحديث منذ 4 ساعات</p>
         </div>
         <div class="tz-page-actions">
-          <a class="tz-btn tz-btn-secondary" href="#close-request">إغلاق الطلب</a>
+          <a class="tz-btn tz-btn-secondary" href="#close-request"><i class="bi bi-x-circle" aria-hidden="true"></i>إغلاق الطلب</a>
           <a class="tz-btn tz-btn-primary" href="conversation-24081-s1-incoming.html"><i class="bi bi-chat-left-text" aria-hidden="true"></i>افتح المحادثة</a>
         </div>
         <a class="tz-btn tz-btn-secondary tz-back" href="requests.html"><i class="bi bi-arrow-right" aria-hidden="true"></i>العودة إلى الطلبات الواردة</a>
@@ -292,7 +292,7 @@
     <div class="tz-dialog-body">
       <p>سيُبلَّغ العميل بأنك لن تتابع هذا الطلب، وتُغلق المحادثة المرتبطة به.</p>
       <label class="form-label" for="close-reason">السبب<span class="tz-opt">اختياري، يظهر للعميل</span></label>
-      <select class="form-select" id="close-reason"><option>المنتج غير متوفر حاليًا</option><option>الكمية أقل من الحد الأدنى للتوريد</option><option>خارج نطاق التوصيل</option><option>سبب آخر</option></select>
+      <select class="form-select" id="close-reason"><option>المنتج غير متوفر حاليًا</option><option>الكمية أقل من الحد الأدنى للتوريد</option><option>خارج نطاق التوصيل</option><option value="other">سبب آخر</option></select><div class="tz-other-reason"><label class="form-label" for="close-reason-other">اكتب السبب</label><textarea class="form-control" id="close-reason-other" rows="2" placeholder="وضّح السبب باختصار"></textarea></div>
     </div>
     <footer><a class="tz-btn tz-btn-danger-solid" href="requests.html">أغلق الطلب</a><a class="tz-btn tz-btn-secondary" href="#">تراجع</a></footer>
   </div>
